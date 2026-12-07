@@ -1,504 +1,2006 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Khoa Công nghệ Điện tử IUH – Cẩm nang ngành học</title>
-<meta name="description" content="Cẩm nang ngành học của Khoa Công nghệ Điện tử, Trường Đại học Công nghiệp TP.HCM: các ngành, địa điểm học và chia sẻ của sinh viên.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngành Công nghệ Kỹ thuật Máy tính – Khoa Công nghệ Điện tử IUH</title>
+<meta name="description" content="Cẩm nang ngành Công nghệ Kỹ thuật Máy tính, Khoa Công nghệ Điện tử, Trường Đại học Công nghiệp TP.HCM (IUH) – Nhóm Cá chép hóa rồng, lớp DHDTMT22B.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --brand:#0a4a9f;--brand2:#1c6fd1;--accent:#f7941d;
-  --bg:#f2f6fb;--surface:#fff;--ink:#10243e;--muted:#4c6575;--line:#d3dde8;
-  --lib:#0a4a9f;--cafe:#b8650a;--park:#1b7f46;--on:#fff;--logo:#153898;
-  --mapbg:#e3ede7;--ring:#9fb8ad;--road:#d3e0d9;
+:root {
+  --brand-primary: #0B4DA2;
+  --brand-primary-hover: #093E85;
+  --brand-primary-dark: #072B61;
+  --brand-primary-light: #1C6ED5;
+  --brand-soft: #E8F1FC;
+  --brand-accent: #F9B200;
+  --brand-accent-dark: #D99200;
+
+  --bg-page: #E9F1FB;
+  --bg-surface: rgba(255, 255, 255, 0.94);
+  --bg-surface-solid: #FFFFFF;
+  --bg-surface-alt: #F7FAFE;
+
+  --text-main: #0F172A;
+  --text-body: #334155;
+  --text-muted: #5B6B82;
+  --text-on-dark: #FFFFFF;
+
+  --border-subtle: #D5E2F2;
+  --border-strong: #B4CAE6;
+
+  --shadow-sm: 0 2px 10px rgba(11, 77, 162, 0.07);
+  --shadow-md: 0 10px 28px rgba(11, 77, 162, 0.12);
+  --shadow-lg: 0 16px 40px rgba(7, 43, 97, 0.18);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --logo: #0B4DA2;
+  --ks: #0B4DA2;
+  --pt: #0F766E;
+  --tk: #B45309;
+  --container: 1260px;
 }
-@media (prefers-color-scheme:dark){
-  :root{--brand:#12356b;--accent:#f7a93b;--bg:#0b1a22;--surface:#12262f;--ink:#e6f0ee;--muted:#9db3ba;--line:#264049;
-  --lib:#6ea2ff;--cafe:#f0a93b;--park:#4cc27f;--on:#0b1a22;--logo:#fff;--mapbg:#0f2630;--ring:#3b5a63;--road:#17323c}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Be Vietnam Pro",system-ui,"Segoe UI",sans-serif}
-a{color:var(--lib)}
-button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--lib);outline-offset:2px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-h2{font-size:1.65rem;font-weight:800;margin:0 0 6px;padding-left:12px;border-left:6px solid var(--accent);line-height:1.25}
-.sub{margin:0 0 22px;color:var(--muted);max-width:68ch}
-section{margin-top:64px}
 
-/* thanh trên + menu */
-.topbar{background:var(--brand);color:#fff;font-size:.82rem}
-.topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:7px;padding-bottom:7px}
-.topbar a{color:#fff;margin-left:18px;text-decoration:none;font-weight:600}
-.topbar a:hover{text-decoration:underline}
-.nav{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:3px solid var(--accent)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:9px;padding-bottom:9px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none}
-.mark{height:38px;width:33px;display:block;flex:none}
-.links{display:flex;gap:2px}
-.links a{padding:8px 13px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.94rem;transition:background .15s}
-.links a:hover{background:color-mix(in srgb,var(--lib) 12%,transparent)}
-.links a[aria-current="true"]{color:var(--lib);box-shadow:inset 0 -3px 0 var(--accent)}
-.burger{display:none;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600}
-.burger svg{width:20px;height:20px}
-
-/* đầu trang */
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:18px;padding:44px 38px 38px;margin-top:22px}
-.hero::after{content:"";position:absolute;right:-110px;top:-110px;width:380px;height:380px;border-radius:50%;border:2px dashed rgba(255,255,255,.35);box-shadow:0 0 0 70px rgba(255,255,255,.05),0 0 0 140px rgba(255,255,255,.035);pointer-events:none;animation:spin 90s linear infinite}
-.hero>*{position:relative;z-index:1}
-.hero h1{font-weight:800;font-size:clamp(2.1rem,6vw,3.7rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em;border-left:8px solid var(--accent);padding-left:16px}
-.hero p{max-width:60ch;margin:0 0 20px;color:#dce8fb}
-.facts{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0 0 24px;list-style:none}
-.facts li{border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.9rem}
-.cta{display:flex;flex-wrap:wrap;gap:10px}
-.hero .btn{border-color:#fff;color:#fff}
-.hero .btn:hover{background:#fff;color:var(--brand)}
-.hero .btn.fill{background:var(--accent);border-color:var(--accent);color:#1a1200}
-.hero .btn.fill:hover{background:#fff;border-color:#fff;color:var(--brand)}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* nút, chip */
-.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:.9rem;border-radius:10px;padding:8px 15px;border:1.5px solid var(--lib);color:var(--lib);background:transparent;cursor:pointer;transition:background .15s,color .15s}
-.btn:hover{background:var(--lib);color:var(--on)}
-.btn.fill{background:var(--lib);color:var(--on)}
-.btn.fill:hover{opacity:.88}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:600;font-size:.92rem;transition:background .15s}
-.chip:hover{border-color:var(--lib)}
-.chip[aria-pressed="true"]{background:var(--lib);border-color:var(--lib);color:var(--on)}
-
-/* bản đồ + danh sách */
-.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
-.mapbox{position:sticky;top:84px;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
-.maphead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1.5px solid var(--line)}
-.maphead b{display:block;line-height:1.3}
-.maphead small{color:var(--muted)}
-.mapbox iframe{display:block;width:100%;height:min(560px,68vh);border:0;background:var(--bg)}
-.mapbox [hidden]{display:none}
-.seg{display:flex;gap:8px;padding:10px 16px;border-bottom:1.5px solid var(--line)}
-.seg .chip{padding:5px 14px;font-size:.88rem}
-#map{display:block;width:100%;height:auto;background:var(--mapbg);touch-action:manipulation}
-.pin{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pin text{font:600 13px "Be Vietnam Pro",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--mapbg);stroke-width:4px;pointer-events:none}
-.pin .dot{transition:r .15s}
-.pin.on .dot{r:17}
-.pin:focus{outline:none}
-.pin:focus-visible .dot{stroke-width:6}
-.ping,.halo{transform-box:fill-box;transform-origin:center}
-.ping{animation:ping 2.8s ease-out infinite;fill:var(--ink)}
-.halo{animation:ping 1.6s ease-out infinite}
-.route{stroke-width:3;stroke-linecap:round;stroke-dasharray:1;animation:draw .7s ease-out both}
-@keyframes ping{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.mapnote{margin:0;padding:10px 16px;font-size:.82rem;color:var(--muted);border-top:1.5px solid var(--line)}
-.list{display:grid;gap:12px;padding:0;margin:0;list-style:none}
-.card{background:var(--surface);border:1.5px solid var(--line);border-left:7px solid var(--c);border-radius:14px;padding:16px 18px;transition:box-shadow .2s,border-color .2s}
-.card.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
-.card .sel{all:unset;cursor:pointer;display:block;width:100%}
-.card .sel:focus-visible{outline:3px solid var(--lib);outline-offset:4px;border-radius:6px}
-.tag{font-size:.82rem;font-weight:600;color:var(--c)}
-.card h3{margin:0;font-size:1.1rem;font-weight:800}
-.addr{margin:4px 0 0;color:var(--muted);font-size:.92rem}
-.info{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:12px 0 0;padding-top:12px;border-top:1.5px dashed var(--line);font-size:.88rem}
-.info dt{color:var(--muted);font-size:.8rem}
-.info dd{margin:0;font-weight:600}
-.info dd.na{font-weight:400;color:var(--muted);font-style:italic}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-
-/* gợi ý địa điểm */
-.rec{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:20px 22px}
-.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}
-.rec h3{margin:0 0 2px;font-size:1.02rem}
-.rec .hint{margin:0 0 10px;font-size:.84rem;color:var(--muted)}
-.rec .chips{margin:0}
-.rbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line)}
-.rbar .note{flex:1;min-width:220px;margin:0;font-size:.82rem;color:var(--muted)}
-.rlist{display:grid;gap:12px;margin:18px 0 0;padding:0;list-style:none}
-.rlist .none{padding:16px;border:1.5px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
-.rc{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-left:7px solid var(--c);border-radius:14px;padding:14px 18px}
-.rc.top{border-color:var(--c);box-shadow:0 0 0 2px var(--c);background:var(--surface)}
-.rk{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--c);color:var(--on)}
-.rc h4{margin:0;font-size:1.05rem;font-weight:800;line-height:1.3}
-.rc .why{margin:2px 0 0;font-size:.86rem;color:var(--muted)}
-.best{display:inline-block;margin-left:8px;padding:1px 10px;border-radius:999px;background:var(--accent);color:#1a1200;font-size:.75rem;font-weight:700;vertical-align:middle}
-.pc{text-align:right;font-weight:800;font-size:1.25rem;color:var(--c)}
-.pc small{display:block;font-weight:600;font-size:.72rem;color:var(--muted)}
-.meter{grid-column:2/4;height:7px;border-radius:99px;background:var(--line);overflow:hidden}
-.meter i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width .3s}
-.rc .btns{grid-column:2/4;margin-top:6px}
-
-/* tiêu chí */
-.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0;padding:0;list-style:none}
-.crit li{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px}
-.crit svg{width:26px;height:26px;stroke:var(--lib);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
-.crit b{display:block}
-.crit span{font-size:.88rem;color:var(--muted)}
-
-/* tiến độ */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.steps li{background:var(--surface);border:1.5px solid var(--line);border-top:6px solid var(--line);border-radius:12px;padding:14px 16px}
-.steps li.done{border-top-color:var(--park)}
-.steps li.now{border-color:var(--accent);border-top-color:var(--accent)}
-.steps b{display:block}
-.steps .d{font-size:.85rem;color:var(--muted)}
-.steps .st{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:600;color:var(--muted)}
-.steps li.done .st{color:var(--park)}
-.steps li.now .st{color:var(--cafe)}
-
-/* video */
-.vgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
-.player{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0b1a22;border:1.5px solid var(--line)}
-.player iframe,.player .face{position:absolute;inset:0;width:100%;height:100%;border:0}
-.face{display:grid;place-items:center;cursor:pointer;background:#0b1a22 center/cover no-repeat;padding:0}
-.face .play{width:76px;height:54px;border-radius:14px;background:var(--accent);display:grid;place-items:center;transition:transform .15s}
-.face:hover .play{transform:scale(1.08)}
-.face .play svg{width:26px;height:26px;fill:#1a1200}
-.empty{position:absolute;inset:0;display:grid;place-content:center;gap:6px;text-align:center;color:#dce8fb;padding:20px}
-.empty svg{width:48px;height:48px;margin:0 auto;stroke:#dce8fb;fill:none;stroke-width:1.6}
-.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:18px 20px}
-.panel h3{margin:0 0 8px;font-size:1.05rem}
-.panel ul{margin:0;padding-left:20px;color:var(--muted);font-size:.92rem}
-.panel li+li{margin-top:4px}
-
-/* thành viên */
-.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:0;padding:0;list-style:none}
-.mem{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start}
-.mem.lead{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent)}
-.av{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 15%,var(--surface));border:2px solid var(--c)}
-.av img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
-.mem h3{margin:0;font-size:1rem;line-height:1.3}
-.mem .meta{margin:2px 0 8px;font-size:.82rem;color:var(--muted)}
-.roles{display:flex;flex-wrap:wrap;gap:6px}
-.role{font-size:.78rem;font-weight:600;border:1.5px solid var(--line);border-radius:999px;padding:1px 10px}
-.role.lead{background:var(--accent);border-color:var(--accent);color:#1a1200}
-.mem .tm{margin-top:8px;font-size:.8rem;font-weight:600;color:var(--c)}
-
-/* đồ án */
-.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
-.dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:.92rem}
-.dl dt{color:var(--muted)}
-.dl dd{margin:0;font-weight:600}
-.links2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.lk{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);transition:border-color .15s}
-a.lk:hover{border-color:var(--lib)}
-.lk svg{flex:none;width:26px;height:26px;stroke:var(--lib);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
-.lk b{display:block;line-height:1.3}
-.lk span{font-size:.85rem;color:var(--muted)}
-.lk.off{opacity:.62;border-style:dashed}
-.lk.off svg{stroke:var(--muted)}
-
-/* giới thiệu */
-.intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.intro .panel p{margin:0;color:var(--muted);font-size:.93rem}
-.intro .panel{border-top:5px solid var(--accent)}
-.introcta{margin-top:18px}
-
-/* thuyết trình */
-.deck{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
-.stage{container-type:inline-size;position:relative;aspect-ratio:16/9;background:var(--surface);overflow:hidden;outline:none}
-.stage:focus-visible{box-shadow:inset 0 0 0 3px var(--lib)}
-.slide{display:none;flex-direction:column;width:100%;height:100%;padding:max(16px,4cqw) max(18px,5cqw);font-size:clamp(13px,1.75cqw,36px);line-height:1.5;animation:sfade .2s ease-out both}
-.slide.on{display:flex}
-@keyframes sfade{from{opacity:0;transform:translateX(calc(var(--dir,1)*32px))}to{opacity:1;transform:none}}
-.slide .kick{font-size:.85em;font-weight:600;color:var(--muted)}
-.slide h3{margin:.1em 0 .6em;font-size:1.9em;font-weight:800;line-height:1.2;padding-left:.45em;border-left:.22em solid var(--accent)}
-.sbody{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;padding-top:.4em}
-.sb{margin:0;padding-left:1.2em;display:grid;gap:.55em;font-size:1.15em}
-.sb li::marker{color:var(--accent)}
-.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:.8em}
-.sc{border:1.5px solid var(--line);border-left:.4em solid var(--c,var(--lib));border-radius:.7em;padding:.7em .95em;background:var(--bg)}
-.sc b{display:block;line-height:1.3}
-.sc .sd{display:block;margin-top:.15em;color:var(--muted);font-size:.85em}
-.sc .stag{display:block;font-size:.8em;font-weight:600;color:var(--c,var(--lib))}
-.sline{margin:.9em 0 0;font-weight:600}
-.slide.cover{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;justify-content:center}
-.slide.cover .kick{color:#dce8fb}
-.slide.cover h3{font-size:3em;border-left-color:var(--accent);margin-bottom:.5em}
-.slide.cover p{margin:.15em 0;color:#dce8fb;font-size:1.15em}
-.dctl{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1.5px solid var(--line)}
-.dctl .btn:disabled{opacity:.4;cursor:default;pointer-events:none}
-.dots{flex:1;display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
-.dots button{width:11px;height:11px;padding:0;border-radius:50%;border:1.5px solid var(--lib);background:transparent;cursor:pointer}
-.dots button[aria-current="true"]{background:var(--accent);border-color:var(--accent);transform:scale(1.25)}
-#dNum{font-weight:600;font-size:.88rem;color:var(--muted);min-width:3.4em;text-align:center}
-.notes{margin:0;padding:12px 16px;border-top:1.5px dashed var(--line);font-size:.9rem;color:var(--muted)}
-.notes b{color:var(--ink)}
-.deck:fullscreen{display:flex;flex-direction:column;border-radius:0;border:0;background:var(--bg)}
-.deck:fullscreen .stage{aspect-ratio:auto;flex:1;min-height:0}
-.deck:fullscreen .notes{display:none}
-.deck:-webkit-full-screen{display:flex;flex-direction:column;border-radius:0;border:0;background:var(--bg)}
-.deck:-webkit-full-screen .stage{aspect-ratio:auto;flex:1;min-height:0}
-.deck:-webkit-full-screen .notes{display:none}
-
-/* animation chủ đề IUH */
-.deco{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.hero>.deco{position:absolute;z-index:0}
-.dc{position:absolute;width:3.4em;height:3.4em;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;color:rgba(255,255,255,.2);animation:flo 7s ease-in-out infinite}
-.d0{left:4%;top:60%;animation:spin 26s linear infinite}.d1{right:9%;top:12%;animation-delay:-2s}.d2{left:14%;bottom:8%;animation-delay:-4s}.d3{right:18%;bottom:12%;animation-delay:-1s}
-.d4{left:48%;bottom:3%;width:2.4em;height:2.4em;animation:spin 20s linear infinite reverse}.d5{left:32%;top:6%;width:2.2em;height:2.2em;animation-delay:-3s}
-@keyframes flo{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
-.slide.cover>*:not(.deco){z-index:1}
-.slide.cover .sbody{max-width:58%}
-.cvimg{position:absolute;right:5cqw;top:50%;transform:translateY(-50%);width:34%;height:60%}
-.slot{border:2px dashed var(--line);border-radius:.8em;display:grid;place-items:center;color:var(--muted);font-size:.8em;text-align:center;padding:1em;min-height:7em;background:var(--bg)}
-.slot img{width:100%;height:100%;object-fit:cover;border-radius:.6em;display:block}
-.slot:has(img){padding:0;border-style:solid;overflow:hidden}.sc .slot{margin-bottom:.6em;min-height:5em;max-height:8.5em}
-.slide.cover .slot{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#dce8fb}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1em;align-items:stretch}
-.split .sg{grid-template-columns:1fr}
-.slide.on .rv{animation:rise .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*35ms + 30ms)}
-@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
-.pbar{position:absolute;left:0;top:0;height:4px;width:0;background:var(--accent);transition:width .25s cubic-bezier(.2,.7,.2,1);z-index:3}
-.big{font-size:2.2em;font-weight:800;line-height:1.1;color:var(--c,var(--lib))}
-.ban{padding:.8em 1em;border-radius:.7em;background:var(--brand);color:#fff;font-weight:800;text-align:center;margin:.4em 0 .8em;font-size:1.05em}
-.tw{overflow:auto}.tb{width:100%;border-collapse:collapse;font-size:.8em}
-.tb th{background:var(--brand);color:#fff;text-align:left;padding:.45em .8em}
-.tb td{padding:.3em .8em;border-bottom:1.5px solid var(--line)}.tb tr:nth-child(even) td{background:var(--bg)}
-.gxw{overflow:auto;flex:1;min-height:0}
-.gx{position:relative;min-width:42em;font-size:.82em}
-.gx .ov{position:absolute;left:var(--lw);right:0;top:0;bottom:0;display:grid;grid-template-columns:repeat(30,minmax(0,1fr));pointer-events:none;border-right:1px solid var(--line)}
-.gx .ov i{border-left:1px solid var(--line);opacity:.7}
-.gx .rw{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);align-items:center;position:relative;min-height:1.75em}
-.gx .rw.sp{border-top:1.5px solid var(--line)}
-.gx .lb{display:flex;white-space:nowrap;justify-content:space-between;align-items:baseline;gap:.6em;padding-right:.6em;line-height:1.25}
-.gx .lb b{font-weight:700}.gx .lb span{font-weight:500}
-.gx .lb small{font-size:.78em;color:var(--muted);white-space:nowrap}
-.gx .lb.in{padding-left:1.1em}
-.gx .lb em{display:inline-block;width:.6em;height:.6em;border-radius:.15em;margin-right:.45em;background:var(--c)}
-.gx .tk{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));align-items:center}
-.gx .hd{border-bottom:2px solid var(--line)}
-.gx .hd .tk span{font-size:.7em;text-align:center;color:var(--muted);line-height:1.8}
-.gx .hd .tk span.k{font-weight:700;color:var(--ink)}
-.gx .bar{height:.95em;border-radius:.25em;background:var(--c);transform-origin:left;grid-row:1}
-.gx .bar.th{height:.6em}
-.gx .ms{width:.85em;height:.85em;border-radius:.2em;background:var(--c);justify-self:center;grid-row:1;}
-.slide.on .gx .bar{animation:grow .5s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
-.slide.on .gx .ms{animation:pop .35s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
-@keyframes pop{from{opacity:0;transform:scale(0)}}
-.gxw .lg{display:flex;font-size:.82em;flex-wrap:wrap;gap:.2em 1.2em;font-size:.78em;color:var(--muted);margin-top:.5em}
-.gxw .lg em{display:inline-block;width:.6em;height:.6em;border-radius:.15em;margin-right:.4em;background:var(--c)}
-@keyframes grow{from{transform:scaleX(0)}}
-.rv-on section{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.rv-on section.in{opacity:1;transform:none}
-@media (max-width:700px){.split{grid-template-columns:1fr}.cvimg{position:static;transform:none;width:100%;height:9em;margin-top:1em}.slide.cover .sbody{max-width:none}}
-/* animation nâng cấp */
-#sp{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--brand2));z-index:60}
-.scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
-.hero>.scene{position:absolute;z-index:0;will-change:transform;opacity:.3}
-.rt{fill:none;stroke:rgba(255,255,255,.65);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:9 11;animation:march 1.2s linear infinite}
-@keyframes march{to{stroke-dashoffset:-20}}
-.pn{animation:pdrop .9s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*.35s + .4s)}
-@keyframes pdrop{from{opacity:0;transform:translateY(-40px) scale(.3)}}
-.pr{fill:none;stroke:#fff;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ping2 2.6s ease-out infinite;animation-delay:calc(var(--i)*.35s + 1s)}
-@keyframes ping2{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(3.4)}}
-.scene text{fill:#fff;font:600 15px "Be Vietnam Pro",sans-serif;text-anchor:middle;paint-order:stroke;stroke:rgba(10,74,159,.55);stroke-width:3px}
-.wd{display:inline-block;white-space:nowrap}
-.ch{display:inline-block;opacity:0}
-.hero .ch,.slide.on .ch{animation:chIn .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k)*12ms + 40ms)}
-@keyframes chIn{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
-.tilt{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .2s,border-color .2s;will-change:transform}
-.glow{background-image:radial-gradient(240px circle at var(--mx) var(--my),rgba(247,148,29,.2),transparent 65%)}
-section h2{position:relative}
-section h2::after{content:"";position:absolute;left:12px;bottom:-7px;height:3px;width:0;border-radius:3px;background:var(--accent);transition:width .9s .3s cubic-bezier(.2,.7,.2,1)}
-section.in h2::after{width:90px}
-@media (prefers-reduced-motion:reduce){.ch{opacity:1!important;transform:none!important;filter:none!important}}
-.s10{margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--brand);color:#fff;font-size:.72rem;font-weight:700;white-space:nowrap}
-.avg{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:99px;background:var(--bg);border:1.5px solid var(--line);font-size:.78rem;font-weight:700;color:var(--ink)}
-.pnote{margin:10px 0 0;font-size:.86rem;color:var(--muted)}.pnote b{color:var(--ink)}
-#nhanxet{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-#nhanxet p{margin:0;color:var(--muted);font-size:.92rem}
-footer{margin-top:72px;background:var(--brand);color:#dce8fb;border-radius:18px 18px 0 0;padding:28px 28px 36px;font-size:.9rem}
-footer .mark{--logo:#fff;height:50px;width:44px;margin-bottom:12px}
-footer a{color:#fff}
-footer .cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
-
-@media (max-width:860px){
-  .burger{display:inline-flex}
-  .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--surface);border-bottom:3px solid var(--accent);padding:8px 20px 14px}
-  .links.open{display:flex}
-  .links a{padding:12px}
-  .main,.vgrid,.pgrid,.rgrid{grid-template-columns:1fr}
-  .mapbox{position:static}
-  .mapbox iframe{height:340px}
-  .steps{grid-template-columns:1fr 1fr}
-  .topbar .wrap>span:first-child{display:none}
-  .topbar .wrap{justify-content:flex-end}
+body {
+  margin: 0;
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
 }
-@media (max-width:560px){
-  .hero{padding:30px 22px}
-  .steps,.links2{grid-template-columns:1fr}
-  .rc{grid-template-columns:auto 1fr}.pc{grid-column:2;text-align:left}.meter,.rc .btns{grid-column:1/3}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+
+/* ================= ANIMATED TECH BACKGROUND ================= */
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(circle at 15% 15%, #F4F8FF 0%, #E6F0FC 45%, #DCE9FA 100%);
 }
-@media (max-width:1060px){
-  .links a{padding:8px 8px;font-size:.88rem}
+
+.bg-grid-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(11, 77, 162, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 77, 162, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 50%, transparent 100%);
 }
-@media (max-width:860px){
-  .intro{grid-template-columns:1fr}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.48;
+  will-change: transform;
 }
-@media (max-width:700px){
-  .stage{aspect-ratio:auto;min-height:440px}
-  .dctl{flex-wrap:wrap;justify-content:space-between}
-  .dots{order:5;flex-basis:100%}
-  #dFull{margin-left:auto}
+
+.bg-orb-1 {
+  width: 520px;
+  height: 520px;
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(28, 110, 213, 0.36) 0%, rgba(11, 77, 162, 0) 70%);
+  animation: orbDrift1 20s ease-in-out infinite alternate;
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* ---------- Tham quan trang web (tự động sau thuyết trình) ---------- */
-.tr-spot{position:fixed;z-index:80;pointer-events:none;border-radius:18px;box-shadow:0 0 0 9999px rgba(8,20,36,.6),0 0 0 3px var(--accent),0 0 28px 4px rgba(247,148,29,.45);transition:top .5s cubic-bezier(.2,.7,.2,1),left .5s cubic-bezier(.2,.7,.2,1),width .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1),opacity .3s}
-.tr-spot.off{opacity:0}
-.tr-veil{position:fixed;inset:0;z-index:79;background:rgba(8,20,36,.6);opacity:0;pointer-events:none;transition:opacity .3s}
-.tr-veil.on{opacity:1}
-.tr-card{position:fixed;z-index:81;left:50%;bottom:16px;transform:translate(-50%,24px);opacity:0;width:min(580px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-top:4px solid var(--accent);border-radius:16px;padding:14px 16px 12px;box-shadow:0 14px 44px rgba(0,0,0,.4);transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .3s}
-.tr-card.on{transform:translate(-50%,0);opacity:1}
-.tr-k{font-size:.78rem;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
-.tr-card h4{margin:2px 0 4px;font-size:1.15rem;font-weight:800}
-.tr-card p{margin:0 0 10px;font-size:.92rem;line-height:1.5}
-.tr-bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:10px}
-.tr-bar i{display:block;height:100%;width:0;background:var(--accent)}
-.tr-dots{display:flex;gap:5px;margin-bottom:10px}
-.tr-dots b{flex:1;height:4px;border-radius:4px;background:var(--line)}
-.tr-dots b.d{background:var(--lib)}
-.tr-dots b.c{background:var(--accent)}
-.tr-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.tr-ctl .btn{padding:6px 12px;font-size:.85rem}
-.tr-ctl .sp{flex:1}
-.tr-ctl .btn:disabled{opacity:.4;pointer-events:none}
-.slide.cover .tr-go{background:var(--accent);border-color:var(--accent);color:#1a1200;margin-top:.8em;font-size:.95em}
-.slide.cover .tr-go:hover{background:#fff;border-color:#fff;color:var(--brand)}
-.slide.cover .tr-cd{font-size:.8em;margin-top:.6em;color:#dce8fb}
-.slide.cover .tr-cd button{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;font:inherit;padding:0 .3em}
-.tr-lit .panel,.tr-lit .rec,.tr-lit .rc,.tr-lit .mem,.tr-lit .crit li,.tr-lit .steps li,.tr-lit .map,.tr-lit .vid,.tr-lit .deck,.tr-lit iframe,.tr-lit .links2 a{box-shadow:0 0 0 2px var(--accent),0 8px 24px rgba(247,148,29,.35);animation:trGlow 1.6s ease-in-out infinite alternate}
-.tr-lit h2{text-shadow:0 0 18px rgba(247,148,29,.55)}
-@keyframes trGlow{from{box-shadow:0 0 0 2px var(--accent),0 4px 14px rgba(247,148,29,.2)}to{box-shadow:0 0 0 3px var(--accent),0 10px 30px rgba(247,148,29,.5)}}
-@media (prefers-reduced-motion:reduce){.tr-lit *{animation:none!important}}
-@media (prefers-reduced-motion:reduce){.tr-spot,.tr-card,.tr-veil{transition:none}}
+
+.bg-orb-2 {
+  width: 480px;
+  height: 480px;
+  top: 38%;
+  right: -130px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.32) 0%, rgba(11, 77, 162, 0) 70%);
+  animation: orbDrift2 24s ease-in-out infinite alternate;
+}
+
+.bg-orb-3 {
+  width: 420px;
+  height: 420px;
+  bottom: -100px;
+  left: 24%;
+  background: radial-gradient(circle, rgba(249, 178, 0, 0.22) 0%, rgba(249, 178, 0, 0) 70%);
+  animation: orbDrift3 22s ease-in-out infinite alternate;
+}
+
+#bgCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.site-header, main, .site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scroll progress bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--brand-accent), var(--brand-primary-light));
+  z-index: 1000;
+  transition: width 0.1s linear;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ================= KEYFRAME ANIMATIONS ================= */
+@keyframes orbDrift1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(110px, 80px) scale(1.12); }
+}
+
+@keyframes orbDrift2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-120px, -90px) scale(1.15); }
+}
+
+@keyframes orbDrift3 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(90px, -70px) scale(1.1); }
+}
+
+@keyframes fadeUpIn {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(249, 178, 0, 0.45); }
+  70% { box-shadow: 0 0 0 10px rgba(249, 178, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(249, 178, 0, 0); }
+}
+
+@keyframes circuitDash {
+  to { stroke-dashoffset: -120; }
+}
+
+@keyframes cardPopIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= NAVBAR ================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 14px rgba(7, 43, 97, 0.06);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 72px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  min-width: max-content;
+}
+
+.brand-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.brand-group:hover .brand-mark { transform: scale(1.06); }
+
+.brand-uni {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-uni strong {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--brand-primary-dark);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand-uni span {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--brand-primary);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand-divider {
+  width: 1.5px;
+  height: 30px;
+  background: var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.brand-dept {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.brand-dept strong {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+  white-space: nowrap;
+}
+
+.brand-dept span {
+  font-size: 0.7rem;
+  font-style: italic;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 11px;
+  min-height: 38px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-main);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-links a svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+.nav-links a:hover {
+  background-color: var(--brand-soft);
+  color: var(--brand-primary);
+}
+
+.nav-links a.active,
+.nav-links a[aria-current="true"] {
+  background-color: var(--brand-primary);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(11, 77, 162, 0.25);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nav-search {
+  position: relative;
+  flex-shrink: 0;
+  width: 165px;
+  transition: width 0.25s ease;
+}
+
+.nav-search:focus-within { width: 210px; }
+
+.nav-search input {
+  width: 100%;
+  height: 38px;
+  padding: 0 34px 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-alt);
+  font-family: inherit;
+  font-size: 0.82rem;
+  color: var(--text-main);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-search input:focus {
+  outline: none;
+  background: #FFFFFF;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(11, 77, 162, 0.14);
+}
+
+.nav-search-btn {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.nav-search-btn:hover { color: var(--brand-primary); }
+
+.search-results-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  max-height: 360px;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 8px;
+  display: none;
+  z-index: 200;
+}
+
+.search-results-dropdown.open { display: block; animation: cardPopIn 0.2s ease both; }
+
+.search-item {
+  display: block;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  color: var(--text-main);
+  transition: background 0.15s ease;
+}
+
+.search-item:hover { background: var(--brand-soft); }
+.search-item small { display: block; color: var(--text-muted); font-size: 0.75rem; }
+
+.burger-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: #FFFFFF;
+  color: var(--brand-primary-dark);
+}
+
+/* ================= HERO BANNER ================= */
+.hero-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #072B61 0%, #0B4DA2 44%, #1C74E4 100%);
+  color: #FFFFFF;
+  padding: 52px 0 68px;
+}
+
+.hero-circuit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.circuit-trace-anim {
+  stroke-dasharray: 12 18;
+  animation: circuitDash 7s linear infinite;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-script {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.05rem;
+  font-weight: 700;
+  color: var(--brand-accent);
+  margin-bottom: 4px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  animation: fadeUpIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.85rem, 3.3vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 16px rgba(7, 43, 97, 0.35);
+  animation: fadeUpIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.hero-subtitle {
+  margin: 0 0 24px;
+  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 580px;
+  animation: fadeUpIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  animation: fadeUpIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+}
+
+.btn-hero-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 24px;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  color: var(--brand-primary-dark);
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: 0 8px 20px rgba(7, 43, 97, 0.28);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.btn-hero-primary svg { transition: transform 0.22s ease; }
+
+.btn-hero-primary:hover {
+  transform: translateY(-2px);
+  background: #F8FAFC;
+  box-shadow: 0 12px 26px rgba(7, 43, 97, 0.36);
+}
+
+.btn-hero-primary:hover svg { transform: translateX(4px); }
+
+.btn-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.9rem;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.22s ease, transform 0.22s ease;
+}
+
+.btn-hero-secondary:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-2px);
+}
+
+.hero-visual-panel {
+  position: relative;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 44px rgba(4, 24, 58, 0.28);
+  animation: fadeUpIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 180ms both, floatSlow 6s ease-in-out 1s infinite;
+}
+
+.hero-visual-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(249, 178, 0, 0.2);
+  border: 1px solid rgba(249, 178, 0, 0.55);
+  color: #FFE082;
+  font-size: 0.76rem;
+  font-weight: 700;
+  animation: pulseRing 2.8s infinite;
+}
+
+.hero-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.hero-stat-box {
+  background: rgba(7, 43, 97, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.hero-stat-box:hover {
+  transform: translateY(-2px);
+  background: rgba(7, 43, 97, 0.65);
+  border-color: rgba(249, 178, 0, 0.45);
+}
+
+.hero-stat-box strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.hero-stat-box span {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hero-slogan-float {
+  margin-top: 14px;
+  text-align: right;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #FFE082;
+  line-height: 1.15;
+}
+
+.hero-dots {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.hero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #FFFFFF;
+  background: transparent;
+  padding: 0;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.hero-dot.active {
+  width: 28px;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+}
+
+/* ================= QUICK-ACCESS BAR ================= */
+.quick-strip-wrap {
+  position: relative;
+  z-index: 10;
+  margin-top: -34px;
+  margin-bottom: 32px;
+}
+
+.quick-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  background: var(--bg-surface-solid);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 18px 10px;
+  min-height: 98px;
+  position: relative;
+  transition: background-color 0.22s ease;
+}
+
+.quick-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  background: var(--border-subtle);
+}
+
+.quick-item:hover { background: var(--brand-soft); }
+
+.quick-item svg {
+  width: 30px;
+  height: 30px;
+  color: var(--brand-primary);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.quick-item:hover svg { transform: translateY(-4px) scale(1.08); }
+
+.quick-item span {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.3;
+}
+
+/* ================= BENTO 6-CARD SHOWCASE ================= */
+.showcase-section { padding: 8px 0 36px; }
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.bento-card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.bento-tab-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  background: var(--brand-primary);
+  color: #FFFFFF;
+  padding: 10px 20px 10px 16px;
+  border-bottom-right-radius: 18px;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.bento-tab-head svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+.bento-body {
+  padding: 16px 18px 18px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 12px;
+  align-items: center;
+  flex: 1;
+}
+
+.bento-text p {
+  margin: 0 0 10px;
+  font-size: 0.84rem;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+
+.check-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+
+.check-list li svg {
+  width: 15px;
+  height: 15px;
+  color: var(--brand-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.btn-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-primary);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-card:hover {
+  background: var(--brand-primary-hover);
+  transform: translateX(3px);
+  box-shadow: 0 4px 12px rgba(11, 77, 162, 0.24);
+}
+
+.bento-visual {
+  position: relative;
+  height: 150px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #EBF3FD 0%, #D6E7FA 100%);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 6px 16px rgba(11, 77, 162, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transform: perspective(600px) rotateY(-6deg);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-card:hover .bento-visual {
+  transform: perspective(600px) rotateY(0deg) scale(1.03);
+}
+
+.bento-visual svg { width: 78%; height: 78%; transition: transform 0.32s ease; }
+.bento-card:hover .bento-visual svg { transform: scale(1.05); }
+
+/* 6th card: News & Resources */
+.news-card { padding: 16px 18px 18px; }
+
+.news-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.news-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+}
+
+.news-card-more { font-size: 0.8rem; font-weight: 700; color: var(--brand-primary); }
+.news-card-more:hover { text-decoration: underline; }
+
+.news-list { display: flex; flex-direction: column; gap: 10px; }
+
+.news-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-alt);
+  border: 1px solid transparent;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.news-row:hover {
+  background: var(--brand-soft);
+  border-color: var(--border-subtle);
+  transform: translateX(3px);
+}
+
+.news-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--brand-primary);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.news-thumb.muted { background: #94A3B8; }
+.news-thumb svg { width: 18px; height: 18px; }
+.news-info { min-width: 0; flex: 1; }
+.news-info strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.news-info span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ================= CONTENT SECTIONS ================= */
+.page-section { padding: 30px 0; }
+
+.section-card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--bg-page);
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brand-primary);
+  background: var(--brand-soft);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 6px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.section-sub {
+  margin: 6px 0 0;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  max-width: 820px;
+}
+
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+.info-panel {
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+.info-panel:hover {
+  border-color: var(--brand-primary-light);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-3px);
+}
+
+.info-panel h3 {
+  margin: 0 0 8px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--brand-primary-dark);
+}
+
+.info-panel p { margin: 0; font-size: 0.88rem; color: var(--text-body); }
+
+.panel-sub {
+  font-size: 0.82rem !important;
+  font-weight: 600;
+  color: var(--brand-primary) !important;
+  margin-bottom: 8px !important;
+}
+
+.major-highlight {
+  border: 2px solid var(--brand-primary);
+  background: linear-gradient(180deg, #F3F8FF 0%, #FFFFFF 100%);
+}
+
+.badge-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-primary);
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+
+/* Timeline Lịch sử Khoa */
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.tl-item {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--brand-primary);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tl-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.tl-year {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+  background: var(--brand-soft);
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 6px;
+}
+
+.tl-item p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-body);
+  line-height: 1.45;
+}
+
+/* Sub-block heading inside sections */
+.sub-block-title {
+  margin: 24px 0 12px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--brand-primary-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Leadership & Dept pills */
+.leader-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+}
+
+.leader-chip strong { color: var(--brand-primary-dark); }
+.leader-chip span { color: var(--text-muted); font-size: 0.78rem; }
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.spec-pill {
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-soft);
+  color: var(--brand-primary-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid #C8DCF6;
+}
+
+/* Interview Questions */
+.q-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px 24px;
+}
+
+.q-list li { font-size: 0.9rem; font-weight: 600; color: var(--text-main); }
+
+/* Video Section */
+.video-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.video-player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: linear-gradient(135deg, #072B61 0%, #0B4DA2 100%);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-player iframe { width: 100%; height: 100%; border: 0; }
+
+.video-empty { text-align: center; color: #FFFFFF; padding: 24px; }
+.video-empty b { display: block; font-size: 1.05rem; margin: 10px 0 4px; }
+.video-empty span { font-size: 0.85rem; color: rgba(255, 255, 255, 0.8); }
+
+.video-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-play {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(11, 77, 162, 0.92);
+  border: 3px solid #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.22s ease;
+}
+
+.video-face:hover .video-play { transform: scale(1.1); }
+.video-play svg { width: 28px; height: 28px; fill: currentColor; margin-left: 3px; }
+
+/* Members Filter & Grid */
+.filter-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+
+.chip-btn {
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-alt);
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.chip-btn:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  transform: translateY(-1px);
+}
+
+.chip-btn[aria-pressed="true"] {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(11, 77, 162, 0.22);
+}
+
+.members-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 14px;
+}
+
+.mem-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--c, var(--brand-primary));
+  animation: cardPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms) both;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.mem-card:hover {
+  transform: translateY(-3px);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+}
+
+.mem-card.lead {
+  background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%);
+  border-color: #BFDBFE;
+}
+
+.mem-av {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--brand-primary);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(11, 77, 162, 0.16);
+}
+
+.mem-av img { width: 100%; height: 100%; object-fit: cover; }
+
+.mem-info { min-width: 0; flex: 1; }
+.mem-info h3 { margin: 0 0 2px; font-size: 0.94rem; font-weight: 700; color: var(--text-main); }
+.mem-meta { margin: 0 0 6px; font-size: 0.76rem; color: var(--text-muted); }
+
+.mem-roles { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
+
+.role-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-soft);
+  color: var(--brand-primary-dark);
+}
+
+.role-pill.lead { background: #FEF3C7; color: #92400E; }
+
+.mem-team { font-size: 0.74rem; font-weight: 700; color: var(--c, var(--brand-primary)); }
+
+/* Project Definition List & Links */
+.dl-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px 14px;
+  font-size: 0.88rem;
+}
+
+.dl-grid dt { font-weight: 700; color: var(--text-muted); }
+.dl-grid dd { margin: 0; font-weight: 600; color: var(--text-main); }
+
+.links-stack { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+.res-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.res-link:not(.off):hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-sm);
+  background: #FFFFFF;
+}
+
+.res-link.off { opacity: 0.68; cursor: default; }
+
+.res-link svg {
+  width: 24px;
+  height: 24px;
+  color: var(--brand-primary);
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.res-link b { display: block; font-size: 0.9rem; color: var(--text-main); }
+.res-link span { display: block; font-size: 0.78rem; color: var(--text-muted); }
+
+/* ================= FOOTER ================= */
+.site-footer {
+  background: var(--brand-primary-dark);
+  color: #FFFFFF;
+  padding: 26px 0;
+  margin-top: 28px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.footer-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.footer-logo-wrap { display: flex; align-items: center; gap: 10px; }
+.footer-logo-wrap .brand-mark { --logo: #FFFFFF; width: 38px; height: 38px; }
+
+.footer-uni { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; line-height: 1.25; }
+.footer-sep { width: 1px; height: 28px; background: rgba(255, 255, 255, 0.25); }
+.footer-tagline { font-size: 0.92rem; font-style: italic; color: rgba(255, 255, 255, 0.9); }
+.footer-meta { font-size: 0.8rem; color: rgba(255, 255, 255, 0.76); margin-top: 8px; }
+
+.footer-socials { display: flex; align-items: center; gap: 10px; }
+
+.social-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--brand-primary-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 800;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.social-circle:hover {
+  transform: translateY(-3px);
+  background: var(--brand-accent);
+  color: var(--brand-primary-dark);
+}
+
+.social-circle svg { width: 18px; height: 18px; }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1200px) {
+  .brand-divider, .brand-dept { display: none; }
+}
+
+@media (max-width: 1080px) {
+  .bento-grid { grid-template-columns: repeat(2, 1fr); }
+  .quick-strip { grid-template-columns: repeat(3, 1fr); }
+  .quick-item:nth-child(3)::after { display: none; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 960px) {
+  .burger-btn { display: inline-flex; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 20px 18px;
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-md);
+  }
+  .nav-links.open { display: flex; animation: cardPopIn 0.2s ease both; }
+  .nav-search { display: none; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .grid-3, .grid-2, .video-grid, .links-stack { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .bento-grid, .grid-4 { grid-template-columns: 1fr; }
+  .bento-body { grid-template-columns: 1fr; }
+  .bento-visual { height: 120px; transform: none; }
+  .quick-strip { grid-template-columns: repeat(2, 1fr); }
+  .quick-item:nth-child(even)::after { display: none; }
+  .section-card { padding: 20px 16px; }
+  .dl-grid { grid-template-columns: 1fr; gap: 4px; }
+  .dl-grid dt { margin-top: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .bg-orb { animation: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="iuh" viewBox="9 17 67 77"><g style="fill:var(--logo)"><path d="M74.49 52.43 63.74 47.62 52.99 52.43V71.97L63.74 67.16 74.49 71.97V52.43Z"/><path d="M74.49 23.14 63.74 18.33 52.99 23.14V42.68L63.74 37.87 74.49 42.68V23.14Z"/><path d="M10 23.14V42.68L18.85 18.34 10 23.14Z"/><path d="M22.65 18.34 31.5 42.68V23.14L22.65 18.34Z"/><path d="M31.5 69.33V51.62H10V72.07C10 83.77 19.58 93.24 31.38 93.24H52.99V71.96H34.15C32.68 71.96 31.49 70.78 31.49 69.32L31.5 69.33Z"/></g><g fill="#F9B200"><path d="M18.93 18.33V37.87L10 42.68 18.85 18.34 18.93 18.33Z"/><path d="M31.5 42.68 22.58 37.87V18.33L22.65 18.34 31.5 42.68Z"/></g></symbol></svg>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" stroke-width="3.5" stroke-dasharray="2.35 2.35"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 5v15"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol></svg>
+<!-- ANIMATED TECH BACKGROUND STAGE -->
+<div class="bg-stage" aria-hidden="true">
+  <div class="bg-grid-pattern"></div>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+  <canvas id="bgCanvas"></canvas>
+</div>
 
-<div class="topbar"><div class="wrap"><span>Trường Đại học Công nghiệp TP.HCM</span><span><a href="https://iuh.edu.vn/" target="_blank" rel="noopener">Trang chủ IUH</a><a href="https://fet.iuh.edu.vn/" target="_blank" rel="noopener">Website khoa</a></span></div></div>
+<div id="scroll-progress" aria-hidden="true"></div>
 
-<nav class="nav" aria-label="Menu chính"><div class="wrap">
-  <a class="logo" href="#top"><svg class="mark" role="img" aria-label="IUH"><use href="#iuh"/></svg>Khoa Công nghệ Điện tử</a>
-  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
-  <div class="links" id="menu">
-    <a href="#gioi-thieu">Giới thiệu</a><a href="#khoa">Khoa</a><a href="#nganh">Ngành học</a><a href="#phong-van">Phỏng vấn</a><a href="#video">Video</a><a href="#thanh-vien">Thành viên</a><a href="#do-an">Đồ án</a>
+<!-- SVG Symbols (IUH Logo preserved verbatim) -->
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="iuh" viewBox="9 17 67 77">
+    <g style="fill:var(--logo)">
+      <path d="M74.49 52.43 63.74 47.62 52.99 52.43V71.97L63.74 67.16 74.49 71.97V52.43Z"></path>
+      <path d="M74.49 23.14 63.74 18.33 52.99 23.14V42.68L63.74 37.87 74.49 42.68V23.14Z"></path>
+      <path d="M10 23.14V42.68L18.85 18.34 10 23.14Z"></path>
+      <path d="M22.65 18.34 31.5 42.68V23.14L22.65 18.34Z"></path>
+      <path d="M31.5 69.33V51.62H10V72.07C10 83.77 19.58 93.24 31.38 93.24H52.99V71.96H34.15C32.68 71.96 31.49 70.78 31.49 69.32L31.5 69.33Z"></path>
+    </g>
+    <g fill="#F9B200">
+      <path d="M18.93 18.33V37.87L10 42.68 18.85 18.34 18.93 18.33Z"></path>
+      <path d="M31.5 42.68 22.58 37.87V18.33L22.65 18.34 31.5 42.68Z"></path>
+    </g>
+  </symbol>
+</svg>
+
+<!-- HEADER / NAVBAR -->
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="#top" class="brand-group" aria-label="Trang chủ Công nghệ Kỹ thuật Máy tính IUH">
+      <div class="brand-logo-wrap">
+        <svg class="brand-mark" aria-hidden="true"><use href="#iuh"></use></svg>
+        <div class="brand-uni">
+          <strong>Đại học Công nghiệp</strong>
+          <span>Thành phố Hồ Chí Minh</span>
+        </div>
+      </div>
+      <div class="brand-divider" aria-hidden="true"></div>
+      <div class="brand-dept">
+        <strong>Công nghệ Kỹ thuật Máy tính</strong>
+        <span>Tri thức – Sáng tạo – Hội nhập</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="menu" aria-label="Điều hướng chính">
+      <a href="#top" class="active" aria-current="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        Trang chủ
+      </a>
+      <a href="#gioi-thieu">Giới thiệu</a>
+      <a href="#khoa">Khoa &amp; CSVC</a>
+      <a href="#nganh">Ngành học</a>
+      <a href="#phong-van">Phỏng vấn</a>
+      <a href="#thanh-vien">Thành viên</a>
+      <a href="#do-an">Đồ án</a>
+    </nav>
+
+    <div class="nav-right">
+      <div class="nav-search">
+        <input type="search" id="searchInput" placeholder="Tìm kiếm..." aria-label="Tìm kiếm nội dung hoặc thành viên">
+        <button type="button" class="nav-search-btn" id="searchBtn" aria-label="Tìm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <div class="search-results-dropdown" id="searchDropdown" role="listbox" aria-label="Kết quả tìm kiếm"></div>
+      </div>
+
+      <button type="button" class="burger-btn" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
   </div>
-</div></nav>
-
-<div class="wrap" id="top">
-<header class="hero">
-  <h1>Khoa Công nghệ Điện tử IUH</h1>
-  <p>Cẩm nang cho tân sinh viên: khoa có những ngành nào, học ở đâu và các anh chị đang học nghĩ gì về ngành của mình.</p>
-  <ul class="facts"><li>Giới thiệu khoa và địa điểm học</li><li>Các ngành và chuyên ngành</li><li>Phỏng vấn sinh viên</li></ul>
-  <div class="cta"><a class="btn fill" href="#nganh">Xem các ngành học</a><a class="btn" href="#khoa">Địa điểm của khoa</a><a class="btn" href="#phong-van">Sinh viên nói gì</a><a class="btn" href="#video">Xem video</a><a class="btn" href="#do-an">Thông tin đồ án</a></div>
 </header>
 
-<section id="gioi-thieu">
-  <h2>Giới thiệu</h2>
-  <p class="sub">Đồ án cuối kỳ môn Kỹ năng làm việc nhóm của nhóm Cá chép hóa rồng, lớp DHDTMT22B: làm video giúp thí sinh tìm hiểu các ngành của Khoa Công nghệ Điện tử.</p>
-  <div class="intro">
-    <div class="panel"><h3>Vì sao làm?</h3><p>Nhiều bạn chọn ngành khi chưa biết học gì và ra làm gì. Nhóm muốn cho thí sinh một cái nhìn thật từ chính sinh viên.</p></div>
-    <div class="panel"><h3>Nhóm đã làm gì?</h3><p>Giới thiệu khoa và địa điểm học, tìm hiểu các ngành, phỏng vấn sinh viên về cảm nhận khi học ngành của mình.</p></div>
-    <div class="panel"><h3>Bạn xem được gì?</h3><p>Thông tin các ngành, địa điểm của khoa, lời chia sẻ của sinh viên và video tổng hợp của nhóm.</p></div>
-  </div>
-</section>
+<main id="top">
+  <!-- HERO BANNER -->
+  <section class="hero-banner">
+    <svg class="hero-circuit" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="#93C5FD" stroke-width="1.6" fill="none">
+        <path d="M40 80 H220 V160 H360 V90 H520"/>
+        <path class="circuit-trace-anim" d="M0 240 H140 V310 H300 V240 H460"/>
+        <path d="M80 370 H260 V340 H410"/>
+        <circle cx="220" cy="160" r="5" fill="#F9B200" stroke="none"/>
+        <circle cx="360" cy="90" r="5" fill="#93C5FD" stroke="none"/>
+        <circle cx="140" cy="310" r="5" fill="#93C5FD" stroke="none"/>
+        <circle cx="300" cy="240" r="5" fill="#F9B200" stroke="none"/>
+        <circle r="5" fill="#F9B200" stroke="none">
+          <animateMotion dur="5s" repeatCount="indefinite" path="M40 80 H220 V160 H360 V90 H520"/>
+        </circle>
+        <circle r="4" fill="#FFFFFF" stroke="none">
+          <animateMotion dur="6.5s" repeatCount="indefinite" path="M80 370 H260 V340 H410"/>
+        </circle>
+      </g>
+    </svg>
 
-<section id="khoa">
-  <h2>Giới thiệu khoa</h2>
-  <p class="sub">Khoa Công nghệ Điện tử (Faculty of Electronics Technology), Trường Đại học Công nghiệp TP.HCM, 12 Nguyễn Văn Bảo, Gò Vấp.</p>
-  <h3 style="margin:8px 0 12px">Địa điểm của khoa</h3>
-  <div class="intro" id="locs"></div>
-</section>
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-script">Cẩm nang</div>
+        <h1 class="hero-title" id="heroHeadline">Ngành Công nghệ Kỹ thuật Máy tính – IUH</h1>
+        <p class="hero-subtitle" id="heroSubtext">“Đồng hành cùng tân sinh viên khám phá lịch sử Khoa Công nghệ Điện tử (từ 1970), hệ thống phòng lab chuyên sâu tại Tòa X tầng 7–8 và định hướng nghề nghiệp bán dẫn – vi mạch – hệ thống nhúng.”</p>
+        <div class="hero-actions">
+          <a href="#nganh" class="btn-hero-primary">
+            Khám phá ngay
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#video" class="btn-hero-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20"/></svg>
+            Xem video nhóm
+          </a>
+        </div>
+      </div>
 
-<section id="nganh">
-  <h2>Các ngành học của khoa</h2>
-  <p class="sub">Thông tin theo sổ tay sinh viên của khoa; nhóm sẽ đối chiếu lại với sổ tay 2026 trước khi công bố.</p>
-  <div class="intro" id="majors"></div>
-</section>
-
-<section id="phong-van">
-  <h2>Sinh viên nói gì về ngành của mình</h2>
-  <p class="sub">Nhóm phỏng vấn sinh viên các ngành theo cùng một bộ câu hỏi.</p>
-  <div class="panel" style="margin-bottom:14px"><h3>Câu hỏi phỏng vấn</h3><ol id="qs"></ol></div>
-  <div class="intro" id="ivs"></div>
-</section>
-
-<section id="video">
-  <h2>Video giới thiệu</h2>
-  <p class="sub">Video cuối kỳ của nhóm giới thiệu khoa và các ngành học cho thí sinh.</p>
-  <div class="vgrid">
-    <div class="player" id="player"></div>
-    <div class="panel">
-      <h3>Trong video</h3>
-      <ul>
-        <li>Giới thiệu nhóm và mục đích video</li>
-        <li>Giới thiệu khoa và địa điểm học</li>
-        <li>Các ngành và chuyên ngành</li>
-        <li>Phỏng vấn sinh viên và lời nhắn cho thí sinh</li>
-      </ul>
-      <p style="margin:12px 0 0;font-size:.88rem;color:var(--muted)">Thời lượng 10–15 phút.</p>
-      <p style="margin:10px 0 0"><a class="btn" id="ytOpen" target="_blank" rel="noopener" hidden>Mở trên YouTube</a></p>
+      <div class="hero-visual-panel">
+        <div class="hero-visual-top">
+          <span class="hero-badge">Khoa Công nghệ Điện tử · Tòa X (Tầng 7–8)</span>
+          <span style="font-size:0.78rem;color:rgba(255,255,255,0.85);font-weight:600;">Lớp DHDTMT22B</span>
+        </div>
+        <div class="hero-stats-grid">
+          <div class="hero-stat-box">
+            <strong>Từ 1970</strong>
+            <span>Tiền thân Ban Điện Don Bosco</span>
+          </div>
+          <div class="hero-stat-box">
+            <strong>4 Bộ môn</strong>
+            <span>Đào tạo Đại học, Thạc sĩ &amp; Tiến sĩ</span>
+          </div>
+          <div class="hero-stat-box">
+            <strong>Lab chuyên sâu</strong>
+            <span>Vi mạch, IoT, PLC, Thị giác máy tính</span>
+          </div>
+          <div class="hero-stat-box">
+            <strong>11 Thành viên</strong>
+            <span>Nhóm Cá chép hóa rồng</span>
+          </div>
+        </div>
+        <div class="hero-slogan-float">Học tại IUH<br>Kiến tạo tương lai!</div>
+      </div>
     </div>
-  </div>
-</section>
 
-<section id="thanh-vien">
-  <h2>Thành viên nhóm Cá chép hóa rồng</h2>
-  <p class="sub">Khẩu hiệu: “Cá chép hóa rồng đồng lòng tiến bước” · 11 thành viên, chia thành 3 nhóm phụ trách: khảo sát, phân tích và thiết kế.</p>
-  <div class="chips" role="group" aria-label="Lọc theo nhóm phụ trách">
-    <button class="chip" data-t="all" aria-pressed="true">Tất cả</button>
-    <button class="chip" data-t="ks" aria-pressed="false">Khảo sát</button>
-    <button class="chip" data-t="pt" aria-pressed="false">Phân tích</button>
-    <button class="chip" data-t="tk" aria-pressed="false">Thiết kế</button>
-  </div>
-  <ul class="members" id="members"></ul>
-</section>
-
-<section id="do-an">
-  <h2>Thông tin đồ án</h2>
-  <p class="sub">Báo cáo cuối kỳ môn Kỹ năng làm việc nhóm, học kỳ 1 năm học 2026–2027.</p>
-  <div class="pgrid">
-    <div class="panel">
-      <h3>Tổng quan</h3>
-      <dl class="dl">
-        <dt>Chủ đề</dt><dd>Giới thiệu Khoa Công nghệ Điện tử và các ngành học</dd>
-        <dt>Môn học</dt><dd>Kỹ năng làm việc nhóm</dd>
-        <dt>Lớp</dt><dd>DHDTMT22B</dd>
-        <dt>Mã lớp học phần</dt><dd>4203003848</dd>
-        <dt>Giảng viên</dt><dd>Nguyễn Ngọc Tuấn</dd>
-        <dt>Thời gian</dt><dd>01/11/2026 – 30/11/2026</dd>
-        <dt>Kinh phí</dt><dd>Đang cập nhật</dd>
-        <dt>Sản phẩm</dt><dd>Video cho tân sinh viên và website</dd>
-      </dl>
+    <div class="hero-dots" role="tablist" aria-label="Điểm nổi bật">
+      <button type="button" class="hero-dot active" data-slide="0" aria-label="Tổng quan ngành"></button>
+      <button type="button" class="hero-dot" data-slide="1" aria-label="Thực hành & Vi mạch"></button>
+      <button type="button" class="hero-dot" data-slide="2" aria-label="Cơ hội tương lai"></button>
     </div>
-    <div class="links2" id="links"></div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="cols">
+  <!-- QUICK ACCESS STRIP -->
+  <div class="container quick-strip-wrap reveal">
+    <nav class="quick-strip" aria-label="Truy cập nhanh">
+      <a href="#khoa" class="quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-5.5"/></svg>
+        <span>Lịch sử &amp;<br>Ban lãnh đạo</span>
+      </a>
+      <a href="#nganh" class="quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h7"/></svg>
+        <span>Chương trình<br>đào tạo</span>
+      </a>
+      <a href="#khoa" class="quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg>
+        <span>Cơ sở vật chất<br>Tòa X (Tầng 7–8)</span>
+      </a>
+      <a href="#video" class="quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 2v5M15 2v5M9 17v5M15 17v5M2 9h5M2 15h5M17 9h5M17 15h5"/></svg>
+        <span>Học thực hành<br>&amp; Video</span>
+      </a>
+      <a href="#nganh" class="quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <span>Cơ hội<br>tương lai</span>
+      </a>
+      <a href="#phong-van" class="quick-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5M12 15h.01"/></svg>
+        <span>Phỏng vấn<br>sinh viên</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- 6-CARD BENTO GRID -->
+  <section class="showcase-section">
+    <div class="container">
+      <div class="bento-grid">
+        <article class="bento-card reveal" style="--delay:0ms">
+          <div class="bento-tab-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+            Giới thiệu về khoa
+          </div>
+          <div class="bento-body">
+            <div class="bento-text">
+              <p>Thành lập từ tiền thân Ban Điện (31/01/1970), hiện đặt tại Tòa X tầng 7–8, đào tạo đến bậc Tiến sĩ.</p>
+              <ul class="check-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>4 bộ môn chuyên môn vững mạnh</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Đội ngũ GS, PGS, TS, ThS, NCS</li>
+              </ul>
+              <a href="#khoa" class="btn-card">Tìm hiểu thêm →</a>
+            </div>
+            <div class="bento-visual" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none">
+                <rect x="22" y="34" width="76" height="62" rx="6" fill="#FFFFFF" stroke="#0B4DA2" stroke-width="2.5"/>
+                <rect x="34" y="20" width="52" height="14" rx="3" fill="#0B4DA2"/>
+                <text x="60" y="30" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="800">TÒA X · IUH</text>
+                <g fill="#BFDBFE">
+                  <rect x="32" y="46" width="14" height="10" rx="2"/><rect x="53" y="46" width="14" height="10" rx="2"/><rect x="74" y="46" width="14" height="10" rx="2"/>
+                  <rect x="32" y="62" width="14" height="10" rx="2"/><rect x="53" y="62" width="14" height="10" rx="2"/><rect x="74" y="62" width="14" height="10" rx="2"/>
+                </g>
+                <rect x="50" y="78" width="20" height="18" rx="2" fill="#0B4DA2"/>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card reveal" style="--delay:70ms">
+          <div class="bento-tab-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Chương trình đào tạo
+          </div>
+          <div class="bento-body">
+            <div class="bento-text">
+              <p>Kết hợp chặt chẽ lý thuyết và thực hành qua 3 ngành trọng điểm cùng bậc Sau đại học:</p>
+              <ul class="check-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Công nghệ kỹ thuật Máy tính</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Điện tử – Viễn thông &amp; IoT AI</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Thạc sĩ (2016) &amp; Tiến sĩ (2022)</li>
+              </ul>
+              <a href="#nganh" class="btn-card">Xem chi tiết →</a>
+            </div>
+            <div class="bento-visual" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none">
+                <g stroke="#0B4DA2" stroke-width="2.5" stroke-linecap="round">
+                  <path d="M44 16v14M60 16v14M76 16v14M44 90v14M60 90v14M76 90v14"/>
+                  <path d="M16 44h14M16 60h14M16 76h14M90 44h14M90 60h14M90 76h14"/>
+                </g>
+                <rect x="30" y="30" width="60" height="60" rx="10" fill="#0B4DA2"/>
+                <rect x="42" y="42" width="36" height="36" rx="6" fill="#1C6ED5" stroke="#93C5FD" stroke-width="1.5"/>
+                <circle cx="60" cy="60" r="8" fill="#F9B200"/>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card reveal" style="--delay:140ms">
+          <div class="bento-tab-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
+            Cơ sở vật chất
+          </div>
+          <div class="bento-body">
+            <div class="bento-text">
+              <p>Trang bị đầy đủ máy hiện sóng, máy phát tín hiệu, PLC, vi điều khiển và các phòng lab chuyên sâu:</p>
+              <ul class="check-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Lab Thiết kế vi mạch &amp; DSP</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Lab IoT &amp; Thị giác máy tính</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Thiết bị đo kiểm điện tử chuẩn</li>
+              </ul>
+              <a href="#khoa" class="btn-card">Khám phá →</a>
+            </div>
+            <div class="bento-visual" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none">
+                <rect x="20" y="28" width="80" height="52" rx="6" fill="#FFFFFF" stroke="#0B4DA2" stroke-width="2.5"/>
+                <rect x="28" y="36" width="64" height="36" rx="3" fill="#E8F1FC"/>
+                <path d="M36 58 L48 46 L58 55 L72 42 L84 52" stroke="#0B4DA2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M52 80v12M68 80v12M40 92h40" stroke="#0B4DA2" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card reveal" style="--delay:60ms">
+          <div class="bento-tab-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+            Học thực hành
+          </div>
+          <div class="bento-body">
+            <div class="bento-text">
+              <p>Vận dụng lý thuyết vào thực tế qua các buổi thực hành lab, đồ án chuyên ngành và thực tập doanh nghiệp:</p>
+              <ul class="check-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Rèn kỹ năng sử dụng thiết bị</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Phát triển tư duy giải quyết vấn đề</li>
+              </ul>
+              <a href="#video" class="btn-card">Xem video →</a>
+            </div>
+            <div class="bento-visual" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="34" fill="#FFFFFF" stroke="#0B4DA2" stroke-width="2.5"/>
+                <path d="M45 52 L36 60 L45 68 M75 52 L84 60 L75 68 M64 46 L56 74" stroke="#0B4DA2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="90" cy="30" r="10" fill="#F9B200"/>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card reveal" style="--delay:130ms">
+          <div class="bento-tab-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            Cơ hội tương lai
+          </div>
+          <div class="bento-body">
+            <div class="bento-text">
+              <p>Nhu cầu nhân lực bán dẫn, vi mạch, tự động hóa và thiết bị điện tử thông minh tiếp tục tăng mạnh:</p>
+              <ul class="check-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Thiết kế vi mạch &amp; hệ thống nhúng</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Sản xuất, kiểm tra &amp; R&amp;D thiết bị</li>
+              </ul>
+              <a href="#nganh" class="btn-card">Xem lộ trình →</a>
+            </div>
+            <div class="bento-visual" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none">
+                <path d="M60 24 L20 44 L60 64 L100 44 Z" fill="#0B4DA2"/>
+                <path d="M36 52 V74 C36 82 47 88 60 88 C73 88 84 82 84 74 V52" fill="#1C6ED5" opacity="0.85"/>
+                <path d="M96 46 V72" stroke="#F9B200" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="96" cy="75" r="4" fill="#F9B200"/>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card news-card reveal" style="--delay:200ms">
+          <div class="news-card-head">
+            <div class="news-card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              Tài nguyên &amp; Đồ án
+            </div>
+            <a href="#do-an" class="news-card-more">Xem tất cả →</a>
+          </div>
+          <div class="news-list" id="quickLinksList"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: GIỚI THIỆU ĐỒ ÁN -->
+  <section id="gioi-thieu" class="page-section">
+    <div class="container">
+      <div class="section-card reveal">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Mục tiêu đồ án</span>
+            <h2 class="section-title">Giới thiệu dự án cẩm nang ngành học</h2>
+            <p class="section-sub">Đồ án cuối kỳ môn Kỹ năng làm việc nhóm của nhóm <strong>Cá chép hóa rồng</strong>, lớp <strong>DHDTMT22B</strong>: làm video giúp thí sinh tìm hiểu các ngành của Khoa Công nghệ Điện tử.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="info-panel">
+            <h3>Vì sao làm?</h3>
+            <p>Nhiều bạn chọn ngành khi chưa biết học gì và ra làm gì. Nhóm muốn cho thí sinh một cái nhìn thật từ chính sinh viên.</p>
+          </div>
+          <div class="info-panel">
+            <h3>Nhóm đã làm gì?</h3>
+            <p>Giới thiệu khoa và địa điểm học, tìm hiểu các ngành, phỏng vấn sinh viên về cảm nhận khi học ngành của mình.</p>
+          </div>
+          <div class="info-panel">
+            <h3>Bạn xem được gì?</h3>
+            <p>Thông tin các ngành, địa điểm của khoa, lời chia sẻ của sinh viên và video tổng hợp của nhóm.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: KHOA, LỊCH SỬ, GIẢNG VIÊN & CƠ SỞ VẬT CHẤT -->
+  <section id="khoa" class="page-section">
+    <div class="container">
+      <div class="section-card reveal">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Lịch sử · Giảng viên · Cơ sở vật chất</span>
+            <h2 class="section-title">Khoa Công nghệ Điện tử – IUH (Tòa X, tầng 7–8)</h2>
+            <p class="section-sub">Khoa Công nghệ Điện tử (Faculty of Electronics Technology), Trường Đại học Công nghiệp TP.HCM, 12 Nguyễn Văn Bảo, Gò Vấp — từng bước khẳng định vai trò đào tạo nguồn nhân lực chất lượng cao lĩnh vực điện tử và công nghệ kỹ thuật.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="https://iuh.edu.vn/" target="_blank" rel="noopener" class="btn-card">Trang chủ IUH ↗</a>
+            <a href="https://fet.iuh.edu.vn/" target="_blank" rel="noopener" class="btn-card" style="background:var(--brand-primary-dark);">Website Khoa ↗</a>
+          </div>
+        </div>
+
+        <h3 class="sub-block-title">1. Lịch sử hình thành &amp; phát triển</h3>
+        <div class="timeline-grid">
+          <div class="tl-item">
+            <span class="tl-year">31/01/1970</span>
+            <p>Tiền thân là <strong>Ban Điện</strong> thuộc Trường Trung học Kỹ thuật Don Bosco.</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1978</span>
+            <p>Hình thành <strong>Ban Điện tử</strong> trên cơ sở Ban Điện, mở rộng đào tạo điện tử.</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1999</span>
+            <p>Mở rộng quy mô đào tạo lên trình độ <strong>Cao đẳng</strong> cùng Trường CĐ Công nghiệp IV.</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">12/2004 – 2005</span>
+            <p>Phát triển thành <strong>Khoa Công nghệ Điện tử</strong> (IUH) và bắt đầu đào tạo trình độ <strong>Đại học</strong>.</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">2016 – 2022</span>
+            <p>Mở chương trình đào tạo trình độ <strong>Thạc sĩ (2016)</strong> và <strong>Tiến sĩ (2022)</strong>.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-block-title">2. Đội ngũ giảng viên &amp; 4 Bộ môn chuyên môn</h3>
+        <div class="info-panel" style="margin-bottom:14px;">
+          <p>Đội ngũ giảng viên có trình độ học thuật đa dạng gồm <strong>Giáo sư, Phó Giáo sư, Tiến sĩ, Thạc sĩ và nghiên cứu sinh</strong> trực tiếp giảng dạy, nghiên cứu và hướng dẫn sinh viên.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+            <div class="leader-chip"><strong>PGS.TS. Mai Thăng Long</strong><span>Trưởng khoa</span></div>
+            <div class="leader-chip"><strong>TS. Ong Mẫu Dũng</strong><span>Phó Trưởng khoa</span></div>
+            <div class="leader-chip"><strong>PGS.TS. Nguyễn Ngọc Sơn</strong><span>Phó Trưởng khoa</span></div>
+          </div>
+          <div class="tag-cloud" aria-label="Bốn bộ môn chính của khoa">
+            <span class="spec-pill">Bộ môn Điện tử công nghiệp</span>
+            <span class="spec-pill">Bộ môn Điện tử viễn thông</span>
+            <span class="spec-pill">Bộ môn Kỹ thuật máy tính</span>
+            <span class="spec-pill">Bộ môn Hệ thống thông minh</span>
+          </div>
+        </div>
+
+        <h3 class="sub-block-title">3. Cơ sở vật chất &amp; Hệ thống phòng thí nghiệm</h3>
+        <div class="grid-3" id="locs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: CÁC NGÀNH HỌC, CHƯƠNG TRÌNH & TƯƠNG LAI -->
+  <section id="nganh" class="page-section">
+    <div class="container">
+      <div class="section-card reveal">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Đào tạo &amp; Nghề nghiệp</span>
+            <h2 class="section-title">Các ngành đào tạo &amp; Định hướng tương lai</h2>
+            <p class="section-sub">Khoa xây dựng chương trình kết hợp giữa lý thuyết và thực hành, từ môn đại cương, cơ sở ngành đến thí nghiệm, dự án kỹ thuật và thực tập doanh nghiệp.</p>
+          </div>
+        </div>
+
+        <div class="grid-3" id="majors"></div>
+
+        <div class="grid-2" style="margin-top:18px;">
+          <div class="info-panel">
+            <h3>Đào tạo Sau đại học</h3>
+            <p>Bên cạnh 3 ngành đại học chính quy, Khoa Công nghệ Điện tử còn phụ trách đào tạo trình độ <strong>Thạc sĩ</strong> (từ năm 2016) và <strong>Tiến sĩ</strong> (từ năm 2022) ngành <strong>Kỹ thuật điện tử</strong>.</p>
+          </div>
+          <div class="info-panel">
+            <h3>Tương lai &amp; Cơ hội việc làm</h3>
+            <p>Cùng sự phát triển của <strong>công nghệ bán dẫn, vi mạch, tự động hóa và thiết bị điện tử thông minh</strong>, sinh viên tốt nghiệp có thể làm việc tại doanh nghiệp sản xuất, lắp ráp, kiểm tra, R&amp;D thiết bị điện tử; hoặc tham gia thiết kế vi mạch, hệ thống nhúng, tự động hóa, bảo trì kỹ thuật và học tập nâng cao.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: PHỎNG VẤN -->
+  <section id="phong-van" class="page-section">
+    <div class="container">
+      <div class="section-card reveal">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Tiếng nói sinh viên</span>
+            <h2 class="section-title">Sinh viên nói gì về ngành của mình</h2>
+            <p class="section-sub">Nhóm phỏng vấn sinh viên các ngành theo cùng một bộ câu hỏi.</p>
+          </div>
+        </div>
+        <div class="info-panel" style="margin-bottom:18px;">
+          <h3>Bộ 5 câu hỏi phỏng vấn</h3>
+          <ol class="q-list" id="qs"></ol>
+        </div>
+        <div class="grid-3" id="ivs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: VIDEO -->
+  <section id="video" class="page-section">
+    <div class="container">
+      <div class="section-card reveal">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Sản phẩm truyền thông</span>
+            <h2 class="section-title">Video giới thiệu cuối kỳ</h2>
+            <p class="section-sub">Video cuối kỳ của nhóm giới thiệu khoa và các ngành học cho thí sinh.</p>
+          </div>
+        </div>
+        <div class="video-grid">
+          <div class="video-player" id="player"></div>
+          <div class="info-panel" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <h3>Nội dung trong video</h3>
+              <ul class="check-list" style="margin-top:12px;">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Giới thiệu nhóm và mục đích video</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Giới thiệu khoa, Tòa X và phòng thí nghiệm</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Các ngành, chuyên ngành và cơ hội nghề nghiệp</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Phỏng vấn sinh viên và lời nhắn cho thí sinh</li>
+              </ul>
+            </div>
+            <div>
+              <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">Thời lượng dự kiến: 10–15 phút.</p>
+              <a class="btn-card" id="ytOpen" hidden target="_blank" rel="noopener">Mở trên YouTube ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: THÀNH VIÊN -->
+  <section id="thanh-vien" class="page-section">
+    <div class="container">
+      <div class="section-card reveal">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Đội ngũ thực hiện</span>
+            <h2 class="section-title">Thành viên nhóm Cá chép hóa rồng</h2>
+            <p class="section-sub">Khẩu hiệu: “Cá chép hóa rồng đồng lòng tiến bước” · 11 thành viên, chia thành 3 nhóm phụ trách: khảo sát, phân tích và thiết kế.</p>
+          </div>
+        </div>
+        <div class="filter-chips" role="group" aria-label="Lọc theo nhóm phụ trách">
+          <button type="button" class="chip-btn" data-t="all" aria-pressed="true">Tất cả (11)</button>
+          <button type="button" class="chip-btn" data-t="ks" aria-pressed="false">Nhóm khảo sát</button>
+          <button type="button" class="chip-btn" data-t="pt" aria-pressed="false">Nhóm phân tích</button>
+          <button type="button" class="chip-btn" data-t="tk" aria-pressed="false">Nhóm thiết kế</button>
+        </div>
+        <ul class="members-grid" id="members"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: THÔNG TIN ĐỒ ÁN -->
+  <section id="do-an" class="page-section">
+    <div class="container">
+      <div class="section-card reveal">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Hồ sơ học phần</span>
+            <h2 class="section-title">Thông tin đồ án &amp; Tài nguyên</h2>
+            <p class="section-sub">Báo cáo cuối kỳ môn Kỹ năng làm việc nhóm, học kỳ 1 năm học 2026–2027.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="info-panel">
+            <h3>Tổng quan đồ án</h3>
+            <dl class="dl-grid" style="margin-top:12px;">
+              <dt>Chủ đề</dt><dd>Giới thiệu Khoa Công nghệ Điện tử và các ngành học</dd>
+              <dt>Môn học</dt><dd>Kỹ năng làm việc nhóm</dd>
+              <dt>Lớp</dt><dd>DHDTMT22B</dd>
+              <dt>Mã lớp học phần</dt><dd>4203003848</dd>
+              <dt>Giảng viên</dt><dd>Nguyễn Ngọc Tuấn</dd>
+              <dt>Thời gian</dt><dd>01/11/2026 – 30/11/2026</dd>
+              <dt>Kinh phí</dt><dd>Đang cập nhật</dd>
+              <dt>Sản phẩm</dt><dd>Video cho tân sinh viên và website</dd>
+            </dl>
+          </div>
+          <div class="links-stack" id="links"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container footer-inner">
     <div>
-      <svg class="mark" role="img" aria-label="IUH"><use href="#iuh"/></svg>
-      <div>Nhóm Cá chép hóa rồng, lớp DHDTMT22B</div>
-      <div>Môn Kỹ năng làm việc nhóm, học kỳ 1 năm học 2026–2027</div>
-      <div>Giảng viên hướng dẫn: Nguyễn Ngọc Tuấn</div>
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <svg class="brand-mark" aria-hidden="true"><use href="#iuh"></use></svg>
+          <div class="footer-uni">Đại học Công nghiệp<br>Thành phố Hồ Chí Minh</div>
+        </div>
+        <div class="footer-sep" aria-hidden="true"></div>
+        <div class="footer-tagline">Tri thức – Sáng tạo – Hội nhập</div>
+      </div>
+      <div class="footer-meta">
+        Nhóm Cá chép hóa rồng, lớp DHDTMT22B · Môn Kỹ năng làm việc nhóm (HK1 2026–2027) · GVHD: Nguyễn Ngọc Tuấn
+      </div>
     </div>
-    <div>
-      <div><a href="#khoa">Khoa</a> · <a href="#nganh">Ngành học</a> · <a href="#video">Video</a> · <a href="#thanh-vien">Thành viên</a> · <a href="#do-an">Đồ án</a></div>
-      
+    <div class="footer-socials" aria-label="Liên kết nhanh">
+      <a href="https://iuh.edu.vn/" target="_blank" rel="noopener" class="social-circle" title="Trang chủ IUH" aria-label="Trang chủ IUH">IUH</a>
+      <a href="https://fet.iuh.edu.vn/" target="_blank" rel="noopener" class="social-circle" title="Website Khoa Công nghệ Điện tử" aria-label="Website Khoa Công nghệ Điện tử">FET</a>
+      <a href="https://github.com/thientin39/testing/tree/main" target="_blank" rel="noopener" class="social-circle" title="Mã nguồn GitHub" aria-label="Mã nguồn GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.23.66-.5v-1.69C6.73 19.91 6.14 18 6.14 18A2.69 2.69 0 0 0 5 16.5c-.91-.62.07-.6.07-.6a2.1 2.1 0 0 1 1.53 1.03 2.15 2.15 0 0 0 2.91.83 2.16 2.16 0 0 1 .63-1.34C8 16.17 5.62 15.31 5.62 11.5a3.87 3.87 0 0 1 1.03-2.71 3.58 3.58 0 0 1 .1-2.64s.84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.4.1 2.64a3.87 3.87 0 0 1 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91a2.39 2.39 0 0 1 .69 1.85V21c0 .27.16.59.67.5A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <a href="https://drive.google.com/drive/folders/1icW9oW0oLGlGaLtNGah-2yydIiY39oOk" target="_blank" rel="noopener" class="social-circle" title="Thư mục Google Drive minh chứng" aria-label="Google Drive minh chứng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      </a>
     </div>
   </div>
 </footer>
-</div>
 
 <script>
+/* ===== DỮ LIỆU ĐỒ ÁN & THÀNH VIÊN (GIỮ NGUYÊN TỪ FILE GỐC) ===== */
 var CONFIG={
   // Dán link video YouTube của nhóm (watch?v=..., youtu.be/..., shorts/...). Để trống nếu chưa có.
   VIDEO_URL:"",
@@ -551,164 +2053,429 @@ var AVATARS={
 };
 var TEAM={ks:["Nhóm khảo sát","--lib"],pt:["Nhóm phân tích","--cafe"],tk:["Nhóm thiết kế","--park"]};
 var MAJOR="Công nghệ kỹ thuật máy tính";
-var ICON={
-code:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
-doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
-video:'<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',
-pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
-folder:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
-coin:'<circle cx="12" cy="12" r="10"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2.2s1.3 1.8 3 2 3 .7 3 2-1.3 2.3-3 2.3a3.2 3.2 0 0 1-3.2-1.8"/><line x1="12" y1="6" x2="12" y2="18"/>',
-desk:'<rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/>',
-plug:'<path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><line x1="12" y1="18" x2="12" y2="22"/>',
-quiet:'<path d="M11 5 6 9H2v6h4l5 4z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>',
-tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
-shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-link:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>'
+
+var TEAM = {
+  ks: ["Nhóm khảo sát", "--ks"],
+  pt: ["Nhóm phân tích", "--pt"],
+  tk: ["Nhóm thiết kế", "--tk"]
 };
-function svg(name){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[name]+'</svg>'}
-function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-function $(id){return document.getElementById(id)}
 
-/* ---------- Menu ---------- */
-var menu=$("menu"),burger=$("burger");
-burger.addEventListener("click",function(){var o=menu.classList.toggle("open");burger.setAttribute("aria-expanded",o)});
-menu.addEventListener("click",function(e){if(e.target.tagName==="A"){menu.classList.remove("open");burger.setAttribute("aria-expanded","false")}});
-var mlinks=[].slice.call(menu.querySelectorAll("a"));
-if("IntersectionObserver" in window){
- var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){mlinks.forEach(function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+en.target.id)})}})},{rootMargin:"-45% 0px -50% 0px"});
- document.querySelectorAll("section[id]").forEach(function(s){io.observe(s)});
-}
+var ICON = {
+  code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+  doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+  video: '<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',
+  folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>'
+};
 
-/* ---------- Video YouTube ---------- */
-function ytId(u){
- u=(u||"").trim();if(/^[\w-]{11}$/.test(u))return u;
- var m=u.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);return m?m[1]:"";
-}
-function setupVideo(boxId,url,openId,title){
- var box=$(boxId),id=ytId(url);
- if(!id){
-  box.innerHTML='<div class="empty">'+svg("video")+'<b>Video sẽ được đăng ở đây</b><span>Nhóm đang hoàn thiện video cuối kỳ.</span></div>';
-  box.querySelector("svg").setAttribute("style","width:48px;height:48px;margin:0 auto;stroke:#dce8fb;fill:none;stroke-width:1.6");return;
- }
- var yo=$(openId);yo.href="https://www.youtube.com/watch?v="+id;yo.hidden=false;
- var f=mk("button","face");f.type="button";f.setAttribute("aria-label","Phát video");
- f.style.backgroundImage='url("https://i.ytimg.com/vi/'+id+'/hqdefault.jpg")';
- f.innerHTML='<span class="play"><svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19"/></svg></span>';
- f.addEventListener("click",function(){
-  if(location.protocol==="file:"){window.open("https://www.youtube.com/watch?v="+id,"_blank","noopener");return}
-  var i=document.createElement("iframe");
-  i.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&modestbranding=1";
-  i.title=title;
-  i.allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";
-  i.setAttribute("allowfullscreen","");i.referrerPolicy="strict-origin-when-cross-origin";
-  box.textContent="";box.appendChild(i);
- });
- box.appendChild(f);
-}
-setupVideo("player",CONFIG.VIDEO_URL,"ytOpen","Video cuối kỳ nhóm Cá chép hóa rồng");
-
-/* ---------- Thành viên ---------- */
-function initials(n){var w=n.split(" ");return (w[0][0]+w[w.length-1][0]).toUpperCase()}
-var mem=$("members");
-function members(t){
- mem.textContent="";
- M.forEach(function(m){
-  if(t!=="all"&&m.t!==t)return;
-  var lead=m.r.indexOf("Trưởng nhóm")>-1;
-  var li=mk("li","mem"+(lead?" lead":""));li.style.setProperty("--c","var("+TEAM[m.t][1]+")");
-  var av=mk("div","av");
-  if(AVATARS[m.id]){
-   var img=document.createElement("img");
-   img.src=AVATARS[m.id];
-   img.alt=m.n;
-   img.onerror=function(){av.textContent=initials(m.n)};
-   av.appendChild(img);
-  }else{
-   av.textContent=initials(m.n);
+/* ===== NỘI DUNG TỪ TÀI LIỆU KHOA ===== */
+var LOCS = [
+  {
+    name: "Tòa X – Tầng 7 & 8 (Khu vực Khoa)",
+    desc: "Trụ sở chính của Khoa Công nghệ Điện tử tại cơ sở 12 Nguyễn Văn Bảo, Gò Vấp, nơi đặt văn phòng khoa, các bộ môn và không gian học tập."
+  },
+  {
+    name: "Phòng thực hành & Thiết bị đo kiểm",
+    desc: "Trang bị máy hiện sóng, máy phát tín hiệu, bộ điều khiển PLC, vi điều khiển, máy tính và thiết bị đo kiểm điện tử cho Điện tử công nghiệp, Viễn thông và Kỹ thuật máy tính."
+  },
+  {
+    name: "Phòng thí nghiệm chuyên sâu",
+    desc: "Phục vụ nghiên cứu và đồ án chuyên ngành về Thiết kế vi mạch, Xử lý số tín hiệu (DSP), Internet vạn vật (IoT) và Thị giác máy tính."
   }
-  li.appendChild(av);
-  var d=mk("div");d.appendChild(mk("h3",null,m.n));
-  d.appendChild(mk("p","meta",(CONFIG.SHOW_MSSV?"MSSV "+m.id+" · ":"")+MAJOR));
-  var r=mk("div","roles");m.r.forEach(function(x){r.appendChild(mk("span","role"+(x==="Trưởng nhóm"?" lead":""),x))});
-  d.appendChild(r);if(m.task)d.appendChild(mk("p","meta",m.task));d.appendChild(mk("div","tm",TEAM[m.t][0]));
-  li.appendChild(d);mem.appendChild(li);
- });
-}
-document.querySelectorAll("[data-t]").forEach(function(b){b.addEventListener("click",function(){
- document.querySelectorAll("[data-t]").forEach(function(o){o.setAttribute("aria-pressed",o===b)});members(b.dataset.t)})});
-members("all");
+];
 
-/* ---------- Link đồ án ---------- */
-CONFIG.LINKS.forEach(function(l){
- var has=!!l.url,e=has?mk("a","lk"):mk("div","lk off");
- if(has){e.href=l.url;e.target="_blank";e.rel="noopener"}
- e.innerHTML=svg(l.icon)+"<div><b></b><span></span></div>";
- e.querySelector("b").textContent=l.title;e.querySelector("span").textContent=has?l.desc:"Sắp cập nhật";
- $("links").appendChild(e);
+var MAJORS = [
+  {
+    name: "Công nghệ kỹ thuật máy tính",
+    sp: ["Kỹ thuật máy tính", "Kỹ thuật thiết kế vi mạch"],
+    desc: "Tập trung vào phần cứng máy tính, lập trình, hệ thống nhúng và kỹ thuật thiết kế vi mạch.",
+    featured: true
+  },
+  {
+    name: "Công nghệ kỹ thuật điện tử – viễn thông",
+    sp: ["Kỹ thuật viễn thông", "Điện tử công nghiệp"],
+    desc: "Tập trung vào hệ thống điện tử, truyền thông, mạng viễn thông và điện tử công nghiệp.",
+    featured: false
+  },
+  {
+    name: "IoT và trí tuệ nhân tạo ứng dụng",
+    sp: ["Kết nối thiết bị thông minh", "Cảm biến & AI"],
+    desc: "Tập trung vào kết nối thiết bị thông minh, cảm biến, xử lý dữ liệu và ứng dụng trí tuệ nhân tạo vào thực tế.",
+    featured: false
+  }
+];
+
+var QS = [
+  "Bạn học ngành nào, năm mấy?",
+  "Vì sao bạn chọn ngành này?",
+  "Học thực tế khác gì so với bạn tưởng tượng?",
+  "Môn nào bạn thích nhất, môn nào khó nhất?",
+  "Bạn nhắn gì cho thí sinh đang phân vân?"
+];
+
+var IVS = [
+  { name: "Sinh viên 1", major: "", quote: "" },
+  { name: "Sinh viên 2", major: "", quote: "" },
+  { name: "Sinh viên 3", major: "", quote: "" }
+];
+
+function $(id) { return document.getElementById(id); }
+function mk(tag, cls, txt) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt != null) e.textContent = txt;
+  return e;
+}
+function svgIcon(name) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON[name] || ICON.doc) + '</svg>';
+}
+
+LOCS.forEach(function (x) {
+  var d = mk("div", "info-panel");
+  d.appendChild(mk("h3", "", x.name));
+  d.appendChild(mk("p", "", x.desc || "Đang cập nhật."));
+  $("locs").appendChild(d);
 });
 
-function decor(s){var d=mk("div","deco");d.setAttribute("aria-hidden","true");["gear","chip","code","bolt","gear","chip"].forEach(function(n,i){d.innerHTML+='<svg class="dc d'+i+'"><use href="#i-'+n+'"/></svg>'});s.insertBefore(d,s.firstChild)}
-decor(document.querySelector(".hero"));
-if("IntersectionObserver" in window){
- document.documentElement.classList.add("rv-on");
- var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target)}})},{threshold:.06});
- document.querySelectorAll("section").forEach(function(s){ro.observe(s)});
+MAJORS.forEach(function (x) {
+  var d = mk("div", "info-panel" + (x.featured ? " major-highlight" : ""));
+  if (x.featured) d.appendChild(mk("span", "badge-tag", "Ngành trọng tâm của nhóm"));
+  d.appendChild(mk("h3", "", x.name));
+  if (x.sp.length) d.appendChild(mk("p", "panel-sub", "Chuyên ngành / Hướng: " + x.sp.join(" · ")));
+  d.appendChild(mk("p", "", x.desc));
+  $("majors").appendChild(d);
+});
+
+QS.forEach(function (q) { $("qs").appendChild(mk("li", "", q)); });
+IVS.forEach(function (x) {
+  var d = mk("div", "info-panel");
+  d.appendChild(mk("h3", "", x.name));
+  if (x.major) d.appendChild(mk("p", "panel-sub", x.major));
+  d.appendChild(mk("p", "", x.quote || "Đang cập nhật."));
+  $("ivs").appendChild(d);
+});
+
+CONFIG.LINKS.forEach(function (l) {
+  var has = !!l.url;
+  var row = has ? mk("a", "news-row") : mk("div", "news-row");
+  if (has) { row.href = l.url; row.target = "_blank"; row.rel = "noopener"; }
+  row.innerHTML = '<div class="news-thumb' + (has ? '' : ' muted') + '">' + svgIcon(l.icon) + '</div><div class="news-info"><b></b><span></span></div>';
+  row.querySelector("b").textContent = l.title;
+  row.querySelector("span").textContent = has ? l.desc : "Sắp cập nhật";
+  $("quickLinksList").appendChild(row);
+
+  var card = has ? mk("a", "res-link") : mk("div", "res-link off");
+  if (has) { card.href = l.url; card.target = "_blank"; card.rel = "noopener"; }
+  card.innerHTML = svgIcon(l.icon) + "<div><b></b><span></span></div>";
+  card.querySelector("b").textContent = l.title;
+  card.querySelector("span").textContent = has ? l.desc : "Sắp cập nhật";
+  $("links").appendChild(card);
+});
+
+function initials(n) {
+  var w = n.trim().split(/\s+/);
+  return (w[0][0] + w[w.length - 1][0]).toUpperCase();
 }
-/* ---------- Animation nâng cấp ---------- */
-function split(h){
- var t=h.textContent,k=0;h.setAttribute("aria-label",t);h.textContent="";
- t.split(" ").forEach(function(w,wi){
-  if(wi)h.appendChild(document.createTextNode(" "));
-  var s=mk("span","wd");s.setAttribute("aria-hidden","true");
-  Array.from(w).forEach(function(c){var e=mk("span","ch",c);e.style.setProperty("--k",k++);s.appendChild(e)});
-  h.appendChild(s);
- });
-}
-var RPATH="M60 300H200V220H340V300H470V150H620V260H740";
-function scene(par){
- var NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg");
- s.setAttribute("viewBox","0 0 800 400");s.setAttribute("preserveAspectRatio","xMidYMid slice");s.setAttribute("class","scene");s.setAttribute("aria-hidden","true");
- var pins=[[60,300,"FET"],[200,220,"Điện tử – Viễn thông"],[340,300,"IoT & AI"],[470,150,"Kỹ thuật máy tính"],[620,260,"Thiết kế vi mạch"]],h='<path class="rt" d="'+RPATH+'"/>';
- pins.forEach(function(p,i){h+='<g transform="translate('+p[0]+' '+p[1]+')"><g class="pn" style="--i:'+i+'"><rect class="pr" x="-11" y="-11" width="22" height="22" rx="4"/><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fff"/><rect x="-3.5" y="-3.5" width="7" height="7" fill="#f7941d"/><text y="-20">'+p[2]+'</text></g></g>'});
- if(!matchMedia("(prefers-reduced-motion:reduce)").matches)h+='<circle r="13" fill="#f7941d" opacity=".3"><animateMotion dur="8s" repeatCount="indefinite" path="'+RPATH+'"/></circle><circle r="6" fill="#f7941d"><animateMotion dur="8s" repeatCount="indefinite" path="'+RPATH+'"/></circle>';
- s.innerHTML=h;par.insertBefore(s,par.firstChild);return s;
-}
-var hero=document.querySelector(".hero"),hsc=scene(hero);split(hero.querySelector("h1"));
-var sp=mk("div");sp.id="sp";document.body.appendChild(sp);
-addEventListener("scroll",function(){var d=document.documentElement;sp.style.width=(scrollY/Math.max(1,d.scrollHeight-innerHeight)*100)+"%";if(scrollY<900)hsc.style.transform="translateY("+scrollY*.18+"px)"},{passive:true});
-if(matchMedia("(hover:hover)").matches){
- var TS=".mem,.panel,.lk",cur=null;
- function untilt(){if(cur){cur.style.transform="";cur.classList.remove("glow");cur=null}}
- document.addEventListener("pointermove",function(e){
-  var c=e.target.closest&&e.target.closest(TS);
-  if(c!==cur){untilt();cur=c;if(c)c.classList.add("tilt","glow")}
-  if(!c)return;var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-  c.style.setProperty("--mx",x+"px");c.style.setProperty("--my",y+"px");
-  c.style.transform="perspective(700px) rotateX("+(-(y/r.height-.5)*7)+"deg) rotateY("+((x/r.width-.5)*7)+"deg) translateY(-3px)";
- });
- document.addEventListener("pointerleave",untilt);
+var memEl = $("members");
+function renderMembers(teamFilter) {
+  memEl.textContent = "";
+  var idx = 0;
+  M.forEach(function (m) {
+    if (teamFilter !== "all" && m.t !== teamFilter) return;
+    var isLead = m.r.indexOf("Trưởng nhóm") > -1;
+    var li = mk("li", "mem-card" + (isLead ? " lead" : ""));
+    li.style.setProperty("--c", "var(" + TEAM[m.t][1] + ")");
+    li.style.setProperty("--stagger", (idx * 35) + "ms");
+    idx++;
+
+    var av = mk("div", "mem-av");
+    if (AVATARS[m.id]) {
+      var img = document.createElement("img");
+      img.src = AVATARS[m.id];
+      img.alt = m.n;
+      img.loading = "lazy";
+      img.onerror = function () { av.textContent = initials(m.n); };
+      av.appendChild(img);
+    } else {
+      av.textContent = initials(m.n);
+    }
+    li.appendChild(av);
+
+    var info = mk("div", "mem-info");
+    info.appendChild(mk("h3", "", m.n));
+    info.appendChild(mk("p", "mem-meta", (CONFIG.SHOW_MSSV ? "MSSV " + m.id + " · " : "") + MAJOR));
+
+    var roles = mk("div", "mem-roles");
+    m.r.forEach(function (r) {
+      roles.appendChild(mk("span", "role-pill" + (r === "Trưởng nhóm" ? " lead" : ""), r));
+    });
+    info.appendChild(roles);
+    info.appendChild(mk("div", "mem-team", TEAM[m.t][0]));
+    li.appendChild(info);
+    memEl.appendChild(li);
+  });
 }
 
-</script>
-<script>
-/* ===== NỘI DUNG MỚI: chỉ cần sửa phần này (để trống thì hiện “Đang cập nhật”) ===== */
-var LOCS=[{name:"Tòa nhà / khu học của khoa",desc:""},{name:"Phòng thực hành, phòng lab",desc:""},{name:"Xưởng và khu sinh hoạt sinh viên",desc:""}];
-var MAJORS=[
-{name:"Công nghệ kỹ thuật điện tử – viễn thông",sp:["Kỹ thuật viễn thông","Điện tử công nghiệp"]},
-{name:"Công nghệ kỹ thuật máy tính",sp:["Kỹ thuật máy tính","Kỹ thuật thiết kế vi mạch"]},
-{name:"IoT và trí tuệ nhân tạo ứng dụng",sp:[]}];
-var QS=["Bạn học ngành nào, năm mấy?","Vì sao bạn chọn ngành này?","Học thực tế khác gì so với bạn tưởng tượng?","Môn nào bạn thích nhất, môn nào khó nhất?","Bạn nhắn gì cho thí sinh đang phân vân?"];
-var IVS=[{name:"Sinh viên 1",major:"",quote:""},{name:"Sinh viên 2",major:"",quote:""},{name:"Sinh viên 3",major:"",quote:""}];
-/* ===== Hiển thị ===== */
-(function(){
- function $(i){return document.getElementById(i)}
- function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
- function card(h,p,sub){var d=mk("div","panel");d.appendChild(mk("h3","",h));if(sub)d.appendChild(mk("p","",sub));d.appendChild(mk("p","",p||"Đang cập nhật."));return d}
- LOCS.forEach(function(x){$("locs").appendChild(card(x.name,x.desc))});
- MAJORS.forEach(function(x){$("majors").appendChild(card(x.name,x.sp.length?"":"Ngành ứng dụng, kết hợp thiết bị kết nối và AI.",x.sp.length?"Chuyên ngành: "+x.sp.join("; "):""))});
- QS.forEach(function(q){$("qs").appendChild(mk("li","",q))});
- IVS.forEach(function(x){$("ivs").appendChild(card(x.name,x.quote,x.major))});
- document.querySelectorAll("#khoa,#nganh,#phong-van").forEach(function(s){s.classList.add("in")});
+document.querySelectorAll("[data-t]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll("[data-t]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b === btn));
+    });
+    renderMembers(btn.dataset.t);
+  });
+});
+renderMembers("all");
+
+function ytId(u) {
+  u = (u || "").trim();
+  if (/^[\w-]{11}$/.test(u)) return u;
+  var m = u.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
+  return m ? m[1] : "";
+}
+function setupVideo(boxId, url, openId, title) {
+  var box = $(boxId), id = ytId(url);
+  if (!id) {
+    box.innerHTML = '<div class="video-empty">' + svgIcon("video") + '<b>Video sẽ được đăng ở đây</b><span>Nhóm Cá chép hóa rồng đang hoàn thiện video cuối kỳ.</span></div>';
+    var s = box.querySelector("svg");
+    if (s) s.setAttribute("style", "width:52px;height:52px;margin:0 auto;stroke:#FFE082;");
+    return;
+  }
+  var yo = $(openId);
+  yo.href = "https://www.youtube.com/watch?v=" + id;
+  yo.hidden = false;
+  var f = mk("button", "video-face");
+  f.type = "button";
+  f.setAttribute("aria-label", "Phát video");
+  f.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + id + '/hqdefault.jpg")';
+  f.innerHTML = '<span class="video-play"><svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19"/></svg></span>';
+  f.addEventListener("click", function () {
+    if (location.protocol === "file:") {
+      window.open("https://www.youtube.com/watch?v=" + id, "_blank", "noopener");
+      return;
+    }
+    var ifr = document.createElement("iframe");
+    ifr.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&modestbranding=1";
+    ifr.title = title;
+    ifr.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";
+    ifr.setAttribute("allowfullscreen", "");
+    ifr.referrerPolicy = "strict-origin-when-cross-origin";
+    box.textContent = "";
+    box.appendChild(ifr);
+  });
+  box.appendChild(f);
+}
+setupVideo("player", CONFIG.VIDEO_URL, "ytOpen", "Video cuối kỳ nhóm Cá chép hóa rồng");
+
+/* Mobile Menu & Scroll Spy */
+var menu = $("menu"), burger = $("burger");
+burger.addEventListener("click", function () {
+  var isOpen = menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded", String(isOpen));
+});
+menu.addEventListener("click", function (e) {
+  if (e.target.closest("a")) {
+    menu.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+  }
+});
+
+var navLinks = Array.prototype.slice.call(menu.querySelectorAll("a"));
+function setActiveNav(href) {
+  navLinks.forEach(function (a) {
+    var match = a.getAttribute("href") === href;
+    a.classList.toggle("active", match);
+    a.setAttribute("aria-current", match ? "true" : "false");
+  });
+}
+
+var sectionEls = Array.prototype.slice.call(document.querySelectorAll("main > section[id]"));
+function updateScrollState() {
+  var d = document.documentElement;
+  var pct = (window.scrollY / Math.max(1, d.scrollHeight - window.innerHeight)) * 100;
+  $("scroll-progress").style.width = pct + "%";
+
+  if (window.scrollY < 260) {
+    setActiveNav("#top");
+    return;
+  }
+  var activeId = "#top";
+  var offset = window.scrollY + 140;
+  sectionEls.forEach(function (sec) {
+    if (sec.offsetTop <= offset) activeId = "#" + sec.id;
+  });
+  setActiveNav(activeId);
+}
+window.addEventListener("scroll", updateScrollState, { passive: true });
+updateScrollState();
+
+/* Scroll Reveal */
+if ("IntersectionObserver" in window) {
+  var revObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        en.target.classList.add("is-visible");
+        revObs.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll(".reveal").forEach(function (el) { revObs.observe(el); });
+} else {
+  document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-visible"); });
+}
+
+/* Hero Slides */
+var heroSlides = [
+  {
+    title: "Ngành Công nghệ Kỹ thuật Máy tính – IUH",
+    sub: "“Đồng hành cùng tân sinh viên khám phá lịch sử Khoa Công nghệ Điện tử (từ 1970), hệ thống phòng lab chuyên sâu tại Tòa X tầng 7–8 và định hướng nghề nghiệp bán dẫn – vi mạch – hệ thống nhúng.”"
+  },
+  {
+    title: "Thực hành chuyên sâu – Vi mạch, PLC & Hệ thống Nhúng",
+    sub: "“Trang bị máy hiện sóng, máy phát tín hiệu, PLC, vi điều khiển cùng phòng lab Thiết kế vi mạch, Xử lý số tín hiệu, IoT và Thị giác máy tính.”"
+  },
+  {
+    title: "Đón đầu xu hướng Bán dẫn, Tự động hóa & AI",
+    sub: "“Mở rộng cơ hội nghề nghiệp tại các doanh nghiệp sản xuất, R&D thiết bị điện tử thông minh, thiết kế vi mạch và học nâng cao bậc Thạc sĩ, Tiến sĩ.”"
+  }
+];
+var dots = document.querySelectorAll(".hero-dot");
+dots.forEach(function (dot) {
+  dot.addEventListener("click", function () {
+    var idx = Number(dot.dataset.slide);
+    dots.forEach(function (d) { d.classList.toggle("active", d === dot); });
+    $("heroHeadline").textContent = heroSlides[idx].title;
+    $("heroSubtext").textContent = heroSlides[idx].sub;
+  });
+});
+
+/* Live Search */
+var searchInput = $("searchInput"), searchDropdown = $("searchDropdown");
+var searchIndex = [
+  { title: "Giới thiệu dự án cẩm nang", sub: "Mục tiêu đồ án nhóm Cá chép hóa rồng", href: "#gioi-thieu" },
+  { title: "Lịch sử Khoa (1970 – 2022) & Tòa X", sub: "Ban Điện Don Bosco -> Khoa Công nghệ Điện tử (Tòa X tầng 7-8)", href: "#khoa" },
+  { title: "Ban lãnh đạo & 4 Bộ môn", sub: "PGS.TS. Mai Thăng Long, TS. Ong Mẫu Dũng, PGS.TS. Nguyễn Ngọc Sơn", href: "#khoa" },
+  { title: "Cơ sở vật chất & Phòng Lab", sub: "Máy hiện sóng, PLC, Vi điều khiển, Vi mạch, IoT, Thị giác máy tính", href: "#khoa" },
+  { title: "Ngành Công nghệ Kỹ thuật Máy tính", sub: "Phần cứng máy tính, lập trình, hệ thống nhúng, thiết kế vi mạch", href: "#nganh" },
+  { title: "Thạc sĩ, Tiến sĩ & Cơ hội nghề nghiệp", sub: "Bán dẫn, vi mạch, tự động hóa, R&D thiết bị điện tử", href: "#nganh" },
+  { title: "Phỏng vấn sinh viên", sub: "5 câu hỏi cốt lõi & chia sẻ thực tế", href: "#phong-van" },
+  { title: "Video giới thiệu cuối kỳ", sub: "Tổng hợp khoa, ngành học và phỏng vấn", href: "#video" },
+  { title: "Thông tin đồ án & Tài nguyên", sub: "Lớp DHDTMT22B · Mã lớp 4203003848 · GVHD Nguyễn Ngọc Tuấn", href: "#do-an" }
+];
+M.forEach(function (m) {
+  searchIndex.push({
+    title: m.n + " (" + m.id + ")",
+    sub: TEAM[m.t][0] + " · " + m.r.join(", "),
+    href: "#thanh-vien"
+  });
+});
+
+function runSearch(q) {
+  q = q.trim().toLowerCase();
+  if (!q) { searchDropdown.classList.remove("open"); return; }
+  var hits = searchIndex.filter(function (item) {
+    return item.title.toLowerCase().indexOf(q) > -1 || item.sub.toLowerCase().indexOf(q) > -1;
+  }).slice(0, 6);
+  searchDropdown.textContent = "";
+  if (!hits.length) {
+    searchDropdown.appendChild(mk("div", "search-item", "Không tìm thấy kết quả phù hợp."));
+  } else {
+    hits.forEach(function (h) {
+      var a = mk("a", "search-item");
+      a.href = h.href;
+      a.innerHTML = "<strong></strong><small></small>";
+      a.querySelector("strong").textContent = h.title;
+      a.querySelector("small").textContent = h.sub;
+      a.addEventListener("click", function () { searchDropdown.classList.remove("open"); });
+      searchDropdown.appendChild(a);
+    });
+  }
+  searchDropdown.classList.add("open");
+}
+
+searchInput.addEventListener("input", function () { runSearch(searchInput.value); });
+$("searchBtn").addEventListener("click", function () { runSearch(searchInput.value); });
+document.addEventListener("click", function (e) {
+  if (!e.target.closest(".nav-search")) searchDropdown.classList.remove("open");
+});
+
+/* ===== ANIMATED TECH NETWORK CANVAS BACKGROUND ===== */
+(function () {
+  var canvas = $("bgCanvas");
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var nodes = [];
+  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function initNodes() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var count = Math.min(52, Math.max(22, Math.floor((W * H) / 28000)));
+    nodes = [];
+    for (var i = 0; i < count; i++) {
+      nodes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 2.1 + 1.4,
+        accent: i % 7 === 0
+      });
+    }
+  }
+
+  function drawFrame() {
+    ctx.clearRect(0, 0, W, H);
+    var maxDist = 155;
+
+    for (var i = 0; i < nodes.length; i++) {
+      var a = nodes[i];
+      if (!reduceMotion) {
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > W) a.vx *= -1;
+        if (a.y < 0 || a.y > H) a.vy *= -1;
+      }
+
+      for (var j = i + 1; j < nodes.length; j++) {
+        var b = nodes[j];
+        var dx = a.x - b.x;
+        var dy = a.y - b.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < maxDist) {
+          var alpha = (1 - dist / maxDist) * 0.16;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = "rgba(11, 77, 162, " + alpha.toFixed(3) + ")";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+
+    for (var k = 0; k < nodes.length; k++) {
+      var n = nodes[k];
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = n.accent ? "rgba(249, 178, 0, 0.55)" : "rgba(11, 77, 162, 0.28)";
+      ctx.fill();
+    }
+
+    if (!reduceMotion) {
+      requestAnimationFrame(drawFrame);
+    }
+  }
+
+  initNodes();
+  drawFrame();
+  window.addEventListener("resize", function () {
+    initNodes();
+    if (reduceMotion) drawFrame();
+  });
 })();
 </script>
 </body>
