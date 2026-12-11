@@ -946,7 +946,7 @@ button { font-family: inherit; cursor: pointer; }
 /* Gallery Strip IUH */
 .gallery-strip {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   margin-top: 18px;
 }
@@ -1391,6 +1391,41 @@ a,button,input{touch-action:manipulation}
 .sl .six .cd p{font-size:28px}
 .sl .cf{position:absolute;top:-60px;width:14px;height:26px;border-radius:3px;z-index:0}
 .sl.on .cf{animation:dkFall linear infinite}
+.sl-split{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.sl-split.rev{grid-template-columns:.9fr 1.1fr}
+.sl-list{display:flex;flex-direction:column;gap:22px}
+.sl-li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:24px 30px;font-size:30px;line-height:1.45}
+.sl.lt .sl-li{background:#fff;border:1px solid #CBD5E1;color:#0F172A;box-shadow:0 12px 28px rgba(7,43,97,.08)}
+.sl-li strong{color:#F9B200}
+.sl.lt .sl-li strong{color:#0B4DA2}
+.sl-tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;color:#0F172A;border-radius:24px;overflow:hidden;box-shadow:0 20px 44px rgba(7,43,97,.14)}
+.sl-tbl th{background:#072B61;color:#fff;font-size:28px;font-weight:700;text-align:left;padding:20px 28px}
+.sl-tbl td{font-size:27px;line-height:1.35;padding:18px 28px;border-bottom:1px solid #E2E8F0}
+.sl-tbl tr:last-child td{border-bottom:none}
+.sl-tbl td:first-child{font-weight:800;color:#0B4DA2;width:220px;background:#F8FAFC}
+.sl-grid2{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.sl-slot{position:relative;border-radius:24px;overflow:hidden;border:3px dashed rgba(255,255,255,.45);background:rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:border-color .25s,background .25s,transform .25s;min-height:280px}
+.sl.lt .sl-slot{border-color:#64748B;background:rgba(255,255,255,.78);color:#0F172A}
+.sl-slot:hover{border-color:#F9B200;background:rgba(249,178,0,.12);transform:translateY(-2px)}
+.sl-slot.has-img{border-style:solid;border-color:rgba(255,255,255,.35);background:#071D42}
+.sl.lt .sl-slot.has-img{border-color:#CBD5E1;background:#F1F5F9}
+.sl-slot img{width:100%;height:100%;object-fit:cover;display:block}
+.sl-slot.contain img{object-fit:contain;background:#fff}
+.sl-slot-empty{padding:28px;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none}
+.sl-slot-ico{width:64px;height:64px;border-radius:18px;background:rgba(249,178,0,.2);color:#F9B200;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800}
+.sl.lt .sl-slot-ico{background:#DBEAFE;color:#0B4DA2}
+.sl-slot-title{font-size:28px;font-weight:700;line-height:1.3}
+.sl-slot-hint{font-size:22px;opacity:.82}
+.sl-slot-tools{position:absolute;top:14px;right:14px;display:flex;gap:10px;opacity:0;transition:opacity .2s;z-index:4}
+.sl-slot.has-img:hover .sl-slot-tools,.sl-slot.has-img:focus-within .sl-slot-tools{opacity:1}
+.sl-slot-btn{border:none;border-radius:12px;padding:10px 18px;font-size:22px;font-weight:700;cursor:pointer;background:rgba(7,43,97,.88);color:#fff;backdrop-filter:blur(6px)}
+.sl-slot-btn.del{background:rgba(185,28,28,.9)}
+.sl-cover-bg{position:relative;overflow:hidden}
+.sl-cover-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.26;pointer-events:none;z-index:0}
+.sl-card-img{height:260px;min-height:260px;margin-bottom:14px}
+.sl-tall{height:580px}
+.sl-gantt-box{height:640px;width:100%}
+.sl-lab-box{height:470px}
 @keyframes dkBg{to{background-position:100% 50%}}
 @keyframes dkFloat{to{transform:translate(-120px,110px) scale(1.18)}}
 @keyframes dkUp{from{opacity:0;transform:translateY(60px) scale(.96)}to{opacity:1;transform:none}}
@@ -1726,7 +1761,7 @@ body.dk-full .section-card{backdrop-filter:none;-webkit-backdrop-filter:none}
               <a href="#khoa" class="btn-card">Khám phá →</a>
             </div>
             <div class="bento-visual">
-              <img id="bentoLabImg" src="" alt="Phòng thí nghiệm điện tử với máy hiện sóng">
+              <img id="bentoLabImg" src="" alt="Phòng thí nghiệm Thực tập điện tử X8.13, Khoa Công nghệ Điện tử IUH">
             </div>
           </div>
         </article>
@@ -1888,8 +1923,36 @@ body.dk-full .section-card{backdrop-filter:none;-webkit-backdrop-filter:none}
             <figcaption>Cơ sở chính Trường Đại học Công nghiệp TP.HCM – 12 Nguyễn Văn Bảo, Gò Vấp</figcaption>
           </figure>
           <figure class="gallery-fig">
-            <img id="galleryLabImg" src="" alt="Phòng thí nghiệm điện tử với thiết bị đo kiểm và máy hiện sóng">
-            <figcaption>Không gian thực hành với máy hiện sóng, mạch điện tử và thiết bị đo kiểm chuyên sâu</figcaption>
+            <img id="galleryLabImg" src="" alt="Phòng thí nghiệm Thực tập điện tử X8.13, Khoa Công nghệ Điện tử IUH">
+            <figcaption>Phòng thí nghiệm Thực tập điện tử (X8.13) – Khoa Công nghệ Điện tử</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryLabSvImg" src="" alt="Sinh viên IUH thực hành lập trình DSP tại phòng X7.9B">
+            <figcaption>Sinh viên thực hành lập trình DSP trên KIT Texas Instruments (X7.9B)</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryLabClusterImg" src="" alt="Cụm thí nghiệm Thực tập điện tử tại phòng X8.13">
+            <figcaption>Cụm thí nghiệm Thực tập điện tử – hàn mạch, lắp ráp, đo kiểm</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryLabMeasureImg" src="" alt="Thiết bị Kỹ thuật đo KeySight tại phòng X8.12">
+            <figcaption>Cụm thiết bị Kỹ thuật đo KeySight, LODESTAR (X8.12)</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryLabDspImg" src="" alt="Phòng thí nghiệm Xử lý số tín hiệu X7.9B">
+            <figcaption>Phòng thí nghiệm Xử lý số tín hiệu (X7.9B) – Tầng 7, Tòa X</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryLabIotImg" src="" alt="Phòng thí nghiệm IoT, Bộ môn Hệ thống thông minh, IUH">
+            <figcaption>Phòng thí nghiệm IoT (Internet vạn vật) – Bộ môn Hệ thống thông minh</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryEmbed1Img" src="" alt="Phòng thực hành Hệ thống nhúng X7.04, IUH">
+            <figcaption>Phòng thực hành Hệ thống nhúng (X7.04) – Bộ môn Kỹ thuật máy tính</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryEmbed2Img" src="" alt="Sinh viên thực hành hệ thống nhúng tại phòng X7.04">
+            <figcaption>Kit FriendlyARM và không gian thực hành nhúng tại X7.04</figcaption>
           </figure>
         </div>
       </div>
@@ -2104,7 +2167,26 @@ var DAN_LINK = {
   TRANG_CHU_IUH:   "https://iuh.edu.vn/",
   WEBSITE_KHOA:    "https://fet.iuh.edu.vn/",
   ANH_TRUONG_IUH:  "https://qn.iuh.edu.vn/uploads/2016/01/toan-canh-xl.jpg",
-  ANH_PHONG_LAB:   "https://hanmatek.com/cdn/shop/articles/e4c1b5340127ae3228e7258ef6ea9b31_ac6048da-24fb-4f92-bc66-78aaff73337b_1248x.png?v=1775533485"
+  ANH_PHONG_LAB:   "https://fet.iuh.edu.vn/upload/images/BMVT/Phong_X8_13.jpg",          // PTN Thực tập điện tử 1 (X8.13) - fet.iuh.edu.vn
+  ANH_LAB_SV_DSP:  "https://fet.iuh.edu.vn/upload/images/BMVT/NhomSV_X7_9B.jpg",         // Sinh viên thực hành DSP (X7.9B) - fet.iuh.edu.vn
+  ANH_LAB_CUM_TN:  "https://fet.iuh.edu.vn/upload/images/BMVT/Cum_TN_DT_X8_13.jpg",      // Cụm thí nghiệm Thực tập điện tử (X8.13)
+  ANH_LAB_DO_LUONG:"https://fet.iuh.edu.vn/upload/images/BMVT/Cum_TN_KTD_X8_12.jpg",     // Thiết bị Kỹ thuật đo KeySight (X8.12)
+  ANH_LAB_IOT:     "https://fet.iuh.edu.vn/upload/images/A-PhongTH-IoT.jpg",         // PTN IoT (Internet vạn vật) - Bộ môn Hệ thống thông minh
+  ANH_LAB_NHUNG_1: "https://fet.iuh.edu.vn/upload/images/x743.jpg",                   // Phòng thực hành Hệ thống nhúng X7.04
+  ANH_LAB_NHUNG_2: "https://fet.iuh.edu.vn/upload/images/X7_44.jpg",                  // Phòng thực hành Hệ thống nhúng X7.04
+  ANH_LAB_DSP:     "https://fet.iuh.edu.vn/upload/images/BMVT/PhongX7_9B.jpg",           // PTN Xử lý số tín hiệu (X7.9B)
+
+  // >>> Ô GÁN LINK ẢNH CHO SLIDE THUYẾT TRÌNH (hoặc bấm trực tiếp vào ô ảnh trên web để tải từ máy) <<<
+  SLIDE_ANH: {
+    SLIDE_1_BIA:        "",
+    SLIDE_2_SINH_VIEN:  "",
+    SLIDE_5_GANTT:      "",
+    SLIDE_8_VIEN_THONG: "",
+    SLIDE_8_MAY_TINH:   "",
+    SLIDE_8_IOT_AI:     "",
+    SLIDE_9_TANG_7:     "",
+    SLIDE_9_TANG_8:     "", // Ô chờ ảnh chụp thực tế Tầng 8 - Tòa X (bấm vào ô trên slide để thêm)
+    SLIDE_12_KET_THUC:  ""  }
 };
 
 var CONFIG = {
@@ -2247,8 +2329,15 @@ var FALLBACK_LAB_SVG = '<svg viewBox="0 0 120 120" fill="none"><rect x="20" y="2
 bindImage("heroCampusImg", DAN_LINK.ANH_TRUONG_IUH, FALLBACK_CAMPUS_SVG);
 bindImage("bentoCampusImg", DAN_LINK.ANH_TRUONG_IUH, FALLBACK_CAMPUS_SVG);
 bindImage("galleryCampusImg", DAN_LINK.ANH_TRUONG_IUH, FALLBACK_CAMPUS_SVG);
-bindImage("bentoLabImg", DAN_LINK.ANH_PHONG_LAB, FALLBACK_LAB_SVG);
+bindImage("bentoLabImg", DAN_LINK.ANH_LAB_SV_DSP, FALLBACK_LAB_SVG);
 bindImage("galleryLabImg", DAN_LINK.ANH_PHONG_LAB, FALLBACK_LAB_SVG);
+bindImage("galleryLabSvImg", DAN_LINK.ANH_LAB_SV_DSP, FALLBACK_LAB_SVG);
+bindImage("galleryLabClusterImg", DAN_LINK.ANH_LAB_CUM_TN, FALLBACK_LAB_SVG);
+bindImage("galleryLabMeasureImg", DAN_LINK.ANH_LAB_DO_LUONG, FALLBACK_LAB_SVG);
+bindImage("galleryLabDspImg", DAN_LINK.ANH_LAB_DSP, FALLBACK_LAB_SVG);
+bindImage("galleryLabIotImg", DAN_LINK.ANH_LAB_IOT, FALLBACK_LAB_SVG);
+bindImage("galleryEmbed1Img", DAN_LINK.ANH_LAB_NHUNG_1, FALLBACK_LAB_SVG);
+bindImage("galleryEmbed2Img", DAN_LINK.ANH_LAB_NHUNG_2, FALLBACK_LAB_SVG);
 
 /* Đồng bộ các nút liên kết nhanh từ DAN_LINK */
 $("btnIuhHome").href = DAN_LINK.TRANG_CHU_IUH;
@@ -2720,13 +2809,18 @@ document.addEventListener("click", function (e) {
 /* ===== SLIDE THUYẾT TRÌNH ===== */
 (function () {
   var D = [
-    ["", `<div class="kick">Cẩm nang số</div><h1>Khoa Công nghệ Điện tử<br>Trường ĐH Công nghiệp TP.HCM</h1><div class="bar"></div><p class="sub">Nhóm Cá chép hóa rồng · Lớp DHDTMT22B<br>Môn Kỹ năng làm việc nhóm · GVHD: Nguyễn Ngọc Tuấn</p>`],
-    ["lt", `<div class="kick">Giới thiệu dự án</div><h2>Giúp tân sinh viên hiểu rõ Khoa trước khi nhập học</h2><div class="cards"><div class="cd"><p class="num" data-n="1">01</p><h3>Cẩm nang số</h3><p>Website tổng hợp thông tin về Khoa</p></div><div class="cd"><p class="num" data-n="3" data-p="≥">≥03</p><h3>Nội dung chính</h3><p>Lịch sử, ngành học, cơ sở vật chất</p></div><div class="cd"><p class="num" data-n="10" data-p="≥">≥10</p><h3>Sinh viên khảo sát</h3><p>Về quá trình học và đánh giá trang web</p></div><div class="cd g"><p class="num" data-n="1">01</p><h3>Video giới thiệu</h3><p>Thời lượng 10–15 phút</p></div></div>`],
-    ["", `<div class="kick">Lịch sử hình thành</div><h2>Từ Ban Điện năm 1970 đến đào tạo Tiến sĩ</h2><div class="cards six"><div class="cd"><p class="yr">1970</p><p>Ban Điện, Trường Don Bosco</p></div><div class="cd"><p class="yr">1978</p><p>Hình thành Ban Điện tử</p></div><div class="cd"><p class="yr">1999</p><p>Mở rộng lên Cao đẳng</p></div><div class="cd"><p class="yr">2004–05</p><p>Thành Khoa, đào tạo Đại học</p></div><div class="cd"><p class="yr">2016</p><p>Mở đào tạo Thạc sĩ</p></div><div class="cd g"><p class="yr">2022</p><p>Mở đào tạo Tiến sĩ</p></div></div><p class="note">Tòa X, tầng 7–8 · 12 Nguyễn Văn Bảo, Gò Vấp · 4 bộ môn chuyên môn</p>`],
-    ["lt", `<div class="kick">Đào tạo</div><h2>Ba ngành đại học và đào tạo sau đại học</h2><div class="cards"><div class="cd"><h3>Điện tử – Viễn thông</h3><p>Hệ thống điện tử, truyền thông, mạng viễn thông, điện tử công nghiệp</p></div><div class="cd"><h3>Kỹ thuật máy tính</h3><p>Phần cứng, lập trình, hệ thống nhúng, thiết kế vi mạch</p></div><div class="cd g"><h3>IoT và AI ứng dụng</h3><p>Thiết bị thông minh, cảm biến, xử lý dữ liệu, ứng dụng AI</p></div></div><p class="note">Thạc sĩ (từ 2016) và Tiến sĩ (từ 2022) ngành Kỹ thuật điện tử</p>`],
-    ["", `<div class="kick">Sản phẩm của nhóm</div><h2>Website, video và báo cáo cuối kỳ</h2><div class="cards"><div class="cd"><h3>Website cẩm nang số</h3><p>Chạy tốt trên Android, iOS và máy tính, có tìm kiếm nhanh</p></div><div class="cd"><h3>Video giới thiệu</h3><p>Khoa, ngành học và phỏng vấn sinh viên</p></div><div class="cd g"><h3>Báo cáo cuối kỳ</h3><p>Kế hoạch, khảo sát và đánh giá kết quả</p></div></div>`],
-    ["lt", `<div class="kick">Đội ngũ thực hiện</div><h2>11 thành viên, 3 nhóm phụ trách</h2><div class="cards"><div class="cd"><h3>Nhóm khảo sát</h3><p>Nguyễn Trọng Thái<br>Nguyễn Văn Phát<br>Nguyễn Hoàng Huy<br>Từ Trung Hiếu</p></div><div class="cd"><h3>Nhóm phân tích</h3><p>Trương Quốc Đạt (Trưởng nhóm)<br>Phạm Văn Hiển<br>Đào Khánh Hòa<br>Hồ Gia Bảo</p></div><div class="cd g"><h3>Nhóm thiết kế</h3><p>Lê Anh Hậu<br>Nguyễn Thiện Tín<br>Hồ Công Tuấn Anh</p></div></div>`],
-    ["", `<h1>Cảm ơn thầy và các bạn đã lắng nghe</h1><div class="bar"></div><p class="sub">“Cá chép hóa rồng đồng lòng tiến bước”</p><p class="sub">Mã nguồn: github.com/thientin39/webknlvn</p>`]
+    ["sl-cover-bg", `<img class="sl-cover-photo" data-cover-img alt=""><div class="kick">ĐH Công nghiệp TP.HCM · Khoa Công nghệ Điện tử</div><h1>Cẩm Nang Số Khoa<br>Công Nghệ Điện Tử</h1><div class="bar"></div><p class="sub">Tra cứu ngành học, phòng thí nghiệm Tòa X và cơ hội việc làm cho tân sinh viên<br>Nhóm Cá Chép Hóa Rồng (11 TV) · Lớp DHDTMT22B · GVHD: Nguyễn Ngọc Tuấn</p>`],
+    ["lt", `<div class="kick">1. Đặt vấn đề &amp; Mục tiêu</div><h2>Tân sinh viên cần nguồn thông tin tập trung và dễ tra cứu</h2><div class="sl-split"><div class="sl-list"><div class="sl-li"><strong>Khó khăn:</strong> Thông tin ngành học, chương trình đào tạo và phòng lab Tòa X còn phân tán nhiều nguồn.</div><div class="sl-li"><strong>Giải pháp:</strong> Xây dựng 01 website Cẩm nang số trực quan cùng 01 video giới thiệu (10–15 phút).</div><div class="sl-li"><strong>Mục tiêu SMART:</strong> Tổng hợp từ 3 nội dung chính; khảo sát từ 10 sinh viên trước và sau khi dùng web.</div></div><div class="sl-slot sl-tall" data-slot="SLIDE_2_SINH_VIEN" data-label="Ô thêm ảnh: Sinh viên tra cứu / học tập"></div></div>`],
+    ["", `<div class="kick">2. Đội ngũ thực hiện</div><h2>Nhóm Cá Chép Hóa Rồng (11 thành viên)</h2><div class="cards"><div class="cd"><h3>Nhóm Phân tích (4 TV)</h3><p><strong>Trưởng nhóm &amp; Điều phối:</strong> Trương Quốc Đạt<br><strong>Giám sát:</strong> Phạm Văn Hiển, Đào Khánh Hòa<br><strong>Thực hiện:</strong> Hồ Gia Bảo</p></div><div class="cd"><h3>Nhóm Khảo sát (4 TV)</h3><p><strong>Phát kiến:</strong> Nguyễn Trọng Thái, Nguyễn Văn Phát<br><strong>Ngoại giao:</strong> Nguyễn Hoàng Huy<br><strong>Thực hiện:</strong> Từ Trung Hiếu</p></div><div class="cd g"><h3>Nhóm Thiết kế (3 TV)</h3><p><strong>Phản biện:</strong> Hồ Công Tuấn Anh<br><strong>Web &amp; Video:</strong> Nguyễn Thiện Tín, Lê Anh Hậu</p></div></div><p class="note">Lớp DHDTMT22B · Mã LHP: 4203003848 · “Cá chép hóa rồng đồng lòng tiến bước”</p>`],
+    ["lt", `<div class="kick">3. Kế hoạch 5W1H (Bản mẫu)</div><h2>Khung triển khai 5W1H (01/12 – 11/12/2026)</h2><table class="sl-tbl"><thead><tr><th>Yếu tố</th><th>Nội dung triển khai mẫu (có thể chỉnh sửa)</th></tr></thead><tbody><tr><td>What</td><td>Khảo sát Khoa Công nghệ Điện tử; xây dựng website Cẩm nang số và video 10–15 phút</td></tr><tr><td>Why</td><td>Giúp tân sinh viên IUH nắm rõ ngành học, phòng lab Tòa X và định hướng nghề nghiệp</td></tr><tr><td>Where</td><td>Tầng 7–8 Tòa X &amp; Thư viện IUH (12 Nguyễn Văn Bảo, TP.HCM) + họp Google Meet</td></tr><tr><td>When</td><td>01/12 – 11/12/2026 (cao điểm khảo sát trực tiếp tại khoa ngày 03/12 – 04/12)</td></tr><tr><td>Who</td><td>11 thành viên nhóm Cá Chép Hóa Rồng chia thành 3 tổ chuyên trách</td></tr><tr><td>How</td><td>Họp thống nhất → Quay chụp Tòa X → Kiểm chứng dữ liệu → Code web &amp; dựng video</td></tr></tbody></table>`],
+    ["", `<div class="kick">4. Tiến độ thực hiện (Sơ đồ Gantt mẫu)</div><h2>Lịch trình 11 ngày triển khai dự án (01/12 – 11/12/2026)</h2><div class="sl-slot contain sl-gantt-box" data-slot="SLIDE_5_GANTT" data-label="Ô thêm ảnh: Sơ đồ Gantt kế hoạch 11 ngày"></div>`],
+    ["lt", `<div class="kick">5. Lịch sử hình thành Khoa</div><h2>Hơn 55 năm phát triển từ Ban Điện đến Khoa Điện tử</h2><div class="cards six"><div class="cd"><p class="yr">31/01/1970</p><p>Ban Điện, Trường TH Kỹ thuật Don Bosco</p></div><div class="cd"><p class="yr">1978</p><p>Hình thành Ban Điện tử</p></div><div class="cd"><p class="yr">1999</p><p>Mở rộng Cao đẳng tại CĐ Công nghiệp IV</p></div><div class="cd"><p class="yr">12/2004</p><p>Thành lập Khoa Công nghệ Điện tử – IUH</p></div><div class="cd"><p class="yr">2005</p><p>Bắt đầu đào tạo trình độ Đại học</p></div><div class="cd g"><p class="yr">2016 &amp; 2022</p><p>Mở đào tạo Thạc sĩ (2016) &amp; Tiến sĩ (2022)</p></div></div>`],
+    ["", `<div class="kick">6. Tổ chức &amp; Bộ môn</div><h2>Ban Chủ nhiệm Khoa và 4 bộ môn chuyên môn</h2><div class="cards"><div class="cd g"><h3>Ban Chủ nhiệm Khoa</h3><p><strong>Trưởng khoa:</strong> PGS.TS. Mai Thăng Long<br><strong>Phó Trưởng khoa:</strong> TS. Ong Mẫu Dũng &amp; PGS.TS. Nguyễn Ngọc Sơn</p></div><div class="cd"><h3>Điện tử công nghiệp &amp; Viễn thông</h3><p>Điều khiển tự động, PLC, hệ thống truyền thông và mạng viễn thông.</p></div><div class="cd"><h3>Kỹ thuật máy tính &amp; Hệ thống thông minh</h3><p>Phần cứng, hệ thống nhúng, thiết kế vi mạch, cảm biến IoT và AI.</p></div></div>`],
+    ["lt", `<div class="kick">7. Chương trình đào tạo</div><h2>Ba ngành Đại học mũi nhọn &amp; Sau đại học</h2><div class="cards"><div class="cd"><div class="sl-slot sl-card-img" data-slot="SLIDE_8_VIEN_THONG" data-label="Ô thêm ảnh: Điện tử – Viễn thông"></div><h3>Điện tử – Viễn thông</h3><p>Hệ thống điện tử, mạng viễn thông và điện tử công nghiệp.</p></div><div class="cd"><div class="sl-slot sl-card-img" data-slot="SLIDE_8_MAY_TINH" data-label="Ô thêm ảnh: Kỹ thuật Máy tính"></div><h3>Kỹ thuật Máy tính</h3><p>Phần cứng, lập trình, hệ thống nhúng và thiết kế vi mạch.</p></div><div class="cd g"><div class="sl-slot sl-card-img" data-slot="SLIDE_8_IOT_AI" data-label="Ô thêm ảnh: IoT &amp; AI ứng dụng"></div><h3>IoT &amp; AI ứng dụng</h3><p>Thiết bị thông minh, cảm biến, dữ liệu và AI thực tế.</p></div></div><p class="note">Khoa đồng thời phụ trách đào tạo Thạc sĩ và Tiến sĩ ngành Kỹ thuật điện tử.</p>`],
+    ["", `<div class="kick">8. Cơ sở vật chất thực tế (Tòa X, tầng 7–8)</div><h2>Phòng thí nghiệm chuyên sâu Tòa X</h2><div class="sl-grid2"><div class="sl-slot sl-lab-box" data-slot="SLIDE_9_TANG_7" data-label="Ô thêm ảnh: Thực tế Tầng 7 – Tòa X"></div><div class="sl-slot sl-lab-box" data-slot="SLIDE_9_TANG_8" data-label="Ô thêm ảnh: Thực tế Tầng 8 – Tòa X"></div></div><p class="note">Trang bị máy hiện sóng, máy phát tín hiệu, PLC, vi điều khiển; lab thiết kế vi mạch, xử lý số tín hiệu, IoT &amp; thị giác máy tính.</p>`],
+    ["lt", `<div class="kick">9. Định hướng tương lai</div><h2>Từ phòng thực hành đến cơ hội việc làm</h2><div class="cards"><div class="cd"><h3>Năng lực tích lũy tại Khoa</h3><p>• Làm chủ thiết bị đo kiểm, PLC và vi điều khiển<br>• Thiết kế mạch, lập trình nhúng và xử lý tín hiệu<br>• Thực hiện đồ án kỹ thuật và thực tập doanh nghiệp</p></div><div class="cd g"><h3>Cơ hội việc làm sau tốt nghiệp</h3><p>• Công nghệ bán dẫn, thiết kế vi mạch và hệ thống nhúng<br>• Tự động hóa và thiết bị điện tử thông minh<br>• Sản xuất, lắp ráp, kiểm tra, R&amp;D và bảo trì kỹ thuật</p></div></div>`],
+    ["", `<div class="kick">10. Sản phẩm &amp; Kết quả dự án</div><h2>Cẩm nang số hoàn thiện hỗ trợ sinh viên tra cứu nhanh</h2><div class="cards"><div class="cd"><p class="num">01</p><h3>Website Cẩm nang</h3><p>Tối ưu máy tính &amp; di động</p></div><div class="cd"><p class="num">10–15’</p><h3>Video giới thiệu</h3><p>Quay thực tế tại IUH</p></div><div class="cd"><p class="num">≥20</p><h3>Sinh viên khảo sát</h3><p>Trước &amp; sau trải nghiệm web</p></div><div class="cd g"><p class="num">140–210k</p><h3>Kinh phí dự kiến</h3><p>Di chuyển &amp; khảo sát</p></div></div>`],
+    ["", `<div class="sl-split"><div class="sl-list"><div class="kick">11. Tổng kết &amp; Lời cảm ơn</div><h1>Đồng hành cùng tân sinh viên</h1><div class="bar"></div><p class="sub">Chân thành cảm ơn Thầy <strong>Nguyễn Ngọc Tuấn</strong> và các bạn đã lắng nghe!<br>Nhóm Cá Chép Hóa Rồng · Lớp DHDTMT22B</p></div><div class="sl-slot sl-tall" data-slot="SLIDE_12_KET_THUC" data-label="Ô thêm ảnh: Tổng kết / Hậu trường nhóm"></div></div>`]
   ];
   var root = $("dk"), stage = $("dkStage"), cv = $("dkCanvas"), dotsEl = $("dkDots"), cnt = $("dkCnt"), prog = $("dkProg");
   var autoBtn = $("dkAuto"), fullBtn = $("dkFull"), els = [], dotEls = [], i = 0, timer = 0;
@@ -2831,6 +2925,103 @@ document.addEventListener("click", function (e) {
   document.addEventListener("visibilitychange", function () { if (document.hidden) clearInterval(timer); else resetAuto(); });
 
   if (window.ResizeObserver) new ResizeObserver(fit).observe(stage); else window.addEventListener("resize", fit);
+  /* ===== Ô THÊM ẢNH TRỰC TIẾP TRÊN SLIDE (LƯU LOCALSTORAGE + ĐỌC TỪ DAN_LINK.SLIDE_ANH) ===== */
+  var SLOT_STORE_KEY = "iuh_fet_slide_images_v2";
+  var savedSlotImgs = {};
+  try { savedSlotImgs = JSON.parse(localStorage.getItem(SLOT_STORE_KEY) || "{}"); } catch (e) { savedSlotImgs = {}; }
+  var coverImgEl = root.querySelector("[data-cover-img]");
+  if (coverImgEl) {
+    var coverSrc = (DAN_LINK.SLIDE_ANH && DAN_LINK.SLIDE_ANH.SLIDE_1_BIA) || "";
+    if (coverSrc) coverImgEl.src = coverSrc;
+  }
+  var hiddenFileInput = document.createElement("input");
+  hiddenFileInput.type = "file";
+  hiddenFileInput.accept = "image/*";
+  hiddenFileInput.style.display = "none";
+  root.appendChild(hiddenFileInput);
+  var activeSlotEl = null;
+
+  function renderSlot(slot) {
+    var key = slot.dataset.slot;
+    var label = slot.dataset.label || "Ô thêm ảnh";
+    var url = savedSlotImgs[key] || (DAN_LINK.SLIDE_ANH && DAN_LINK.SLIDE_ANH[key]) || "";
+    slot.innerHTML = "";
+    if (url) {
+      slot.classList.add("has-img");
+      var im = document.createElement("img");
+      im.src = url;
+      im.alt = label;
+      slot.appendChild(im);
+      var tools = document.createElement("div");
+      tools.className = "sl-slot-tools";
+      var btnChg = document.createElement("button");
+      btnChg.type = "button";
+      btnChg.className = "sl-slot-btn";
+      btnChg.textContent = "Đổi ảnh";
+      btnChg.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        activeSlotEl = slot;
+        hiddenFileInput.value = "";
+        hiddenFileInput.click();
+      });
+      var btnDel = document.createElement("button");
+      btnDel.type = "button";
+      btnDel.className = "sl-slot-btn del";
+      btnDel.textContent = "Xóa";
+      btnDel.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        delete savedSlotImgs[key];
+        try { localStorage.setItem(SLOT_STORE_KEY, JSON.stringify(savedSlotImgs)); } catch (e) {}
+        renderSlot(slot);
+      });
+      tools.appendChild(btnChg);
+      tools.appendChild(btnDel);
+      slot.appendChild(tools);
+    } else {
+      slot.classList.remove("has-img");
+      var emp = document.createElement("div");
+      emp.className = "sl-slot-empty";
+      emp.innerHTML = '<div class="sl-slot-ico">+</div><div class="sl-slot-title">' + label + '</div><div class="sl-slot-hint">Bấm để chọn ảnh từ máy hoặc dán link vào DAN_LINK.SLIDE_ANH</div>';
+      slot.appendChild(emp);
+    }
+  }
+
+  root.querySelectorAll(".sl-slot").forEach(function (slot) {
+    renderSlot(slot);
+    slot.addEventListener("click", function (ev) {
+      if (ev.target.closest(".sl-slot-btn")) return;
+      activeSlotEl = slot;
+      hiddenFileInput.value = "";
+      hiddenFileInput.click();
+    });
+  });
+
+  hiddenFileInput.addEventListener("change", function () {
+    var file = hiddenFileInput.files && hiddenFileInput.files[0];
+    if (!file || !activeSlotEl) return;
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var tempImg = new Image();
+      tempImg.onload = function () {
+        var maxSide = 1280, w = tempImg.width, h = tempImg.height;
+        if (w > maxSide || h > maxSide) {
+          var scale = maxSide / Math.max(w, h);
+          w = Math.round(w * scale);
+          h = Math.round(h * scale);
+        }
+        var c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(tempImg, 0, 0, w, h);
+        var dataUrl = c.toDataURL("image/jpeg", 0.85);
+        savedSlotImgs[activeSlotEl.dataset.slot] = dataUrl;
+        try { localStorage.setItem(SLOT_STORE_KEY, JSON.stringify(savedSlotImgs)); } catch (e) {}
+        renderSlot(activeSlotEl);
+      };
+      tempImg.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
   els[0].classList.add("on"); update(); fit();
 })();
 </script>
