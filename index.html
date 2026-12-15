@@ -1152,6 +1152,20 @@ button { font-family: inherit; cursor: pointer; }
 @media (hover:hover){
 .mem-card:hover { transform: translateY(-3px); background: #FFFFFF; box-shadow: var(--shadow-sm); }}
 .mem-card.lead { background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%); border-color: #BFDBFE; }
+.mem-ref-btn{margin-top:8px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;min-height:36px;border-radius:999px;border:1px solid #BFDBFE;background:#EFF6FF;color:#0B4DA2;font-size:.78rem;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}
+.mem-ref-btn:hover{background:#DBEAFE;transform:translateY(-1px)}
+.ref-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(7,29,66,.64);backdrop-filter:blur(6px)}
+.ref-modal.open{display:flex}
+.ref-dialog{width:min(760px,100%);max-height:86vh;overflow-y:auto;background:#fff;color:#0F172A;border-radius:20px;box-shadow:0 24px 60px rgba(7,29,66,.35);padding:26px 28px;position:relative;border:1px solid #E2E8F0}
+.ref-close{position:sticky;top:0;float:right;width:40px;height:40px;border-radius:12px;border:1px solid #CBD5E1;background:#F8FAFC;color:#0F172A;font-size:1.25rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ref-close:hover{background:#E2E8F0}
+.ref-head{margin-bottom:16px;padding-right:48px}
+.ref-head h3{margin:0 0 4px;font-size:1.28rem;color:#072B61}
+.ref-head p{margin:0;font-size:.88rem;color:#475569;font-weight:600}
+.ref-sec{margin-top:14px;padding:14px 16px;border-radius:14px;background:#F8FAFC;border:1px solid #E2E8F0}
+.ref-sec h4{margin:0 0 8px;font-size:.92rem;color:#0B4DA2;text-transform:uppercase;letter-spacing:.03em}
+.ref-sec p,.ref-sec li{margin:0;font-size:.93rem;line-height:1.65;color:#1E293B}
+.ref-sec ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
 
 .mem-av {
   width: 56px;
@@ -1426,6 +1440,27 @@ a,button,input{touch-action:manipulation}
 .sl-tall{height:580px}
 .sl-gantt-box{height:640px;width:100%}
 .sl-lab-box{height:470px}
+.sl-photo-grid4{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sl-photo-grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sl-pcard{position:relative;border-radius:20px;overflow:hidden;background:#071D42;border:1px solid rgba(255,255,255,.24);box-shadow:0 16px 36px rgba(7,43,97,.26);display:flex;flex-direction:column}
+.sl.lt .sl-pcard{background:#fff;border:1px solid #CBD5E1;box-shadow:0 12px 28px rgba(7,43,97,.10)}
+.sl-pcard img{width:100%;object-fit:cover;display:block}
+.sl-photo-grid4 .sl-pcard img{height:270px}
+.sl-photo-grid6 .sl-pcard img{height:225px}
+.sl-pcap{padding:14px 18px;font-size:22px;font-weight:700;line-height:1.3;color:#EEF5FF;background:rgba(7,29,66,.92)}
+.sl.lt .sl-pcap{color:#072B61;background:#F8FAFC;border-top:1px solid #E2E8F0}
+.sl-tbl.compact th{font-size:22px;padding:13px 18px}
+.sl-tbl.compact td{font-size:21px;line-height:1.3;padding:11px 18px}
+.sl-tbl.compact td:first-child{width:180px}
+.sl-gantt-tbl{width:100%;border-collapse:collapse;background:#fff;color:#0F172A;border-radius:20px;overflow:hidden;box-shadow:0 20px 44px rgba(7,43,97,.16)}
+.sl-gantt-tbl th,.sl-gantt-tbl td{border:1px solid #CBD5E1;text-align:center;font-size:21px;padding:12px 6px}
+.sl-gantt-tbl th{background:#072B61;color:#fff;font-weight:700}
+.sl-gantt-tbl td.task{text-align:left;padding:12px 18px;font-weight:700;color:#072B61;background:#F8FAFC;min-width:340px;font-size:22px}
+.sl-gantt-tbl td.on{background:linear-gradient(135deg,#0B4DA2,#1C6ED5);position:relative}
+.sl-gantt-tbl td.on.gold{background:linear-gradient(135deg,#D97706,#F9B200)}
+.sl-badge-row{display:flex;flex-wrap:wrap;gap:14px}
+.sl-badge{background:rgba(249,178,0,.18);border:1px solid rgba(249,178,0,.45);color:#FFE082;padding:10px 20px;border-radius:999px;font-size:24px;font-weight:700}
+.sl.lt .sl-badge{background:#EFF6FF;border-color:#BFDBFE;color:#0B4DA2}
 @keyframes dkBg{to{background-position:100% 50%}}
 @keyframes dkFloat{to{transform:translate(-120px,110px) scale(1.18)}}
 @keyframes dkUp{from{opacity:0;transform:translateY(60px) scale(.96)}to{opacity:1;transform:none}}
@@ -1938,6 +1973,86 @@ body.dk-full .section-card{backdrop-filter:none;-webkit-backdrop-filter:none}
             <figcaption>Kit FriendlyARM và không gian thực hành nhúng tại X7.04</figcaption>
           </figure>
         </div>
+
+        <h4 class="sub-block-title" style="margin-top:22px;font-size:1rem;">Ảnh khảo sát thực tế Tầng 7 – Tòa X (nhóm thực hiện)</h4>
+        <div class="gallery-strip">
+          <figure class="gallery-fig">
+            <img id="galleryT7Img1" src="" alt="Hành lang Tầng 7 Tòa X trước phòng thí nghiệm Đo kiểm - Phân tích">
+            <figcaption>Hành lang Tầng 7 Tòa X – Khu vực phòng thí nghiệm Đo kiểm &amp; Phân tích</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryT7Img2" src="" alt="Phòng lab Đo kiểm và Phân tích với máy phân tích Logic 16861A và linh kiện B1500A">
+            <figcaption>Phòng lab Đo kiểm – Phân tích: Máy phân tích Logic 16861A &amp; B1500A</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryT7Img3" src="" alt="Phòng gia công mạch điện tử và bàn thực hành thiết bị tại Tầng 7 Tòa X">
+            <figcaption>Không gian gia công mạch, khoan bàn và bàn nguồn thực hành (Tầng 7)</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryT7Img4" src="" alt="Hành lang Tầng 7 Tòa X trước Phòng thí nghiệm Robot và Thị giác máy tính">
+            <figcaption>Hành lang Tầng 7 trước Phòng thí nghiệm Robot &amp; Thị giác máy tính</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryT7Img5" src="" alt="Phòng thực hành tự động hóa và điều khiển với dãy bàn thiết bị Tầng 7">
+            <figcaption>Phòng thực hành điều khiển – trang bị bộ thí nghiệm và máy tính (Tầng 7)</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryT7Img6" src="" alt="Góc nhìn tổng thể phòng thí nghiệm điều khiển và mô hình cơ cấu tại Tầng 7">
+            <figcaption>Hệ thống bàn thí nghiệm mô hình điều khiển &amp; thiết bị đo (Tầng 7)</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryT7Img7" src="" alt="Khu vực máy tính thực hành ngăn vách kính với phòng thiết bị đo kiểm Tầng 7">
+            <figcaption>Khu máy tính thực hành liên thông vách kính sang phòng đo kiểm (Tầng 7)</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryT7Img8" src="" alt="Góc nhìn từ khu máy tính thực hành sang phòng thiết bị đo kiểm Tầng 7 Tòa X">
+            <figcaption>Toàn cảnh khu máy tính và phòng thiết bị đo kiểm Tòa X (Tầng 7)</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryT7Img9" src="" alt="Dãy máy tính thực hành Dell và bảng ghi chú bài tập Proteus, Arduino tại Tầng 7">
+            <figcaption>Dãy máy tính thực hành lập trình, mô phỏng Proteus &amp; Arduino (Tầng 7)</figcaption>
+          </figure>
+        </div>
+
+        <h4 class="sub-block-title" style="margin-top:22px;font-size:1rem;">Ảnh khảo sát thực tế Tầng 8 – Tòa X (nhóm thực hiện)</h4>
+        <div class="gallery-strip">
+          <figure class="gallery-fig">
+            <img id="galleryT8Img1" src="" alt="Cửa kính phòng Khoa Công nghệ Điện tử IUH tại Tầng 8 Tòa X">
+            <figcaption>Khu vực phòng làm việc &amp; phòng lab Khoa Công nghệ Điện tử (Tầng 8)</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryT8Img2" src="" alt="Phòng thực hành máy tính Tầng 8 Tòa X với sinh viên đang dọn dẹp vệ sinh">
+            <figcaption>Phòng thực hành máy tính Tầng 8 – không gian rộng, bố trí dãy máy dọc tường</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryT8Img3" src="" alt="Phòng thực hành mạng và phần cứng với tủ rack thiết bị mạng tại Tầng 8 Tòa X">
+            <figcaption>Phòng thực hành mạng &amp; phần cứng – trang bị tủ rack thiết bị (Tầng 8)</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryT8Img4" src="" alt="Dãy máy tính thực hành và bàn thao tác trung tâm tại phòng lab Tầng 8 Tòa X">
+            <figcaption>Bàn thao tác trung tâm cấp nguồn và dãy máy tính thực hành (Tầng 8)</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryT8Img5" src="" alt="Góc nhìn rộng phòng máy tính thực hành Tầng 8 Tòa X">
+            <figcaption>Góc nhìn toàn cảnh dãy máy tính thực hành bên cửa kính (Tầng 8)</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryT8Img6" src="" alt="Phòng thực hành điện tử với tủ dụng cụ và bộ thí nghiệm tại Tầng 8 Tòa X">
+            <figcaption>Phòng thực hành điện tử – tủ linh kiện và các cụm thiết bị đo (Tầng 8)</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryT8Img7" src="" alt="Hành lang Tầng 8 Tòa X với vách kính phòng lab và sinh viên khảo sát">
+            <figcaption>Hành lang Tầng 8 Tòa X – sinh viên khảo sát và ghi hình tư liệu</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryT8Img8" src="" alt="Hành lang Tầng 8 Tòa X trước cửa Phòng thực hành Kỹ thuật đo X8.12">
+            <figcaption>Trước cửa Phòng thực hành Kỹ thuật đo (X8.12) – Tầng 8, Tòa X</figcaption>
+          </figure>
+          <figure class="gallery-fig">
+            <img id="galleryT8Img9" src="" alt="Hành lang Tầng 8 Tòa X trước cửa Phòng thực hành Điện tử X8.13">
+            <figcaption>Trước cửa Phòng thực hành Điện tử (X8.13) – Tầng 8, Tòa X</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
@@ -2138,6 +2253,17 @@ body.dk-full .section-card{backdrop-filter:none;-webkit-backdrop-filter:none}
   </div>
 </footer>
 
+<div class="ref-modal" id="refModal" role="dialog" aria-modal="true" aria-labelledby="refModalTitle">
+  <div class="ref-dialog">
+    <button type="button" class="ref-close" id="refClose" aria-label="Đóng cảm nghĩ">×</button>
+    <div class="ref-head">
+      <h3 id="refModalTitle"></h3>
+      <p id="refModalSub"></p>
+    </div>
+    <div id="refModalBody"></div>
+  </div>
+</div>
+
 <script>
 /* ============================================================================
    >>> DÁN LINK CỦA NHÓM TẠI ĐÂY (CHỈ CẦN SỬA TRONG KHỐI NÀY LÀ TỰ CẬP NHẬT) <<<
@@ -2159,16 +2285,38 @@ var DAN_LINK = {
   ANH_LAB_NHUNG_2: "https://fet.iuh.edu.vn/upload/images/X7_44.jpg",                  // Phòng thực hành Hệ thống nhúng X7.04
   ANH_LAB_DSP:     "https://fet.iuh.edu.vn/upload/images/BMVT/PhongX7_9B.jpg",           // PTN Xử lý số tín hiệu (X7.9B)
 
+  // Ảnh khảo sát thực tế Tầng 7 – Tòa X (thư mục images/tang 7/ trên GitHub thientin39/webknlvn)
+  ANH_T7_1:        "images/tang%207/IMG_0619.JPG",
+  ANH_T7_2:        "images/tang%207/IMG_0631.JPG",
+  ANH_T7_3:        "images/tang%207/IMG_0639%20(1).JPG",
+  ANH_T7_4:        "images/tang%207/IMG_0594%20(3).JPG",
+  ANH_T7_5:        "images/tang%207/IMG_0595%20(2).JPG",
+  ANH_T7_6:        "images/tang%207/IMG_0596%20(3).JPG",
+  ANH_T7_7:        "images/tang%207/IMG_0600%20(3).JPG",
+  ANH_T7_8:        "images/tang%207/IMG_0601%20(2).JPG",
+  ANH_T7_9:        "images/tang%207/IMG_0629%20(1).JPG",
+
+  // Ảnh khảo sát thực tế Tầng 8 – Tòa X (thư mục images/tang 8/ trên GitHub thientin39/webknlvn)
+  ANH_T8_1:        "images/tang%208/IMG_0577.JPG",
+  ANH_T8_2:        "images/tang%208/IMG_0587.JPG",
+  ANH_T8_3:        "images/tang%208/IMG_0588.JPG",
+  ANH_T8_4:        "images/tang%208/IMG_0570.JPG",
+  ANH_T8_5:        "images/tang%208/IMG_0573.JPG",
+  ANH_T8_6:        "images/tang%208/IMG_0579.JPG",
+  ANH_T8_7:        "images/tang%208/IMG_0589.JPG",
+  ANH_T8_8:        "images/tang%208/IMG_0590.JPG",
+  ANH_T8_9:        "images/tang%208/IMG_0591.JPG",
+
   // >>> Ô GÁN LINK ẢNH CHO SLIDE THUYẾT TRÌNH (hoặc bấm trực tiếp vào ô ảnh trên web để tải từ máy) <<<
   SLIDE_ANH: {
-    SLIDE_1_BIA:        "",
+    SLIDE_1_BIA:        "https://qn.iuh.edu.vn/uploads/2016/01/toan-canh-xl.jpg",
     SLIDE_2_SINH_VIEN:  "",
     SLIDE_5_GANTT:      "",
     SLIDE_8_VIEN_THONG: "",
     SLIDE_8_MAY_TINH:   "",
     SLIDE_8_IOT_AI:     "",
-    SLIDE_9_TANG_7:     "",
-    SLIDE_9_TANG_8:     "", // Ô chờ ảnh chụp thực tế Tầng 8 - Tòa X (bấm vào ô trên slide để thêm)
+    SLIDE_9_TANG_7:     "images/tang%207/IMG_0619.JPG",
+    SLIDE_9_TANG_8:     "images/tang%208/IMG_0590.JPG",
     SLIDE_12_KET_THUC:  ""  }
 };
 
@@ -2300,6 +2448,11 @@ function bindImage(id, url, fallbackSvg) {
   if (!img) return;
   img.decoding = "async"; if (id !== "heroCampusImg") img.loading = "lazy"; img.referrerPolicy = "no-referrer"; img.src = url;
   img.onerror = function () {
+    if (!img.dataset.ghFallback && url.indexOf("images/") === 0) {
+      img.dataset.ghFallback = "1";
+      img.src = "https://raw.githubusercontent.com/thientin39/webknlvn/main/" + url;
+      return;
+    }
     if (img.parentElement) {
       img.parentElement.innerHTML = fallbackSvg;
     }
@@ -2324,6 +2477,24 @@ bindImage("galleryLabDspImg", DAN_LINK.ANH_LAB_DSP, FALLBACK_LAB_SVG);
 bindImage("galleryLabIotImg", DAN_LINK.ANH_LAB_IOT, FALLBACK_LAB_SVG);
 bindImage("galleryEmbed1Img", DAN_LINK.ANH_LAB_NHUNG_1, FALLBACK_LAB_SVG);
 bindImage("galleryEmbed2Img", DAN_LINK.ANH_LAB_NHUNG_2, FALLBACK_LAB_SVG);
+bindImage("galleryT7Img1", DAN_LINK.ANH_T7_1, FALLBACK_LAB_SVG);
+bindImage("galleryT7Img2", DAN_LINK.ANH_T7_2, FALLBACK_LAB_SVG);
+bindImage("galleryT7Img3", DAN_LINK.ANH_T7_3, FALLBACK_LAB_SVG);
+bindImage("galleryT7Img4", DAN_LINK.ANH_T7_4, FALLBACK_LAB_SVG);
+bindImage("galleryT7Img5", DAN_LINK.ANH_T7_5, FALLBACK_LAB_SVG);
+bindImage("galleryT7Img6", DAN_LINK.ANH_T7_6, FALLBACK_LAB_SVG);
+bindImage("galleryT7Img7", DAN_LINK.ANH_T7_7, FALLBACK_LAB_SVG);
+bindImage("galleryT7Img8", DAN_LINK.ANH_T7_8, FALLBACK_LAB_SVG);
+bindImage("galleryT7Img9", DAN_LINK.ANH_T7_9, FALLBACK_LAB_SVG);
+bindImage("galleryT8Img1", DAN_LINK.ANH_T8_1, FALLBACK_LAB_SVG);
+bindImage("galleryT8Img2", DAN_LINK.ANH_T8_2, FALLBACK_LAB_SVG);
+bindImage("galleryT8Img3", DAN_LINK.ANH_T8_3, FALLBACK_LAB_SVG);
+bindImage("galleryT8Img4", DAN_LINK.ANH_T8_4, FALLBACK_LAB_SVG);
+bindImage("galleryT8Img5", DAN_LINK.ANH_T8_5, FALLBACK_LAB_SVG);
+bindImage("galleryT8Img6", DAN_LINK.ANH_T8_6, FALLBACK_LAB_SVG);
+bindImage("galleryT8Img7", DAN_LINK.ANH_T8_7, FALLBACK_LAB_SVG);
+bindImage("galleryT8Img8", DAN_LINK.ANH_T8_8, FALLBACK_LAB_SVG);
+bindImage("galleryT8Img9", DAN_LINK.ANH_T8_9, FALLBACK_LAB_SVG);
 
 /* Đồng bộ các nút liên kết nhanh từ DAN_LINK */
 $("btnIuhHome").href = DAN_LINK.TRANG_CHU_IUH;
@@ -2378,6 +2549,188 @@ function initials(n) {
   var w = n.trim().split(/\s+/);
   return (w[0][0] + w[w.length - 1][0]).toUpperCase();
 }
+
+var REFLECTIONS = {
+  "26669731": {
+    role: "Nhóm trưởng · Người điều phối (4.1.1)",
+    pros: [
+      "Rèn luyện khả năng lãnh đạo, quản lý, phân chia công việc và theo dõi tiến độ.",
+      "Phát triển kỹ năng giao tiếp, lắng nghe, kết nối các thành viên hướng đến mục tiêu chung.",
+      "Hiểu rõ năng lực từng bạn để phân công đúng sở trường và giải quyết vấn đề phát sinh."
+    ],
+    cons: [
+      "Thống nhất nội quy và mức trừ điểm cần đảm bảo công bằng và sự đồng thuận.",
+      "Đôi khi khó xử khi phải nhắc nhở, trừ điểm vì sợ ảnh hưởng mối quan hệ.",
+      "Khó sắp xếp lịch họp chung do mỗi bạn có lịch học riêng; vài giai đoạn cuối có bạn trễ hạn."
+    ],
+    feel: "Ban đầu em khá ít nói và chỉ quan sát, nhưng khi thấy cả nhóm còn ngần ngại lúc thầy Tuấn đề xuất tìm trưởng nhóm, em đã xung phong. Qua từng ngày làm việc, em nhận ra điểm mạnh của từng bạn (Tuấn Anh tư duy sắc bén, Huy giao tiếp lưu loát, Hiếu chăm chỉ cẩn thận) và biết ơn sự tin tưởng của cả nhóm. Em học được kỹ năng lãnh đạo, quản lý thời gian và thấy rõ nhóm chỉ mạnh khi mọi người cùng có trách nhiệm.",
+    improve: "Quá trình học diễn ra thuận lợi nên em không có đề xuất gì thêm cho bộ môn. Xin chân thành cảm ơn thầy Tuấn và toàn thể các bạn trong nhóm đã đồng hành cùng em."
+  },
+  "26666611": {
+    role: "Người phát kiến (4.1.2)",
+    pros: [
+      "Được chủ động định hướng và mở đầu ý tưởng cho cả nhóm.",
+      "Rèn khả năng sáng tạo, nhìn nhận vấn đề theo nhiều góc độ mới.",
+      "Nhờ góp ý của các bạn, thấy rõ điểm chưa ổn để hoàn thiện ý tưởng."
+    ],
+    cons: [
+      "Đôi khi ngại đưa ra ý tưởng vì lo chưa hay hoặc khó thực hiện.",
+      "Có lúc chưa biết cách trình bày sao cho mạch lạc, thuyết phục.",
+      "Dễ lúng túng khi bị phản biện và phân vân giữa giữ ý cũ hay tiếp thu ý mới."
+    ],
+    feel: "Lúc đầu em khá lo bị chê, nhưng khi được các bạn góp ý thẳng thắn và tôn trọng, em hiểu phản biện giúp ý tưởng tốt hơn chứ không phải phủ nhận bản thân. Em học được cách trình bày mạch lạc, lắng nghe cởi mở và hiểu rằng ý tưởng chỉ có giá trị khi cả nhóm cùng hiện thực hóa.",
+    improve: "Mong môn học có thêm các buổi thực hành động não và thuyết trình ý tưởng để sinh viên rèn kỹ năng bảo vệ ý tưởng. Xin cảm ơn thầy Tuấn và các bạn."
+  },
+  "26671461": {
+    role: "Người giám sát (4.1.3)",
+    pros: [
+      "Quan sát toàn diện quá trình phối hợp và theo dõi tiến độ từng thành viên.",
+      "Rèn luyện tính cẩn thận, tinh thần trách nhiệm và kỹ năng quản lý công việc.",
+      "Kịp thời phát hiện điểm chưa hợp lý để nhắc nhở và cùng nhóm tháo gỡ."
+    ],
+    cons: [
+      "Khó xử khi phải trừ điểm các thành viên trễ hạn hoặc vắng họp.",
+      "Là sinh viên năm nhất nên chưa có nhiều kinh nghiệm quản lý, giám sát.",
+      "Đôi khi lúng túng khi phải theo dõi nhiều đầu việc cùng lúc."
+    ],
+    feel: "Ban đầu em lo không giám sát hết và cộng trừ đúng quy chế, nhưng nhờ sự hợp tác và tin tưởng của các bạn, em dần tự tin hơn. Em học được cách quan sát, chủ động trao đổi khi có vấn đề và thấy mình trưởng thành, có trách nhiệm hơn.",
+    improve: "Các khó khăn gặp phải chủ yếu mang tính cá nhân và thời gian nên có thể tự khắc phục. Em xin cảm ơn thầy Tuấn và tập thể nhóm Cá Chép Hóa Rồng."
+  },
+  "26648461": {
+    role: "Người phát kiến · Khảo sát địa chỉ (4.1.4)",
+    pros: [
+      "Thể hiện tính sáng tạo, tự do đề xuất góc nhìn mới và định hướng khung nội dung.",
+      "Được nhóm lắng nghe, ủng hộ nên có thêm động lực đóng góp giải pháp.",
+      "Rèn tư duy phản biện thông qua việc trình bày và bảo vệ ý tưởng."
+    ],
+    cons: [
+      "Đôi khi ý tưởng còn bay bổng, khó cân bằng với thời gian và năng lực thực tế.",
+      "Mất khá nhiều thời gian giải thích khi đề xuất hướng đi mới để nhóm đồng thuận."
+    ],
+    feel: "Vai trò người phát kiến giúp em nhận ra ý tưởng tốt là kết quả của sự hỗ trợ và tôn trọng tập thể. Từ chỗ tự ti sợ bị bác bỏ, em đã mạnh dạn chia sẻ và cởi mở đón nhận phản biện để ý tưởng thực tế hơn.",
+    improve: "Nên thể hiện ý tưởng bằng hình ảnh, sơ đồ hoặc bản nháp ngắn gọn thay vì chỉ nói suông, đồng thời lưu lại các ý tưởng phụ từ đầu để làm phương án dự phòng."
+  },
+  "26661301": {
+    role: "Người phản biện (4.1.5)",
+    pros: [
+      "Hiểu vấn đề sâu hơn qua nhiều góc nhìn và tập phân tích kỹ trước khi nhận xét.",
+      "Rèn kỹ năng đặt câu hỏi, trình bày và giải thích quan điểm thuyết phục.",
+      "Giúp nhóm phát hiện điểm chưa hợp lý để điều chỉnh kịp thời."
+    ],
+    cons: [
+      "Ban đầu ngại phản đối vì sợ mất lòng hoặc gây căng thẳng.",
+      "Là sinh viên năm nhất nên còn lúng túng khi bắt đầu phản biện hoặc chưa nắm hết nội dung chuyên sâu.",
+      "Đôi khi chưa diễn đạt trôi chảy để bảo vệ quan điểm khi bị phản bác lại."
+    ],
+    feel: "Nhờ tinh thần hợp tác của các bạn, em tự tin hơn và quen dần với việc phản biện những phương án chưa tối ưu. Em học được cách lắng nghe, xử lý tình huống và rất tự hào về thành quả chung của nhóm.",
+    improve: "Quá trình học tập diễn ra thuận lợi nên em không có đề xuất thêm. Xin chân thành cảm ơn thầy Tuấn và tất cả thành viên trong nhóm."
+  },
+  "26670811": {
+    role: "Người ngoại giao (4.1.6)",
+    pros: [
+      "Thành viên trong nhóm vui vẻ, hòa đồng, đoàn kết và có trách nhiệm.",
+      "Các đơn vị phối hợp tại trường nhiệt tình, thân thiện, tạo điều kiện thuận lợi.",
+      "Mọi người luôn sẵn sàng lắng nghe và hỗ trợ lẫn nhau."
+    ],
+    cons: [
+      "Lần đầu quay phim ở công viên chưa chọn thời gian phù hợp; không gian nhỏ nên còn ngại ống kính.",
+      "Lần đầu khảo sát trúng ngày thư viện đóng cửa nên phải sắp xếp đi lại lần hai.",
+      "Đôi lúc còn bất đồng quan điểm khi thảo luận và phân chia công việc."
+    ],
+    feel: "Em rất vui và tự hào về những gì cả nhóm đạt được. Dự án không chỉ giúp tìm hiểu không gian tự học mà còn rèn kỹ năng giao tiếp, làm việc nhóm và tinh thần trách nhiệm.",
+    improve: "Bản thân cần chủ động, tự tin hơn khi làm việc với đơn vị bên ngoài, cải thiện quản lý thời gian và chuẩn bị kỹ hơn trước mỗi buổi khảo sát."
+  },
+  "26661761": {
+    role: "Người thực hiện · Biên bản & Quay chụp (4.1.7)",
+    pros: [
+      "Quá trình làm việc gần như không xảy ra xung đột, các thành viên đều hoàn thành nhiệm vụ.",
+      "Làm biên bản họp giúp em hiểu rõ tính cách và tiến độ của từng bạn."
+    ],
+    cons: [
+      "Một số bạn còn thụ động, ít lên tiếng khi trao đổi trên Zalo hoặc Google Meet.",
+      "Áp lực deadline và lịch học Quốc phòng – An ninh khiến việc kiểm tra biên bản và quay chụp cuối kỳ khá căng thẳng."
+    ],
+    feel: "Lúc đầu em hơi run vì sợ làm sai ảnh hưởng đến nhóm, nhưng qua quá trình làm việc lâu dài, em tự tin hơn khi thuyết trình trước đám đông và tích lũy thêm kinh nghiệm làm biên bản, quay chụp video.",
+    improve: "Các bài học và ví dụ thực tiễn từ thầy Nguyễn Ngọc Tuấn rất hợp lý và thiết thực, em không có đề xuất cải tiến thêm và xin cảm ơn thầy cùng các giảng viên."
+  },
+  "26660671": {
+    role: "Người thực hiện (4.1.8)",
+    pros: [
+      "Nhiệm vụ phù hợp với năng lực sẵn có, luôn được nhóm trưởng và các bạn góp ý kịp thời.",
+      "Không khí tôn trọng ý kiến cá nhân giúp em thoải mái đề xuất cái mới.",
+      "Làm quen được nhiều công cụ hỗ trợ học tập."
+    ],
+    cons: [
+      "Khó sắp xếp thời gian họp và đảm bảo tiến độ sớm như dự kiến.",
+      "Ban đầu chưa hình dung rõ yêu cầu tổng thể nên mất thời gian chỉnh sửa và đối chiếu nguồn.",
+      "Đôi khi bị động chờ dữ liệu từ bạn khác và hơi mất bình tĩnh khi có tình huống phát sinh."
+    ],
+    feel: "Em hiểu sâu sắc tầm quan trọng của đoàn kết, hợp tác và trách nhiệm; học được cách lắng nghe, chia sẻ và phối hợp để hoàn thành mục tiêu chung.",
+    improve: "Bản thân cần chủ động lập kế hoạch cá nhân sớm hơn, nâng cao kỹ năng giao tiếp, quản lý thời gian và mạnh dạn thử sức ở vai trò mới. Cảm ơn thầy Nguyễn Ngọc Tuấn."
+  },
+  "26659031": {
+    role: "Người giám sát (4.1.9)",
+    pros: [
+      "Theo dõi sát quá trình làm việc, nắm bắt kịp thời phần việc hoàn thành và phần còn thiếu.",
+      "Các thành viên có tinh thần hợp tác, chủ động trao đổi.",
+      "Rèn luyện khả năng quan sát, quản lý thời gian và xử lý tình huống."
+    ],
+    cons: [
+      "Khó theo dõi đồng thời tiến độ của tất cả thành viên do lịch học khác nhau.",
+      "Một số bạn trễ hạn buộc phải điều chỉnh kế hoạch chung; khó đánh giá ngang nhau giữa các nhiệm vụ khác biệt.",
+      "Chưa có nhiều kinh nghiệm nên đôi lúc lúng túng khi nhắc nhở sao cho khéo léo và công bằng."
+    ],
+    feel: "Từ bỡ ngỡ ban đầu, em nhận ra người giám sát không chỉ kiểm tra mà còn phải biết hỗ trợ, động viên và cùng các bạn tháo gỡ khó khăn. Em tự tin và trưởng thành hơn nhiều qua dự án này.",
+    improve: "Các dự án sau nên lập kế hoạch cụ thể ngay từ đầu, phân chia nhiệm vụ rõ ràng và các thành viên cần cập nhật tiến độ thường xuyên. Xin cảm ơn thầy Tuấn và cả nhóm."
+  },
+  "26757491": {
+    role: "Người thực hiện (4.1.10)",
+    pros: [
+      "Mọi người hăng hái nêu ý kiến cá nhân và hỗ trợ lẫn nhau êm đẹp suốt dự án.",
+      "Giai đoạn khó khăn vượt qua khá nhẹ nhàng vì hầu hết chọn đúng việc phù hợp."
+    ],
+    cons: [
+      "Thời gian biểu riêng khác nhau làm gián đoạn nhiều buổi họp offline lẫn online.",
+      "Nhiều ý tưởng khác nhau lúc đầu gây tranh luận; dự án kéo dài và phải đổi kế hoạch nhiều lần."
+    ],
+    feel: "Em hiểu rõ làm việc nhóm không chỉ là nhận việc từ nhóm trưởng mà mỗi người phải chủ động vận dụng kỹ năng của mình để hướng đến mục tiêu chung.",
+    improve: "Cần lập quy trình, xác định thuận lợi – khó khăn rõ ràng trước khi triển khai và báo cáo tiến độ thường xuyên để điều chỉnh kịp thời. Xin cảm ơn thầy Tuấn và toàn thể nhóm."
+  }
+};
+
+function openReflection(m) {
+  var r = REFLECTIONS[m.id];
+  if (!r) return;
+  $("refModalTitle").textContent = m.n + " (MSSV: " + m.id + ")";
+  $("refModalSub").textContent = r.role;
+  var body = $("refModalBody");
+  body.textContent = "";
+  function addListSec(title, items) {
+    var sec = mk("div", "ref-sec");
+    sec.appendChild(mk("h4", "", title));
+    var ul = mk("ul", "");
+    items.forEach(function (t) { ul.appendChild(mk("li", "", t)); });
+    sec.appendChild(ul);
+    body.appendChild(sec);
+  }
+  function addTextSec(title, txt) {
+    var sec = mk("div", "ref-sec");
+    sec.appendChild(mk("h4", "", title));
+    sec.appendChild(mk("p", "", txt));
+    body.appendChild(sec);
+  }
+  addListSec("1. Thuận lợi", r.pros);
+  addListSec("2. Khó khăn", r.cons);
+  addTextSec("3. Cảm nghĩ & Kỹ năng học được", r.feel);
+  addTextSec("4. Đề xuất cải tiến", r.improve);
+  $("refModal").classList.add("open");
+  $("refClose").focus();
+}
+
+$("refClose").addEventListener("click", function () { $("refModal").classList.remove("open"); });
+$("refModal").addEventListener("click", function (e) { if (e.target === $("refModal")) $("refModal").classList.remove("open"); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") $("refModal").classList.remove("open"); });
+
 var memEl = $("members");
 function renderMembers(teamFilter) {
   memEl.textContent = "";
@@ -2413,6 +2766,12 @@ function renderMembers(teamFilter) {
     });
     info.appendChild(roles);
     info.appendChild(mk("div", "mem-team", TEAM[m.t][0]));
+    if (REFLECTIONS[m.id]) {
+      var refBtn = mk("button", "mem-ref-btn", "Xem cảm nghĩ (Phần 4)");
+      refBtn.type = "button";
+      refBtn.addEventListener("click", function () { openReflection(m); });
+      info.appendChild(refBtn);
+    }
     li.appendChild(info);
     memEl.appendChild(li);
   });
@@ -2795,18 +3154,59 @@ document.addEventListener("click", function (e) {
 /* ===== SLIDE THUYẾT TRÌNH ===== */
 (function () {
   var D = [
-    ["sl-cover-bg", `<img class="sl-cover-photo" data-cover-img alt=""><div class="kick">ĐH Công nghiệp TP.HCM · Khoa Công nghệ Điện tử</div><h1>Cẩm Nang Số Khoa<br>Công Nghệ Điện Tử</h1><div class="bar"></div><p class="sub">Tra cứu ngành học, phòng thí nghiệm Tòa X và cơ hội việc làm cho tân sinh viên<br>Nhóm Cá Chép Hóa Rồng (11 TV) · Lớp DHDTMT22B · GVHD: Nguyễn Ngọc Tuấn</p>`],
-    ["lt", `<div class="kick">1. Đặt vấn đề &amp; Mục tiêu</div><h2>Tân sinh viên cần nguồn thông tin tập trung và dễ tra cứu</h2><div class="sl-split"><div class="sl-list"><div class="sl-li"><strong>Khó khăn:</strong> Thông tin ngành học, chương trình đào tạo và phòng lab Tòa X còn phân tán nhiều nguồn.</div><div class="sl-li"><strong>Giải pháp:</strong> Xây dựng 01 website Cẩm nang số trực quan cùng 01 video giới thiệu (10–15 phút).</div><div class="sl-li"><strong>Mục tiêu SMART:</strong> Tổng hợp từ 3 nội dung chính; khảo sát từ 10 sinh viên trước và sau khi dùng web.</div></div><div class="sl-slot sl-tall" data-slot="SLIDE_2_SINH_VIEN" data-label="Ô thêm ảnh: Sinh viên tra cứu / học tập"></div></div>`],
-    ["", `<div class="kick">2. Đội ngũ thực hiện</div><h2>Nhóm Cá Chép Hóa Rồng (11 thành viên)</h2><div class="cards"><div class="cd"><h3>Nhóm Phân tích (4 TV)</h3><p><strong>Trưởng nhóm &amp; Điều phối:</strong> Trương Quốc Đạt<br><strong>Giám sát:</strong> Phạm Văn Hiển, Đào Khánh Hòa<br><strong>Thực hiện:</strong> Hồ Gia Bảo</p></div><div class="cd"><h3>Nhóm Khảo sát (4 TV)</h3><p><strong>Phát kiến:</strong> Nguyễn Trọng Thái, Nguyễn Văn Phát<br><strong>Ngoại giao:</strong> Nguyễn Hoàng Huy<br><strong>Thực hiện:</strong> Từ Trung Hiếu</p></div><div class="cd g"><h3>Nhóm Thiết kế (3 TV)</h3><p><strong>Phản biện:</strong> Hồ Công Tuấn Anh<br><strong>Web &amp; Video:</strong> Nguyễn Thiện Tín, Lê Anh Hậu</p></div></div><p class="note">Lớp DHDTMT22B · Mã LHP: 4203003848 · “Cá chép hóa rồng đồng lòng tiến bước”</p>`],
-    ["lt", `<div class="kick">3. Kế hoạch 5W1H (Bản mẫu)</div><h2>Khung triển khai 5W1H (01/12 – 11/12/2026)</h2><table class="sl-tbl"><thead><tr><th>Yếu tố</th><th>Nội dung triển khai mẫu (có thể chỉnh sửa)</th></tr></thead><tbody><tr><td>What</td><td>Khảo sát Khoa Công nghệ Điện tử; xây dựng website Cẩm nang số và video 10–15 phút</td></tr><tr><td>Why</td><td>Giúp tân sinh viên IUH nắm rõ ngành học, phòng lab Tòa X và định hướng nghề nghiệp</td></tr><tr><td>Where</td><td>Tầng 7–8 Tòa X &amp; Thư viện IUH (12 Nguyễn Văn Bảo, TP.HCM) + họp Google Meet</td></tr><tr><td>When</td><td>01/12 – 11/12/2026 (cao điểm khảo sát trực tiếp tại khoa ngày 03/12 – 04/12)</td></tr><tr><td>Who</td><td>11 thành viên nhóm Cá Chép Hóa Rồng chia thành 3 tổ chuyên trách</td></tr><tr><td>How</td><td>Họp thống nhất → Quay chụp Tòa X → Kiểm chứng dữ liệu → Code web &amp; dựng video</td></tr></tbody></table>`],
-    ["", `<div class="kick">4. Tiến độ thực hiện (Sơ đồ Gantt mẫu)</div><h2>Lịch trình 11 ngày triển khai dự án (01/12 – 11/12/2026)</h2><div class="sl-slot contain sl-gantt-box" data-slot="SLIDE_5_GANTT" data-label="Ô thêm ảnh: Sơ đồ Gantt kế hoạch 11 ngày"></div>`],
-    ["lt", `<div class="kick">5. Lịch sử hình thành Khoa</div><h2>Hơn 55 năm phát triển từ Ban Điện đến Khoa Điện tử</h2><div class="cards six"><div class="cd"><p class="yr">31/01/1970</p><p>Ban Điện, Trường TH Kỹ thuật Don Bosco</p></div><div class="cd"><p class="yr">1978</p><p>Hình thành Ban Điện tử</p></div><div class="cd"><p class="yr">1999</p><p>Mở rộng Cao đẳng tại CĐ Công nghiệp IV</p></div><div class="cd"><p class="yr">12/2004</p><p>Thành lập Khoa Công nghệ Điện tử – IUH</p></div><div class="cd"><p class="yr">2005</p><p>Bắt đầu đào tạo trình độ Đại học</p></div><div class="cd g"><p class="yr">2016 &amp; 2022</p><p>Mở đào tạo Thạc sĩ (2016) &amp; Tiến sĩ (2022)</p></div></div>`],
-    ["", `<div class="kick">6. Tổ chức &amp; Bộ môn</div><h2>Ban Chủ nhiệm Khoa và 4 bộ môn chuyên môn</h2><div class="cards"><div class="cd g"><h3>Ban Chủ nhiệm Khoa</h3><p><strong>Trưởng khoa:</strong> PGS.TS. Mai Thăng Long<br><strong>Phó Trưởng khoa:</strong> TS. Ong Mẫu Dũng &amp; PGS.TS. Nguyễn Ngọc Sơn</p></div><div class="cd"><h3>Điện tử công nghiệp &amp; Viễn thông</h3><p>Điều khiển tự động, PLC, hệ thống truyền thông và mạng viễn thông.</p></div><div class="cd"><h3>Kỹ thuật máy tính &amp; Hệ thống thông minh</h3><p>Phần cứng, hệ thống nhúng, thiết kế vi mạch, cảm biến IoT và AI.</p></div></div>`],
-    ["lt", `<div class="kick">7. Chương trình đào tạo</div><h2>Ba ngành Đại học mũi nhọn &amp; Sau đại học</h2><div class="cards"><div class="cd"><div class="sl-slot sl-card-img" data-slot="SLIDE_8_VIEN_THONG" data-label="Ô thêm ảnh: Điện tử – Viễn thông"></div><h3>Điện tử – Viễn thông</h3><p>Hệ thống điện tử, mạng viễn thông và điện tử công nghiệp.</p></div><div class="cd"><div class="sl-slot sl-card-img" data-slot="SLIDE_8_MAY_TINH" data-label="Ô thêm ảnh: Kỹ thuật Máy tính"></div><h3>Kỹ thuật Máy tính</h3><p>Phần cứng, lập trình, hệ thống nhúng và thiết kế vi mạch.</p></div><div class="cd g"><div class="sl-slot sl-card-img" data-slot="SLIDE_8_IOT_AI" data-label="Ô thêm ảnh: IoT &amp; AI ứng dụng"></div><h3>IoT &amp; AI ứng dụng</h3><p>Thiết bị thông minh, cảm biến, dữ liệu và AI thực tế.</p></div></div><p class="note">Khoa đồng thời phụ trách đào tạo Thạc sĩ và Tiến sĩ ngành Kỹ thuật điện tử.</p>`],
-    ["", `<div class="kick">8. Cơ sở vật chất thực tế (Tòa X, tầng 7–8)</div><h2>Phòng thí nghiệm chuyên sâu Tòa X</h2><div class="sl-grid2"><div class="sl-slot sl-lab-box" data-slot="SLIDE_9_TANG_7" data-label="Ô thêm ảnh: Thực tế Tầng 7 – Tòa X"></div><div class="sl-slot sl-lab-box" data-slot="SLIDE_9_TANG_8" data-label="Ô thêm ảnh: Thực tế Tầng 8 – Tòa X"></div></div><p class="note">Trang bị máy hiện sóng, máy phát tín hiệu, PLC, vi điều khiển; lab thiết kế vi mạch, xử lý số tín hiệu, IoT &amp; thị giác máy tính.</p>`],
-    ["lt", `<div class="kick">9. Định hướng tương lai</div><h2>Từ phòng thực hành đến cơ hội việc làm</h2><div class="cards"><div class="cd"><h3>Năng lực tích lũy tại Khoa</h3><p>• Làm chủ thiết bị đo kiểm, PLC và vi điều khiển<br>• Thiết kế mạch, lập trình nhúng và xử lý tín hiệu<br>• Thực hiện đồ án kỹ thuật và thực tập doanh nghiệp</p></div><div class="cd g"><h3>Cơ hội việc làm sau tốt nghiệp</h3><p>• Công nghệ bán dẫn, thiết kế vi mạch và hệ thống nhúng<br>• Tự động hóa và thiết bị điện tử thông minh<br>• Sản xuất, lắp ráp, kiểm tra, R&amp;D và bảo trì kỹ thuật</p></div></div>`],
-    ["", `<div class="kick">10. Sản phẩm &amp; Kết quả dự án</div><h2>Cẩm nang số hoàn thiện hỗ trợ sinh viên tra cứu nhanh</h2><div class="cards"><div class="cd"><p class="num">01</p><h3>Website Cẩm nang</h3><p>Tối ưu máy tính &amp; di động</p></div><div class="cd"><p class="num">10–15’</p><h3>Video giới thiệu</h3><p>Quay thực tế tại IUH</p></div><div class="cd"><p class="num">≥20</p><h3>Sinh viên khảo sát</h3><p>Trước &amp; sau trải nghiệm web</p></div><div class="cd g"><p class="num">140–210k</p><h3>Kinh phí dự kiến</h3><p>Di chuyển &amp; khảo sát</p></div></div>`],
-    ["", `<div class="sl-split"><div class="sl-list"><div class="kick">11. Tổng kết &amp; Lời cảm ơn</div><h1>Đồng hành cùng tân sinh viên</h1><div class="bar"></div><p class="sub">Chân thành cảm ơn Thầy <strong>Nguyễn Ngọc Tuấn</strong> và các bạn đã lắng nghe!<br>Nhóm Cá Chép Hóa Rồng · Lớp DHDTMT22B</p></div><div class="sl-slot sl-tall" data-slot="SLIDE_12_KET_THUC" data-label="Ô thêm ảnh: Tổng kết / Hậu trường nhóm"></div></div>`]
+    // Slide 1: Bìa (theo khung PPT)
+    ["sl-cover-bg", `<img class="sl-cover-photo" data-cover-img alt=""><div class="kick">ĐH Công nghiệp TP.HCM · Khoa Thương mại &amp; Du lịch · BM Thương mại Điện tử</div><h1>Báo Cáo Cuối Kỳ<br>Bản Đồ Tự Học IUH</h1><div class="bar"></div><p class="sub">Môn: Kỹ năng làm việc nhóm · Lớp học phần: DHDTMT22B (4203003848)<br>GVHD: <strong>Nguyễn Ngọc Tuấn</strong> · Nhóm thực hiện: <strong>Cá Chép Hóa Rồng</strong> (11 thành viên) · 12/2026</p>`],
+
+    // Slide 2: Giới thiệu nhóm
+    ["lt", `<div class="kick">Slide 2 · Giới thiệu nhóm</div><h2>Nhóm Cá Chép Hóa Rồng (11 Thành Viên)</h2><div class="sl-split"><div class="sl-list"><div class="sl-li"><strong>Khẩu hiệu:</strong> “Cá chép hóa rồng đồng lòng tiến bước” · Thành lập tại phòng V13.06.</div><div class="sl-li"><strong>Phân tích &amp; Điều phối (4 TV):</strong> Trương Quốc Đạt (Trưởng nhóm, Điều phối), Phạm Văn Hiển &amp; Đào Khánh Hòa (Giám sát), Hồ Gia Bảo (Thực hiện).</div><div class="sl-li"><strong>Khảo sát &amp; Ngoại giao (4 TV):</strong> Nguyễn Trọng Thái &amp; Nguyễn Văn Phát (Phát kiến), Nguyễn Hoàng Huy (Ngoại giao), Từ Trung Hiếu (Thực hiện).</div><div class="sl-li"><strong>Thiết kế &amp; Phản biện (3 TV):</strong> Hồ Công Tuấn Anh (Phản biện), Nguyễn Thiện Tín &amp; Lê Anh Hậu (Thực hiện web, slide, video).</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0589.JPG" alt="Thành viên nhóm khảo sát tại Tòa X IUH" style="height:500px;"><div class="sl-pcap">Nhóm khảo sát thực tế tại Tòa X – ĐH Công nghiệp TP.HCM</div></div></div>`],
+
+    // Slide 3: Mục đích, mục tiêu của dự án nhóm
+    ["", `<div class="kick">Slide 3 · Mục đích &amp; Mục tiêu (SMART)</div><h2>Cẩm Nang Số Khoa Công Nghệ Điện Tử – IUH</h2><div class="sl-split"><div class="sl-list"><div class="sl-li"><strong>Lý do (Why):</strong> Tân sinh viên thiếu nguồn tra cứu tập trung về ngành học, chương trình đào tạo và phòng lab Tòa X.</div><div class="sl-li"><strong>Cụ thể &amp; Đo lường:</strong> Hoàn thiện 01 cẩm nang số web + 01 video 10–15 phút; tổng hợp ≥3 nội dung chính; khảo sát ≥10 SV lấy ý kiến &amp; ≥10 SV đánh giá.</div><div class="sl-li"><strong>Khả thi &amp; Thời hạn:</strong> Khảo sát trực tiếp miễn phí tại trường kết hợp web fet.iuh.edu.vn trong giai đoạn 07/09 – 30/11/2026.</div></div><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0631.JPG" alt="Phòng lab Đo kiểm Phân tích Tầng 7 Tòa X" style="height:500px;"><div class="sl-pcap">Dữ liệu thực tế từ Tòa X giúp tân sinh viên định hướng học tập</div></div></div>`],
+
+    // Slide 4: Nguồn lực
+    ["lt", `<div class="kick">Slide 4 · Nguồn lực thực hiện</div><h2>Tối Ưu 5 Nguồn Lực (5M) Với Chi Phí 0 Đồng</h2><div class="cards"><div class="cd"><h3>Nhân lực (Man)</h3><p><strong>11 thành viên</strong> lớp DHDTMT22B chia 3 tổ: Khảo sát, Phân tích và Thiết kế – đồng lòng thực hiện.</p></div><div class="cd g"><h3>Kinh phí (Money)</h3><p><strong>0 đồng</strong> – tận dụng hoàn toàn cơ sở vật chất sẵn có tại trường và thiết bị cá nhân.</p></div><div class="cd"><h3>Vật tư &amp; Thiết bị</h3><p>Website <strong>fet.iuh.edu.vn</strong>, khuôn viên IUH (12 Nguyễn Văn Bảo), máy tính, điện thoại, gậy quay, Google Maps, VS Code.</p></div><div class="cd"><h3>Phương pháp (Method)</h3><p>Họp nắm bắt năng lực từng thành viên, phân công theo thế mạnh và kiểm chứng chéo thông tin.</p></div></div>`],
+
+    // Slide 5: Phương pháp thực hiện (7 bước 5W1H từ file Word)
+    ["", `<div class="kick">Slide 5 · Phương pháp thực hiện (5W1H)</div><h2>Quy Trình Triển Khai 7 Bước Theo Kế Hoạch</h2><table class="sl-tbl compact"><thead><tr><th>Bước</th><th>Hoạt động</th><th>Địa điểm &amp; Thời gian</th><th>Nhân sự &amp; Cách thức</th></tr></thead><tbody><tr><td>1. Họp bàn</td><td>Thống nhất đề tài, mục tiêu, phân công</td><td>Thư viện IUH &amp; Meet · 2 ngày</td><td>Cả nhóm đề xuất, biểu quyết, ghi biên bản</td></tr><tr><td>2. Tổng quát</td><td>Thu thập ảnh, video Tòa X tầng 7–8</td><td>Tòa X – IUH · 1 ngày</td><td>Hậu, Hiển, Thái, Phát, Huy, Hòa, Bảo quay chụp trực tiếp</td></tr><tr><td>3. Thu thập</td><td>Chương trình đào tạo &amp; lịch sử Khoa</td><td>Thư viện &amp; web trường · 2 ngày</td><td>Hiếu, Huy tra cứu và chọn lọc nguồn chính thống</td></tr><tr><td>4. Tổng hợp</td><td>Kiểm tra, lọc trùng lặp minh chứng</td><td>Tại nhà · 3 ngày</td><td>Hòa, Hậu, Đạt đối chiếu ảnh/video đạt chuẩn</td></tr><tr><td>5. Làm video</td><td>Dựng và xuất video chính thức</td><td>Tại nhà · 15 ngày</td><td>Hòa, Huy, Tuấn Anh biên tập, cả nhóm góp ý</td></tr><tr><td>6. Web &amp; PPT</td><td>Thiết kế website tổng hợp &amp; slide</td><td>Tại nhà · 15 ngày</td><td>Nguyễn Thiện Tín thiết kế, cả nhóm rà soát</td></tr><tr><td>7. Tổng kết</td><td>Kiểm tra toàn bộ sản phẩm hoàn thiện</td><td>Trực tiếp · 2 ngày</td><td>11 thành viên cùng đánh giá và hoàn thiện</td></tr></tbody></table>`],
+
+    // Slide 6: Sơ đồ Gantt (22 ngày Tháng 11 theo trang 20 Word)
+    ["lt", `<div class="kick">Slide 6 · Sơ đồ Gantt tiến độ</div><h2>Lịch Trình 22 Ngày Triển Khai (Tháng 11)</h2><table class="sl-gantt-tbl"><thead><tr><th style="text-align:left;padding-left:18px;">Nội dung công việc</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th><th>21</th><th>22</th></tr></thead><tbody><tr><td class="task">1. Họp nhóm bàn đề tài, lập kế hoạch</td><td class="on"></td><td class="on"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="task">2. Thông tin tổng quát (Tòa X)</td><td></td><td></td><td class="on gold"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="task">3. Thu thập CTĐT &amp; lịch sử Khoa</td><td></td><td></td><td></td><td class="on"></td><td class="on"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="task">4. Tổng hợp, kiểm tra minh chứng</td><td></td><td></td><td></td><td class="on"></td><td class="on"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="task">5. Thực hiện làm video nhóm</td><td></td><td></td><td></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td></td><td></td><td></td><td></td></tr><tr><td class="task">6. Thiết kế website &amp; PowerPoint</td><td></td><td></td><td></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td></td><td></td><td></td><td></td></tr><tr><td class="task">7. Tổng kết &amp; hoàn thiện</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="on gold"></td><td class="on gold"></td><td></td><td></td></tr></tbody></table><p class="note">Triển khai song song dựng video và thiết kế web trong 15 ngày (từ ngày 4 đến ngày 18) giúp tối ưu tiến độ.</p>`],
+
+    // Slide 7: Phương án phối hợp
+    ["", `<div class="kick">Slide 7 · Phương án phối hợp</div><h2>Phối Hợp Bên Ngoài &amp; Quy Trình Nội Bộ 3 Tuần</h2><div class="cards"><div class="cd g"><h3>Đơn vị bên ngoài</h3><p>• <strong>Thư viện IUH</strong> &amp; <strong>Khoa CNĐT</strong> (giảng viên, Ban chủ nhiệm Khoa).<br>• Khảo sát trực tiếp ngày <strong>03/12/2026</strong> tại 12 Nguyễn Văn Bảo.</p></div><div class="cd"><h3>Nguyên tắc &amp; Công cụ</h3><p>• Biểu quyết <strong>≥90% đồng thuận</strong>, minh bạch tiến độ.<br>• <strong>Zalo</strong> (trao đổi), <strong>Drive &amp; Docs</strong> (lưu trữ), <strong>CapCut</strong> (video), <strong>VS Code</strong> (web), <strong>PowerPoint</strong>.</p></div><div class="cd"><h3>Lộ trình 3 tuần</h3><p>• <strong>Tuần 1:</strong> Họp chốt kế hoạch &amp; thu thập dữ liệu.<br>• <strong>Tuần 2:</strong> Biên tập, quay dựng &amp; góp ý.<br>• <strong>Tuần 3:</strong> Chạy thử, tập dợt &amp; hoàn thiện.</p></div></div>`],
+
+    // Slide 8: Phương pháp đánh giá
+    ["lt", `<div class="kick">Slide 8 · Phương pháp đánh giá</div><h2>Tiêu Chí Kiểm Soát Chất Lượng &amp; Thành Viên</h2><div class="cards"><div class="cd"><h3>Chấm điểm nội dung (10đ)</h3><p>• Chính xác, đầy đủ: <strong>5 điểm</strong><br>• Logic, chặt chẽ: <strong>3 điểm</strong><br>• Sáng tạo, vận dụng: <strong>2 điểm</strong><br>Xếp loại: Xuất sắc (A), Tốt (B), TB (C), Kém (D).</p></div><div class="cd g"><h3>Đánh giá thành viên (10đ)</h3><p>• Tham gia &amp; trách nhiệm: <strong>2đ</strong><br>• Hoàn thành nhiệm vụ: <strong>3đ</strong> · Chất lượng: <strong>3đ</strong><br>• Đúng giờ: <strong>1đ</strong> · Hỗ trợ nhóm: <strong>1đ</strong></p></div><div class="cd"><h3>Quy chế cộng / trừ (Mốc 8đ)</h3><p>• Đúng hạn/chất lượng/hỗ trợ: <strong>+0,5 đến +2đ</strong><br>• Trễ hạn/vắng không phép: <strong>-0,5 đến -3đ</strong><br>• Công khai minh chứng, đảm bảo công bằng.</p></div></div>`],
+
+    // Slide 9: Phương án dự phòng
+    ["", `<div class="kick">Slide 9 · Phương án dự phòng rủi ro</div><h2>Chủ Động Ứng Phó Biến Động Khách Quan &amp; Chủ Quan</h2><div class="cards"><div class="cd g"><h3>Biến động khách quan</h3><p>• <strong>Đóng cửa phòng lab / đổi lịch:</strong> Liên hệ đặt lịch trước, chuyển sang khảo sát khu vực mở cửa &amp; web Khoa.<br>• <strong>Tài liệu cũ chưa cập nhật:</strong> Đối chiếu đa nguồn (web trường, giảng viên, SV khóa trên).<br>• <strong>Thiếu mẫu khảo sát / sự cố mạng:</strong> Kết hợp form online qua nhóm lớp; sao lưu Drive &amp; chuẩn bị bản chạy offline.</p></div><div class="cd"><h3>Biến động chủ quan</h3><p>• <strong>Lệch phạm vi nội dung:</strong> Chốt khung 4 mảng cốt lõi và phân công người phản biện kiểm tra chéo.<br>• <strong>Trễ tiến độ web/video:</strong> Chia nhỏ mốc bàn giao, điều phối nhân sự hỗ trợ kịp thời.<br>• <strong>Trùng lịch thi cá nhân:</strong> Báo sớm cho nhóm trưởng để chuyển giao tạm thời phần việc.</p></div></div>`],
+
+    // Slide 10: Dự toán chi phí
+    ["lt", `<div class="kick">Slide 10 · Dự toán chi phí</div><h2>Tối Ưu Hóa Chi Phí Thực Hiện: 0 Đồng</h2><div class="cards"><div class="cd g"><p class="num">0đ</p><h3>Tổng kinh phí dự án</h3><p>Thực hiện hoàn toàn tại khuôn viên Trường ĐH Công nghiệp TP.HCM (12 Nguyễn Văn Bảo, Gò Vấp).</p></div><div class="cd"><h3>Hạ tầng &amp; Thiết bị sẵn có</h3><p>Sử dụng phòng học, thư viện IUH, điện thoại quay chụp cá nhân và laptop của thành viên.</p></div><div class="cd"><h3>Nền tảng số miễn phí</h3><p>Lưu trữ Google Drive, soạn thảo Docs, dựng video CapCut, code trên VS Code và lưu trữ web miễn phí trên GitHub.</p></div></div>`],
+
+    // Slide 11: Báo cáo tổng kết - Kết quả đạt được
+    ["", `<div class="kick">Slide 11 · Báo cáo tổng kết</div><h2>Kết Quả Đạt Được So Với Mục Tiêu Đề Ra</h2><div class="cards"><div class="cd"><p class="num">01</p><h3>Website Cẩm Nang Số</h3><p>Giao diện tương tác mượt, tích hợp tìm kiếm, slide và ảnh thực tế Tầng 7–8.</p></div><div class="cd g"><p class="num">10–15’</p><h3>Video Giới Thiệu Nhóm</h3><p>Quay trực tiếp tại IUH, lồng tiếng thật của thành viên, có phụ đề rõ ràng.</p></div><div class="cd"><p class="num">≥20</p><h3>Lượt Khảo Sát SV</h3><p>≥10 SV góp ý trước khi làm &amp; ≥10 SV đánh giá độ hữu ích của web.</p></div><div class="cd"><p class="num">100%</p><h3>Hoàn Thành Nội Dung</h3><p>Đầy đủ lịch sử từ 1970, 4 bộ môn, 3 ngành ĐH, Sau ĐH &amp; minh chứng Tòa X.</p></div></div>`],
+
+    // Slide 12: Khảo sát trước khi thực hiện - Hình ảnh đi khảo sát (4 ảnh thực tế có SV quay/chụp)
+    ["lt", `<div class="kick">Slide 12 · Khảo sát trước khi thực hiện</div><h2>Hình Ảnh Thực Tế Đi Khảo Sát Tại Tòa X (Tầng 7–8)</h2><div class="sl-photo-grid4"><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0594%20(3).JPG" alt="Khảo sát hành lang Tầng 7 trước PTN Robot"><div class="sl-pcap">Khảo sát Tầng 7 – Trước PTN Robot &amp; Thị giác máy tính</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0589.JPG" alt="Quay tư liệu hành lang Tầng 8 Tòa X"><div class="sl-pcap">Ghi hình tư liệu dọc hành lang phòng lab Tầng 8 – Tòa X</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0590.JPG" alt="Khảo sát trước PTN Kỹ thuật đo X8.12"><div class="sl-pcap">Chụp ảnh khảo sát trước Phòng thực hành Kỹ thuật đo (X8.12)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0591.JPG" alt="Khảo sát trước PTN Điện tử X8.13"><div class="sl-pcap">Khảo sát mặt bằng Phòng thực hành Điện tử (X8.13)</div></div></div>`],
+
+    // Slide 13: Tổ chức thực hiện - Hình ảnh quá trình thực hiện dự án
+    ["", `<div class="kick">Slide 13 · Tổ chức thực hiện</div><h2>Hình Ảnh Quá Trình Thực Hiện Dự Án Tại Phòng Lab</h2><div class="sl-photo-grid4"><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0619.JPG" alt="Tiếp cận phòng lab Đo kiểm Phân tích Tầng 7"><div class="sl-pcap">Tiếp cận thực tế phòng lab Đo kiểm – Phân tích (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0600%20(3).JPG" alt="Chụp tư liệu khu máy tính và thiết bị đo Tầng 7"><div class="sl-pcap">Thu thập tư liệu khu máy tính &amp; phòng thiết bị đo (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0601%20(2).JPG" alt="Ghi nhận không gian thực hành Tầng 7"><div class="sl-pcap">Ghi nhận góc nhìn tổng thể không gian thực hành Tòa X</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0587.JPG" alt="Thành viên vệ sinh và chuẩn bị phòng lab Tầng 8"><div class="sl-pcap">Thành viên nhóm dọn dẹp, giữ gìn vệ sinh phòng lab (Tầng 8)</div></div></div>`],
+
+    // Slide 14: Kết quả thực hiện & Ý nghĩa chủ đề
+    ["lt", `<div class="kick">Slide 14 · Kết quả &amp; Ý nghĩa</div><h2>Ý Nghĩa Chủ Đề Dự Án Nhóm Sau Khi Hoàn Thành</h2><div class="sl-split"><div class="sl-list"><div class="sl-li"><strong>Với tân sinh viên IUH:</strong> Có bản đồ số trực quan để tra cứu nhanh 4 bộ môn, 3 ngành Đại học, hệ thống lab Tòa X tầng 7–8 và cơ hội nghề nghiệp.</div><div class="sl-li"><strong>Với thành viên nhóm:</strong> Rèn luyện thực tế kỹ năng giao tiếp, phân công, phản biện xây dựng và phối hợp xử lý rủi ro trong 12 tuần học.</div><div class="sl-li"><strong>Giá trị bền vững:</strong> Sản phẩm web mã nguồn mở trên GitHub dễ dàng cập nhật, kế thừa cho các khóa sinh viên tiếp theo.</div></div><div class="sl-photo-grid4" style="gap:16px;"><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0631.JPG" alt="Thiết bị đo kiểm B1500A Tầng 7" style="height:220px;"><div class="sl-pcap" style="font-size:19px;padding:10px 14px;">Hệ thống B1500A &amp; 16861A (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0588.JPG" alt="Tủ rack mạng Tầng 8" style="height:220px;"><div class="sl-pcap" style="font-size:19px;padding:10px 14px;">Phòng mạng &amp; tủ rack (Tầng 8)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0639%20(1).JPG" alt="Khu gia công mạch Tầng 7" style="height:220px;"><div class="sl-pcap" style="font-size:19px;padding:10px 14px;">Khu gia công mạch PCB (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0579.JPG" alt="Phòng thiết bị đo Tầng 8" style="height:220px;"><div class="sl-pcap" style="font-size:19px;padding:10px 14px;">Cụm bàn thí nghiệm (Tầng 8)</div></div></div></div>`],
+
+    // Slide 15: Thuận lợi, khó khăn & Bài học kinh nghiệm (tổng hợp thực tế từ Phần 4)
+    ["", `<div class="kick">Slide 15 · Đánh giá quá trình</div><h2>Thuận Lợi, Khó Khăn &amp; Bài Học Kinh Nghiệm</h2><div class="cards"><div class="cd"><h3>Thuận lợi</h3><p>• Được thầy Nguyễn Ngọc Tuấn hướng dẫn sát sao; các đơn vị tại trường phối hợp nhiệt tình.<br>• 11 thành viên đoàn kết, tôn trọng ý kiến và hỗ trợ lẫn nhau.<br>• Làm quen nhiều công cụ số hỗ trợ học tập và thiết kế.</p></div><div class="cd g"><h3>Khó khăn</h3><p>• Khác lịch học và lịch Quốc phòng – An ninh khiến việc họp nhóm gián đoạn.<br>• Lần đầu khảo sát gặp ngày thư viện đóng cửa, quay ở công viên còn ngại.<br>• Khó xử khi nhắc nhở/trừ điểm; đôi lúc một số bạn thụ động trên Zalo/Meet.</p></div><div class="cd"><h3>Bài học kinh nghiệm</h3><p>• Lập quy trình và mốc deadline rõ ràng ngay từ đầu, cập nhật tiến độ thường xuyên.<br>• Phản biện mang tính xây dựng giúp ý tưởng hoàn thiện hơn.<br>• Chủ động giao tiếp sớm khi có vướng mắc để điều phối kịp thời.</p></div></div>`],
+
+    // Slide 16: Hình ảnh quá trình làm việc nhóm qua 10 buổi học
+    ["lt", `<div class="kick">Slide 16 · Nhật ký 10 buổi học</div><h2>Hình Ảnh Quá Trình Làm Việc Nhóm Qua 10 Buổi</h2><div class="sl-photo-grid6"><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0631.JPG" alt="Buổi khảo sát thiết bị đo kiểm Tầng 7"><div class="sl-pcap">Buổi 2–3: Khảo sát lab Đo kiểm – Phân tích (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0639%20(1).JPG" alt="Buổi ghi hình phòng gia công mạch"><div class="sl-pcap">Buổi 4: Ghi hình khu gia công mạch &amp; nguồn (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0629%20(1).JPG" alt="Buổi khảo sát phòng máy lập trình"><div class="sl-pcap">Buổi 5: Khảo sát phòng máy tính Proteus/Arduino</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0588.JPG" alt="Buổi khảo sát phòng mạng Tầng 8"><div class="sl-pcap">Buổi 6: Ghi hình phòng mạng &amp; tủ rack (Tầng 8)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0579.JPG" alt="Buổi tổng hợp thiết bị Tầng 8"><div class="sl-pcap">Buổi 7–8: Kiểm chứng cụm thiết bị điện tử (Tầng 8)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0577.JPG" alt="Buổi hoàn thiện và tổng kết"><div class="sl-pcap">Buổi 9–10: Hoàn thiện web, video &amp; tập dợt báo cáo</div></div></div>`],
+
+    // Slide 17: Tổng hợp Cảm nghĩ cá nhân của thành viên (Phần 4.1)
+    ["", `<div class="kick">Slide 17 · Cảm nghĩ cá nhân (Phần 4.1)</div><h2>Trưởng Thành Qua Kỹ Năng Làm Việc Nhóm</h2><div class="cards"><div class="cd"><h3>Điều phối &amp; Giám sát</h3><p><strong>Trương Quốc Đạt:</strong> Vượt qua sự ít nói để nhận trách nhiệm dẫn dắt và kết nối.<br><strong>Phạm Văn Hiển &amp; Đào Khánh Hòa:</strong> Rèn tính cẩn thận, công bằng và biết cách động viên thay vì chỉ kiểm tra.</p></div><div class="cd g"><h3>Phát kiến &amp; Phản biện</h3><p><strong>Nguyễn Văn Phát &amp; Nguyễn Trọng Thái:</strong> Hiểu rằng phản biện giúp ý tưởng thực tế hơn.<br><strong>Hồ Công Tuấn Anh:</strong> Vượt ngại ngùng để phân tích sâu, góp ý xây dựng cho tập thể.</p></div><div class="cd"><h3>Ngoại giao &amp; Thực hiện</h3><p><strong>Nguyễn Hoàng Huy:</strong> Tự tin giao tiếp, rút kinh nghiệm lập kế hoạch.<br><strong>Từ Trung Hiếu, Hồ Gia Bảo &amp; Lê Anh Hậu:</strong> Thành thạo biên bản, quay chụp, phối hợp đa công cụ.</p></div></div><p class="note">Xem chi tiết bài cảm nghĩ của từng thành viên tại mục <strong>Thành viên nhóm</strong> trên trang web.</p>`],
+
+    // Slide 18: Xin cảm ơn!
+    ["", `<div class="sl-split"><div class="sl-list"><div class="kick">Slide 18 · Kết thúc báo cáo</div><h1>Xin Cảm Ơn!</h1><div class="bar"></div><p class="sub">Nhóm <strong>Cá Chép Hóa Rồng</strong> chân thành cảm ơn Thầy <strong>Nguyễn Ngọc Tuấn</strong>, Khoa Thương mại &amp; Du lịch và Khoa Công nghệ Điện tử IUH đã lắng nghe.</p><div class="sl-badge-row"><span class="sl-badge">Lớp DHDTMT22B · 4203003848</span><span class="sl-badge">GitHub: thientin39/webknlvn</span></div></div><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0594%20(3).JPG" alt="Hậu trường khảo sát tại Tòa X IUH" style="height:520px;"><div class="sl-pcap">Hậu trường tác nghiệp thực tế tại Tòa X – IUH</div></div></div>`]
   ];
   var root = $("dk"), stage = $("dkStage"), cv = $("dkCanvas"), dotsEl = $("dkDots"), cnt = $("dkCnt"), prog = $("dkProg");
   var autoBtn = $("dkAuto"), fullBtn = $("dkFull"), els = [], dotEls = [], i = 0, timer = 0;
@@ -2920,6 +3320,19 @@ document.addEventListener("click", function (e) {
     var coverSrc = (DAN_LINK.SLIDE_ANH && DAN_LINK.SLIDE_ANH.SLIDE_1_BIA) || "";
     if (coverSrc) coverImgEl.src = coverSrc;
   }
+  root.querySelectorAll("img[data-repo-img]").forEach(function (im) {
+    var rel = im.getAttribute("data-repo-img");
+    if (!rel) return;
+    im.decoding = "async";
+    im.loading = "lazy";
+    im.src = rel;
+    im.onerror = function () {
+      if (!im.dataset.ghFallback && rel.indexOf("images/") === 0) {
+        im.dataset.ghFallback = "1";
+        im.src = "https://raw.githubusercontent.com/thientin39/webknlvn/main/" + rel;
+      }
+    };
+  });
   var hiddenFileInput = document.createElement("input");
   hiddenFileInput.type = "file";
   hiddenFileInput.accept = "image/*";
@@ -2937,6 +3350,12 @@ document.addEventListener("click", function (e) {
       var im = document.createElement("img");
       im.src = url;
       im.alt = label;
+      im.onerror = function () {
+        if (!im.dataset.ghFallback && url.indexOf("images/") === 0) {
+          im.dataset.ghFallback = "1";
+          im.src = "https://raw.githubusercontent.com/thientin39/webknlvn/main/" + url;
+        }
+      };
       slot.appendChild(im);
       var tools = document.createElement("div");
       tools.className = "sl-slot-tools";
