@@ -1458,6 +1458,294 @@ a,button,input{touch-action:manipulation}
 .sl-gantt-tbl td.task{text-align:left;padding:12px 18px;font-weight:700;color:#072B61;background:#F8FAFC;min-width:340px;font-size:22px}
 .sl-gantt-tbl td.on{background:linear-gradient(135deg,#0B4DA2,#1C6ED5);position:relative}
 .sl-gantt-tbl td.on.gold{background:linear-gradient(135deg,#D97706,#F9B200)}
+.sl-tbl.w5 td:first-child{width:80px;text-align:center}
+.sl-tbl.w5 th:first-child{text-align:center}
+.sl-tbl.tight th{font-size:21px;padding:11px 16px}
+.sl-tbl.tight td{font-size:19px;line-height:1.28;padding:8px 16px}
+.sl-gx{background:#10222b;border-radius:24px;padding:24px 34px 20px;color:#E6F0F2;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.sl-gx .rw{display:grid;grid-template-columns:470px minmax(0,1fr);align-items:center;min-height:56px;border-top:1px solid #243842}
+.sl-gx .rw.hd{border-top:0;border-bottom:3px solid #2c444f;min-height:44px}
+.sl-gx .lb{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-right:16px;line-height:1.2;font-size:23px;white-space:nowrap}
+.sl-gx .lb b{font-weight:800;color:#fff}
+.sl-gx .lb em{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:10px;background:var(--c)}
+.sl-gx .lb small{font-size:18px;color:#9FB3BA}
+.sl-gx .tk{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));align-items:center;align-self:stretch;background-image:linear-gradient(90deg,transparent calc(100% - 1px),#22373f 0);background-size:calc(100%/22) 100%}
+.sl-gx .hd .tk span{font-size:17px;text-align:center;color:#9FB3BA}
+.sl-gx .hd .tk span.k{font-weight:800;color:#fff}
+.sl-gx .gbar{height:24px;border-radius:7px;background:var(--c);grid-row:1}
+.sl-gx .gms{width:22px;height:22px;border-radius:5px;background:var(--c);justify-self:center;grid-row:1}
+.sl-gx .lg{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:14px;font-size:19px;color:#9FB3BA}
+.sl-gx .lg em{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;background:var(--c,#9FB3BA)}
+
+
+/* === Giao diện mẫu cuu.html cho 3 slide: PDCA, 5W1H (2/2), Gantt === */
+.sl.cuu{
+  --cuu-bg:#0b1a22;
+  --cuu-surface:#12262f;
+  --cuu-brand:#12356b;
+  --cuu-accent:#f7a93b;
+  --cuu-ink:#e6f0ee;
+  --cuu-muted:#9db3ba;
+  --cuu-line:#264049;
+  --cuu-lib:#6ea2ff;
+  background:var(--cuu-surface);
+  color:var(--cuu-ink);
+  justify-content:flex-start;
+  padding:84px 108px 64px;
+  gap:0;
+}
+.sl.cuu::before,.sl.cuu::after,.sl.cuu .shp{display:none!important}
+.sl.cuu[class*="th"]{background:#12262f!important;color:#e6f0ee!important}
+.sl.cuu[class*="th"] h2{color:#e6f0ee!important;background:none!important;-webkit-text-fill-color:#e6f0ee!important}
+.sl.cuu[class*="th"] .kick{color:#9db3ba!important}
+.sl.cuu.on{animation:none}
+.sl.cuu .kick{
+  font-size:30px;
+  font-weight:600;
+  color:var(--cuu-muted);
+  letter-spacing:.01em;
+  text-transform:none;
+  margin:0 0 12px;
+}
+.sl.cuu h2{
+  font-size:60px;
+  font-weight:800;
+  line-height:1.18;
+  color:var(--cuu-ink);
+  margin:0 0 42px;
+  padding-left:28px;
+  border-left:12px solid var(--cuu-accent);
+  background:none;
+  -webkit-text-fill-color:initial;
+}
+.sl.cuu .cuu-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start}
+
+/* Slide 6: PDCA */
+.sl.cuu .cuu-pdca{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:36px;
+  margin-top:8px;
+}
+.sl.cuu .cuu-cd{
+  background:var(--cuu-bg);
+  border:2px solid var(--cuu-line);
+  border-left:12px solid var(--cuu-lib);
+  border-radius:24px;
+  padding:46px 50px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.sl.cuu .cuu-cd .cuu-tag{
+  font-size:30px;
+  font-weight:700;
+  color:var(--cuu-lib);
+  line-height:1.2;
+}
+.sl.cuu .cuu-cd h3{
+  font-size:40px;
+  font-weight:800;
+  color:var(--cuu-ink);
+  margin:0;
+  line-height:1.22;
+}
+.sl.cuu .cuu-cd p{
+  font-size:29px;
+  line-height:1.5;
+  color:var(--cuu-muted);
+  margin:4px 0 0;
+}
+
+/* Slide 8: 5W1H (2/2) */
+.sl.cuu .cuu-tw{width:100%;overflow:hidden}
+.sl.cuu .cuu-tb{
+  width:100%;
+  border-collapse:collapse;
+  font-size:24px;
+  line-height:1.38;
+  color:var(--cuu-ink);
+}
+.sl.cuu .cuu-tb th{
+  background:var(--cuu-brand);
+  color:#fff;
+  font-weight:700;
+  font-size:26px;
+  text-align:left;
+  padding:20px 26px;
+  vertical-align:middle;
+}
+.sl.cuu .cuu-tb td{
+  padding:17px 26px;
+  border-bottom:2px solid var(--cuu-line);
+  vertical-align:middle;
+}
+.sl.cuu .cuu-tb tbody tr:nth-child(even) td{
+  background:var(--cuu-bg);
+}
+.sl.cuu .cuu-tb th:first-child,.sl.cuu .cuu-tb td:first-child{
+  width:108px;
+  text-align:center;
+  font-weight:700;
+  color:var(--cuu-ink);
+}
+.sl.cuu .cuu-tb td:nth-child(2){
+  width:270px;
+  font-weight:600;
+}
+.sl.cuu .cuu-tb td:nth-child(3){
+  width:36%;
+}
+
+/* Slide 9: Gantt */
+.sl.cuu .cuu-gx{
+  width:100%;
+  color:var(--cuu-ink);
+  margin-top:6px;
+}
+.sl.cuu .cuu-gx .rw{
+  display:grid;
+  grid-template-columns:490px minmax(0,1fr);
+  align-items:center;
+  min-height:74px;
+  border-top:2px solid var(--cuu-line);
+}
+.sl.cuu .cuu-gx .rw.hd{
+  border-top:0;
+  border-bottom:3px solid var(--cuu-line);
+  min-height:54px;
+}
+.sl.cuu .cuu-gx .lb{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:14px;
+  padding-right:24px;
+  font-size:28px;
+  line-height:1.25;
+  white-space:nowrap;
+}
+.sl.cuu .cuu-gx .lb b{font-weight:800;color:var(--cuu-ink)}
+.sl.cuu .cuu-gx .lb em{
+  display:inline-block;
+  width:18px;
+  height:18px;
+  border-radius:5px;
+  margin-right:14px;
+  background:var(--c);
+  vertical-align:-2px;
+}
+.sl.cuu .cuu-gx .lb small{font-size:22px;color:var(--cuu-muted);font-weight:500}
+.sl.cuu .cuu-gx .tk{
+  display:grid;
+  grid-template-columns:repeat(22,minmax(0,1fr));
+  align-items:center;
+  align-self:stretch;
+  background-image:linear-gradient(90deg,var(--cuu-line) 0,var(--cuu-line) 1px,transparent 1px);
+  background-size:calc(100%/22) 100%;
+  border-right:1px solid var(--cuu-line);
+}
+.sl.cuu .cuu-gx .hd .tk span{
+  font-size:21px;
+  text-align:center;
+  color:var(--cuu-muted);
+}
+.sl.cuu .cuu-gx .hd .tk span.k{
+  font-weight:800;
+  color:#fff;
+}
+.sl.cuu .cuu-gx .gbar{
+  height:32px;
+  border-radius:8px;
+  background:var(--c);
+  transform-origin:left center;
+  grid-row:1;
+}
+.sl.cuu .cuu-gx .gms{
+  width:28px;
+  height:28px;
+  border-radius:6px;
+  background:var(--c);
+  transform-origin:center;
+  justify-self:center;
+  grid-row:1;
+}
+@keyframes cuuGrow{
+  from{transform:scaleX(0);opacity:.2}
+  to{transform:scaleX(1);opacity:1}
+}
+@keyframes cuuPop{
+  from{opacity:0;transform:scale(0)}
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes cuuRowIn{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:none}
+}
+.sl.cuu.on .cuu-gx .rw:not(.hd){
+  animation:cuuRowIn .42s cubic-bezier(.22,1,.36,1) var(--d,0s) both;
+}
+.sl.cuu.on .cuu-gx .gbar{
+  animation:cuuGrow .58s cubic-bezier(.2,.7,.2,1) var(--d,0s) both;
+}
+.sl.cuu.on .cuu-gx .gms{
+  animation:cuuPop .4s cubic-bezier(.22,1.25,.36,1) var(--d,0s) both;
+}
+.sl.cuu.on .cuu-gx .lg{
+  animation:cuuRowIn .45s cubic-bezier(.22,1,.36,1) .82s both;
+}
+.sl.cuu .cuu-gx .lg{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px 36px;
+  margin-top:28px;
+  font-size:24px;
+  color:var(--cuu-muted);
+}
+.sl.cuu .cuu-gx .lg span{display:inline-flex;align-items:center}
+.sl.cuu .cuu-gx .lg em{
+  display:inline-block;
+  width:18px;
+  height:18px;
+  border-radius:5px;
+  margin-right:10px;
+  background:var(--c,var(--cuu-muted));
+}
+@media (prefers-reduced-motion:reduce){
+  .sl.cuu,.sl.cuu *{animation:none!important;transition:none!important}
+}
+
+
+/* Slide 21: Video Cảm nghĩ cá nhân */
+.sl-yt-wrap{
+  width:100%;
+  max-width:1280px;
+  aspect-ratio:16/9;
+  margin:0 auto;
+  border-radius:24px;
+  overflow:hidden;
+  border:2px solid rgba(255,255,255,.22);
+  background:#000;
+  box-shadow:0 28px 60px rgba(0,0,0,.42);
+}
+.sl-yt-wrap iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
+.sl-yt-note{
+  text-align:center;
+  font-size:24px;
+  margin:0;
+  opacity:.92;
+}
+.sl-yt-note a{
+  color:#F9B200;
+  font-weight:700;
+  text-decoration:underline;
+}
+
 .sl-badge-row{display:flex;flex-wrap:wrap;gap:14px}
 .sl-badge{background:rgba(249,178,0,.18);border:1px solid rgba(249,178,0,.45);color:#FFE082;padding:10px 20px;border-radius:999px;font-size:24px;font-weight:700}
 .sl.lt .sl-badge{background:#EFF6FF;border-color:#BFDBFE;color:#0B4DA2}
@@ -3241,50 +3529,54 @@ document.addEventListener("click", function (e) {
     // Slide 5: Nguồn lực 5M (k=4, dark th4)
     ["", `<div class="kick">Slide 5 · Nguồn lực thực hiện</div><h2>Tối Ưu 5 Nguồn Lực (5M) Với Chi Phí 0 Đồng</h2><div class="cards"><div class="cd"><h3>Nhân lực (Man)</h3><p><strong>11 thành viên</strong> lớp DHDTMT22B (ngành CNKT Máy tính) chia 3 nhóm: Khảo sát (8 TV), Phân tích (4 TV), Thiết kế (4 TV).</p></div><div class="cd g"><h3>Kinh phí (Money)</h3><p><strong>0 đồng</strong> – tận dụng hoàn toàn cơ sở vật chất sẵn có tại trường và thiết bị cá nhân.</p></div><div class="cd"><h3>Vật tư &amp; Thiết bị</h3><p>Website <strong>fet.iuh.edu.vn</strong>, khuôn viên IUH (12 Nguyễn Văn Bảo), máy tính, gậy quay phim, điện thoại, sách vở, Google Maps, VS Code.</p></div><div class="cd"><h3>Phương pháp (Method)</h3><p>Họp nắm bắt năng lực từng thành viên, phân công theo thế mạnh và kiểm chứng chéo thông tin.</p></div></div>`],
 
-    // Slide 6: Phương pháp thực hiện 7 bước 5W1H (k=5, light th5)
-    ["lt", `<div class="kick">Slide 6 · Phương pháp thực hiện (5W1H)</div><h2>Quy Trình Triển Khai 7 Bước Theo Kế Hoạch</h2><table class="sl-tbl compact"><thead><tr><th>Bước</th><th>Hoạt động</th><th>Địa điểm &amp; Thời gian</th><th>Nhân sự &amp; Cách thức</th></tr></thead><tbody><tr><td>1. Họp bàn</td><td>Thống nhất đề tài, mục tiêu, phân công</td><td>Thư viện IUH &amp; Meet · 2 ngày</td><td>Cả nhóm đề xuất, biểu quyết, ghi biên bản</td></tr><tr><td>2. Tổng quát</td><td>Thu thập ảnh, video Tòa X tầng 7–8</td><td>Tòa X – IUH · 1 ngày</td><td>Hậu, Hiển, Thái, Phát, Hòa, Bảo quay chụp trực tiếp</td></tr><tr><td>3. Thu thập</td><td>Chương trình đào tạo &amp; lịch sử Khoa</td><td>Thư viện &amp; web trường · 2 ngày</td><td>Từ Trung Hiếu, Nguyễn Hoàng Huy tra cứu nguồn chính thống</td></tr><tr><td>4. Tổng hợp</td><td>Kiểm tra, lọc trùng lặp minh chứng</td><td>Tại nhà · 2 ngày</td><td>Đào Khánh Hòa, Lê Anh Hậu, Trương Quốc Đạt đối chiếu</td></tr><tr><td>5. Làm video</td><td>Dựng và xuất video chính thức</td><td>Tại nhà · 15 ngày</td><td>Đào Khánh Hòa, Nguyễn Hoàng Huy, Hồ Công Tuấn Anh</td></tr><tr><td>6. Web &amp; PPT</td><td>Thiết kế website tổng hợp &amp; slide</td><td>Tại nhà · 15 ngày</td><td>Nguyễn Thiện Tín thiết kế, cả nhóm rà soát</td></tr><tr><td>7. Tổng kết</td><td>Kiểm tra toàn bộ sản phẩm hoàn thiện</td><td>Thư viện IUH · 2 ngày</td><td>11 thành viên cùng đánh giá và hoàn thiện</td></tr></tbody></table>`],
+    // Slide 6: PDCA (giao diện cuu.html)
+    ["cuu", `<div class="kick">Slide 6 · Phương pháp thực hiện (PDCA)</div><h2>Phương Pháp Thực Hiện Theo Chu Trình PDCA</h2><div class="cuu-body"><div class="cuu-pdca"><div class="cuu-cd"><span class="cuu-tag">P</span><h3>Plan – Lập kế hoạch</h3><p>Xác định mục tiêu, chọn nội dung cẩm nang, tiêu chí và phân công.</p></div><div class="cuu-cd"><span class="cuu-tag">D</span><h3>Do – Thực hiện</h3><p>Khảo sát thực tế Tòa X, thu thập hình ảnh, video và dữ liệu.</p></div><div class="cuu-cd"><span class="cuu-tag">C</span><h3>Check – Kiểm tra</h3><p>Tổng hợp, so sánh, thảo luận và phản biện kết quả.</p></div><div class="cuu-cd"><span class="cuu-tag">A</span><h3>Act – Điều chỉnh</h3><p>Bổ sung thông tin, chỉnh sửa và hoàn thiện sản phẩm.</p></div></div></div>`],
 
-    // Slide 7: Sơ đồ Gantt 22 ngày Tháng 12 (k=6, dark th0)
-    ["", `<div class="kick">Slide 7 · Sơ đồ Gantt tiến độ</div><h2>Lịch Trình 22 Ngày Triển Khai (Tháng 12)</h2><table class="sl-gantt-tbl"><thead><tr><th style="text-align:left;padding-left:18px;">Nội dung công việc</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th><th>21</th><th>22</th></tr></thead><tbody><tr><td class="task">1. Họp nhóm bàn đề tài, lập kế hoạch</td><td class="on"></td><td class="on"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="task">2. Thông tin tổng quát (Tòa X)</td><td></td><td></td><td class="on gold"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="task">3. Thu thập CTĐT &amp; quá trình phát triển</td><td></td><td></td><td></td><td class="on"></td><td class="on"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="task">4. Tổng hợp, kiểm tra, lọc minh chứng</td><td></td><td></td><td></td><td class="on"></td><td class="on"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="task">5. Thực hiện làm video nhóm</td><td></td><td></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td class="on gold"></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="task">6. Thiết kế website &amp; PowerPoint</td><td></td><td></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td class="on"></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="task">7. Tổng kết sản phẩm hoàn thiện</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="on gold"></td><td class="on gold"></td><td></td><td></td><td></td></tr></tbody></table><p class="note">Triển khai song song dựng video và thiết kế web trong 15 ngày (từ ngày 3 đến ngày 17 Tháng 12) giúp tối ưu tiến độ.</p>`],
+    // Slide 7-8: 5W1H
+    ["lt", `<div class="kick">Slide 7 · Phương pháp thực hiện (5W1H)</div><h2>5W1H (1/2): What, When, Where, Who</h2><table class="sl-tbl compact w5 tight"><thead><tr><th>Bước</th><th>Công việc (What)</th><th>Thời gian (When)</th><th>Địa điểm (Where)</th><th>Người thực hiện (Who)</th></tr></thead><tbody><tr><td>1</td><td>Họp nhóm bàn đề tài, lập kế hoạch, phân chia công việc</td><td>1/12 – 2/12</td><td>Thư viện IUH, họp thêm trên Google Meet</td><td>Cả nhóm</td></tr><tr><td>2</td><td>Thông tin tổng quát: khảo sát tầng 7–8 Tòa X</td><td>3/12</td><td>ĐH Công nghiệp TP.HCM (Tòa X)</td><td>Hậu, Hiển, Thái, Phát, Hòa, Bảo</td></tr><tr><td>3</td><td>Thu thập chương trình đào tạo và quá trình phát triển</td><td>4/12 – 5/12</td><td>Thư viện</td><td>Từ Trung Hiếu, Nguyễn Hoàng Huy</td></tr><tr><td>4</td><td>Tổng hợp, kiểm tra và chỉnh sửa thông tin</td><td>4/12 – 5/12</td><td>Tại nhà</td><td>Hòa, Hậu, Trương Quốc Đạt</td></tr><tr><td>5</td><td>Thực hiện làm video</td><td>3/12 – 17/12</td><td>Tại nhà</td><td>Hòa, Huy, Hồ Công Tuấn Anh</td></tr><tr><td>6</td><td>Thiết kế website và PowerPoint</td><td>3/12 – 17/12</td><td>Tại nhà</td><td>Nguyễn Thiện Tín</td></tr><tr><td>7</td><td>Tổng kết</td><td>18/12 – 19/12</td><td>Thư viện IUH</td><td>Cả nhóm</td></tr></tbody></table>`],
+    ["cuu", `<div class="kick">Slide 8 · Phương pháp thực hiện (5W1H)</div><h2>5W1H (2/2): Why và How</h2><div class="cuu-body"><div class="cuu-tw"><table class="cuu-tb"><thead><tr><th>Bước</th><th>Công việc (What)</th><th>Mục đích (Why)</th><th>Cách thực hiện (How)</th></tr></thead><tbody><tr><td>1</td><td>Họp nhóm</td><td>Thống nhất mục tiêu, lập kế hoạch, phân công rõ ràng để ai cũng hiểu đúng nhiệm vụ.</td><td>Trưởng nhóm chuẩn bị nội dung; mọi người đề xuất đề tài; thảo luận mục tiêu; phân công theo năng lực; ghi biên bản.</td></tr><tr><td>2</td><td>Thông tin tổng quát</td><td>Thu thập hình ảnh, thông tin về cơ sở vật chất tầng 7–8 Tòa X.</td><td>Tập trung tại Tòa X quay chụp trực tiếp; tìm thêm thông tin trên mạng nhưng phải chọn lọc.</td></tr><tr><td>3</td><td>Thu thập CTĐT</td><td>Đảm bảo thông tin chính xác, đầy đủ, logic, dễ tra cứu.</td><td>Tìm trên mạng hoặc website nhà trường, chọn lọc thông tin về đào tạo và quá trình phát triển.</td></tr><tr><td>4</td><td>Tổng hợp thông tin</td><td>Loại hình ảnh trùng lặp, không liên quan; tìm điểm chung, điểm khác của minh chứng.</td><td>Xem lại ảnh, video rời rạc từ các thành viên để chọn ra bản đạt yêu cầu.</td></tr><tr><td>5</td><td>Làm video</td><td>Tổng hợp video khảo sát và xuất video chính thức.</td><td>Cả nhóm xem lại, góp ý để hoàn thiện.</td></tr><tr><td>6</td><td>Thiết kế web, PowerPoint</td><td>Tổng hợp dữ liệu về khoa Công nghệ điện tử, làm slide báo cáo.</td><td>Cả nhóm xem lại, góp ý để hoàn thiện.</td></tr><tr><td>7</td><td>Tổng kết</td><td>Xem lại những việc đã hoàn thành.</td><td>Cả nhóm xem lại, góp ý để hoàn thiện.</td></tr></tbody></table></div></div>`],
+
+    // Slide 9: Gantt (giao diện cuu.html)
+    ["cuu", `<div class="kick">Slide 9 · Sơ đồ Gantt tiến độ</div><h2>Tiến Độ Thực Hiện (Biểu Đồ Gantt) · Tháng 12</h2><div class="cuu-body"><div class="cuu-gx"><div class="rw hd"><div class="lb"><small>Tháng 12</small></div><div class="tk"><span class="k">1</span><span>2</span><span>3</span><span>4</span><span class="k">5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="k">10</span><span>11</span><span>12</span><span>13</span><span>14</span><span class="k">15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="k">20</span><span>21</span><span>22</span></div></div><div class="rw" style="--c:#7F77DD;--d:.12s"><div class="lb"><b><em></em>Họp nhóm</b><small>1–2/12 · 2 ngày</small></div><div class="tk"><i class="gbar" style="grid-column:1/3"></i></div></div><div class="rw" style="--c:#1D9E75;--d:.24s"><div class="lb"><b><em></em>Thông tin tổng quát</b><small>3/12</small></div><div class="tk"><i class="gms" style="grid-column:3/4"></i></div></div><div class="rw" style="--c:#1D9E75;--d:.34s"><div class="lb"><b><em></em>Thu thập CTĐT</b><small>4–5/12 · 2 ngày</small></div><div class="tk"><i class="gbar" style="grid-column:4/6"></i></div></div><div class="rw" style="--c:#D85A30;--d:.44s"><div class="lb"><b><em></em>Tổng hợp, kiểm tra</b><small>4–5/12 · 2 ngày</small></div><div class="tk"><i class="gbar" style="grid-column:4/6"></i></div></div><div class="rw" style="--c:#D4537E;--d:.54s"><div class="lb"><b><em></em>Làm video</b><small>3–17/12 · 15 ngày</small></div><div class="tk"><i class="gbar" style="grid-column:3/18"></i></div></div><div class="rw" style="--c:#D4537E;--d:.62s"><div class="lb"><b><em></em>Thiết kế web &amp; PPT</b><small>3–17/12 · 15 ngày</small></div><div class="tk"><i class="gbar" style="grid-column:3/18"></i></div></div><div class="rw" style="--c:#888780;--d:.74s"><div class="lb"><b><em></em>Tổng kết</b><small>18–19/12 · 2 ngày</small></div><div class="tk"><i class="gbar" style="grid-column:18/20"></i></div></div><div class="lg"><span style="--c:#7F77DD"><em></em>Họp nhóm</span><span style="--c:#1D9E75"><em></em>Khảo sát</span><span style="--c:#D85A30"><em></em>Tổng hợp</span><span style="--c:#D4537E"><em></em>Video &amp; web</span><span style="--c:#888780"><em></em>Tổng kết</span><span><em style="border-radius:3px"></em>Mốc 1 ngày</span></div></div></div>`],
 
     // Slide 8: Phương án phối hợp (k=7, light th1)
-    ["lt", `<div class="kick">Slide 8 · Phương án phối hợp</div><h2>Phối Hợp Bên Ngoài &amp; Quy Trình Nội Bộ 3 Tuần</h2><div class="cards"><div class="cd g"><h3>Đơn vị bên ngoài</h3><p>• <strong>Thư viện IUH</strong> &amp; <strong>Khoa CNĐT</strong> (giảng viên, trưởng khoa, phó khoa).<br>• Khảo sát trực tiếp ngày <strong>03/12/2026</strong> tại 12 Nguyễn Văn Bảo.</p></div><div class="cd"><h3>Nguyên tắc &amp; Công cụ</h3><p>• Biểu quyết <strong>≥90% đồng thuận</strong>, minh bạch tiến độ.<br>• <strong>Zalo</strong> (trao đổi), <strong>Drive &amp; Docs</strong> (lưu trữ), <strong>CapCut</strong> (video), <strong>VS Code</strong> (web), <strong>PowerPoint</strong>.</p></div><div class="cd"><h3>Lộ trình 3 tuần</h3><p>• <strong>Tuần 1:</strong> Thu thập &amp; xử lý thông tin.<br>• <strong>Tuần 2:</strong> Biên tập, viết kịch bản &amp; quay video tại Khoa CNĐT.<br>• <strong>Tuần 3:</strong> Hoàn thiện sản phẩm, tập dợt, in báo cáo &amp; xuất video.</p></div></div>`],
+    ["lt", `<div class="kick">Slide 10 · Phương án phối hợp</div><h2>Phối Hợp Bên Ngoài &amp; Quy Trình Nội Bộ 3 Tuần</h2><div class="cards"><div class="cd g"><h3>Đơn vị bên ngoài</h3><p>• <strong>Thư viện IUH</strong> &amp; <strong>Khoa CNĐT</strong> (giảng viên, trưởng khoa, phó khoa).<br>• Khảo sát trực tiếp ngày <strong>03/12/2026</strong> tại 12 Nguyễn Văn Bảo.</p></div><div class="cd"><h3>Nguyên tắc &amp; Công cụ</h3><p>• Biểu quyết <strong>≥90% đồng thuận</strong>, minh bạch tiến độ.<br>• <strong>Zalo</strong> (trao đổi), <strong>Drive &amp; Docs</strong> (lưu trữ), <strong>CapCut</strong> (video), <strong>VS Code</strong> (web), <strong>PowerPoint</strong>.</p></div><div class="cd"><h3>Lộ trình 3 tuần</h3><p>• <strong>Tuần 1:</strong> Thu thập &amp; xử lý thông tin.<br>• <strong>Tuần 2:</strong> Biên tập, viết kịch bản &amp; quay video tại Khoa CNĐT.<br>• <strong>Tuần 3:</strong> Hoàn thiện sản phẩm, tập dợt, in báo cáo &amp; xuất video.</p></div></div>`],
 
     // Slide 9: Phương pháp đánh giá (k=8, dark th2)
-    ["", `<div class="kick">Slide 9 · Phương pháp đánh giá</div><h2>Tiêu Chí Kiểm Soát Chất Lượng &amp; Thành Viên</h2><div class="cards"><div class="cd"><h3>Chấm điểm nội dung (10đ)</h3><p>• Chính xác, đầy đủ: <strong>5 điểm</strong><br>• Logic, chặt chẽ: <strong>3 điểm</strong><br>• Sáng tạo, vận dụng: <strong>2 điểm</strong><br>Đánh giá tiến độ, chất lượng theo mức A/B/C/D.</p></div><div class="cd g"><h3>Đánh giá thành viên (10đ)</h3><p>• Tham gia &amp; trách nhiệm: <strong>2đ</strong><br>• Hoàn thành nhiệm vụ: <strong>3đ</strong> · Chất lượng: <strong>3đ</strong><br>• Đúng giờ: <strong>1đ</strong> · Hợp tác hỗ trợ: <strong>1đ</strong></p></div><div class="cd"><h3>Xếp loại &amp; Cộng/trừ (Mốc 8đ)</h3><p>• Xuất sắc (9–10), Tốt (8–&lt;9), Khá (7–&lt;8), TB (5–&lt;7), Kém (&lt;5).<br>• Thưởng <strong>+0,5 đến +2đ</strong>; phạt <strong>-0,5 đến -5đ</strong> khi vi phạm.</p></div></div>`],
+    ["", `<div class="kick">Slide 11 · Phương pháp đánh giá</div><h2>Tiêu Chí Kiểm Soát Chất Lượng &amp; Thành Viên</h2><div class="cards"><div class="cd"><h3>Chấm điểm nội dung (10đ)</h3><p>• Chính xác, đầy đủ: <strong>5 điểm</strong><br>• Logic, chặt chẽ: <strong>3 điểm</strong><br>• Sáng tạo, vận dụng: <strong>2 điểm</strong><br>Đánh giá tiến độ, chất lượng theo mức A/B/C/D.</p></div><div class="cd g"><h3>Đánh giá thành viên (10đ)</h3><p>• Tham gia &amp; trách nhiệm: <strong>2đ</strong><br>• Hoàn thành nhiệm vụ: <strong>3đ</strong> · Chất lượng: <strong>3đ</strong><br>• Đúng giờ: <strong>1đ</strong> · Hợp tác hỗ trợ: <strong>1đ</strong></p></div><div class="cd"><h3>Xếp loại &amp; Cộng/trừ (Mốc 8đ)</h3><p>• Xuất sắc (9–10), Tốt (8–&lt;9), Khá (7–&lt;8), TB (5–&lt;7), Kém (&lt;5).<br>• Thưởng <strong>+0,5 đến +2đ</strong>; phạt <strong>-0,5 đến -5đ</strong> khi vi phạm.</p></div></div>`],
 
     // Slide 10: Phương án dự phòng & Dự toán chi phí (k=9, light th3)
-    ["lt", `<div class="kick">Slide 10 · Dự phòng rủi ro &amp; Chi phí</div><h2>Ứng Phó Biến Động &amp; Tối Ưu Kinh Phí 0 Đồng</h2><div class="cards"><div class="cd g"><h3>Biến động khách quan</h3><p>• <strong>Đóng cửa lab / đổi lịch:</strong> Đặt lịch trước, khảo sát khu vực mở cửa &amp; web Khoa.<br>• <strong>Tài liệu cũ:</strong> Đối chiếu web trường, giảng viên.<br>• <strong>Sự cố mạng / thiếu mẫu:</strong> Kết hợp form online, sao lưu Drive &amp; bản offline.</p></div><div class="cd"><h3>Biến động chủ quan</h3><p>• <strong>Lệch phạm vi:</strong> Chốt khung tiêu chí, phản biện kiểm tra chéo.<br>• <strong>Trễ tiến độ:</strong> Chia nhỏ mốc bàn giao.<br>• <strong>Trùng lịch thi:</strong> Báo sớm để điều phối hỗ trợ.</p></div><div class="cd g"><p class="num" data-n="0" data-p="">00</p><h3>Tổng chi phí: 0 đồng</h3><p>Tận dụng khuôn viên IUH, thiết bị cá nhân và nền tảng miễn phí (Drive, CapCut, VS Code, GitHub).</p></div></div>`],
+    ["lt", `<div class="kick">Slide 12 · Dự phòng rủi ro &amp; Chi phí</div><h2>Ứng Phó Biến Động &amp; Tối Ưu Kinh Phí 0 Đồng</h2><div class="cards"><div class="cd g"><h3>Biến động khách quan</h3><p>• <strong>Đóng cửa lab / đổi lịch:</strong> Đặt lịch trước, khảo sát khu vực mở cửa &amp; web Khoa.<br>• <strong>Tài liệu cũ:</strong> Đối chiếu web trường, giảng viên.<br>• <strong>Sự cố mạng / thiếu mẫu:</strong> Kết hợp form online, sao lưu Drive &amp; bản offline.</p></div><div class="cd"><h3>Biến động chủ quan</h3><p>• <strong>Lệch phạm vi:</strong> Chốt khung tiêu chí, phản biện kiểm tra chéo.<br>• <strong>Trễ tiến độ:</strong> Chia nhỏ mốc bàn giao.<br>• <strong>Trùng lịch thi:</strong> Báo sớm để điều phối hỗ trợ.</p></div><div class="cd g"><p class="num" data-n="0" data-p="">00</p><h3>Tổng chi phí: 0 đồng</h3><p>Tận dụng khuôn viên IUH, thiết bị cá nhân và nền tảng miễn phí (Drive, CapCut, VS Code, GitHub).</p></div></div>`],
 
     // Slide 11: Nội dung Cẩm nang - Lịch sử Khoa CNĐT & Ban lãnh đạo (k=10, dark th4)
-    ["", `<div class="kick">Slide 11 · Nội dung Cẩm nang Khoa CNĐT</div><h2>Lịch Sử Hình Thành (1970–2022) &amp; Tổ Chức Khoa</h2><div class="sl-split"><div class="sl-list"><div class="sl-li"><strong>Dấu mốc phát triển:</strong> Tiền thân Ban Điện Don Bosco (<strong>31/01/1970</strong>) → Ban Điện tử (<strong>1978</strong>) → Cao đẳng (<strong>1999</strong>) → Khoa CNĐT &amp; Đại học (<strong>12/2004–2005</strong>) → Thạc sĩ (<strong>2016</strong>) &amp; Tiến sĩ (<strong>2022</strong>).</div><div class="sl-li"><strong>Ban lãnh đạo Khoa:</strong> PGS.TS. <strong>Mai Thăng Long</strong> (Trưởng khoa), TS. <strong>Ong Mẫu Dũng</strong> &amp; PGS.TS. <strong>Nguyễn Ngọc Sơn</strong> (Phó Trưởng khoa).</div><div class="sl-li"><strong>4 Bộ môn chuyên môn:</strong> Điện tử công nghiệp · Điện tử viễn thông · Kỹ thuật máy tính · Hệ thống thông minh.</div></div><div class="sl-pcard"><img data-cover-img alt="Toàn cảnh Trường Đại học Công nghiệp TP.HCM" style="height:500px;"><div class="sl-pcap">Trường ĐH Công nghiệp TP.HCM – 12 Nguyễn Văn Bảo, Gò Vấp</div></div></div>`],
+    ["", `<div class="kick">Slide 13 · Nội dung Cẩm nang Khoa CNĐT</div><h2>Lịch Sử Hình Thành (1970–2022) &amp; Tổ Chức Khoa</h2><div class="sl-split"><div class="sl-list"><div class="sl-li"><strong>Dấu mốc phát triển:</strong> Tiền thân Ban Điện Don Bosco (<strong>31/01/1970</strong>) → Ban Điện tử (<strong>1978</strong>) → Cao đẳng (<strong>1999</strong>) → Khoa CNĐT &amp; Đại học (<strong>12/2004–2005</strong>) → Thạc sĩ (<strong>2016</strong>) &amp; Tiến sĩ (<strong>2022</strong>).</div><div class="sl-li"><strong>Ban lãnh đạo Khoa:</strong> PGS.TS. <strong>Mai Thăng Long</strong> (Trưởng khoa), TS. <strong>Ong Mẫu Dũng</strong> &amp; PGS.TS. <strong>Nguyễn Ngọc Sơn</strong> (Phó Trưởng khoa).</div><div class="sl-li"><strong>4 Bộ môn chuyên môn:</strong> Điện tử công nghiệp · Điện tử viễn thông · Kỹ thuật máy tính · Hệ thống thông minh.</div></div><div class="sl-pcard"><img data-cover-img alt="Toàn cảnh Trường Đại học Công nghiệp TP.HCM" style="height:500px;"><div class="sl-pcap">Trường ĐH Công nghiệp TP.HCM – 12 Nguyễn Văn Bảo, Gò Vấp</div></div></div>`],
 
     // Slide 12: Nội dung Cẩm nang - Ngành đào tạo & Cơ hội tương lai (k=11, light th5)
-    ["lt", `<div class="kick">Slide 12 · Đào tạo &amp; Nghề nghiệp</div><h2>3 Ngành Đại Học, Sau Đại Học &amp; Cơ Hội Tương Lai</h2><div class="cards"><div class="cd"><h3>Điện tử – Viễn thông</h3><p>Chuyên sâu hệ thống điện tử, truyền thông, mạng viễn thông và điện tử công nghiệp.</p></div><div class="cd g"><h3>CNKT Máy tính</h3><p>Tập trung phần cứng máy tính, lập trình, hệ thống nhúng và kỹ thuật thiết kế vi mạch.</p></div><div class="cd"><h3>IoT &amp; AI Ứng dụng</h3><p>Kết nối thiết bị thông minh, cảm biến, xử lý dữ liệu và ứng dụng trí tuệ nhân tạo.</p></div></div><p class="note"><strong>Sau đại học &amp; Tương lai:</strong> Đào tạo Thạc sĩ &amp; Tiến sĩ Kỹ thuật điện tử; cơ hội rộng mở trong ngành bán dẫn, vi mạch, tự động hóa và R&amp;D.</p>`],
+    ["lt", `<div class="kick">Slide 14 · Đào tạo &amp; Nghề nghiệp</div><h2>3 Ngành Đại Học, Sau Đại Học &amp; Cơ Hội Tương Lai</h2><div class="cards"><div class="cd"><h3>Điện tử – Viễn thông</h3><p>Chuyên sâu hệ thống điện tử, truyền thông, mạng viễn thông và điện tử công nghiệp.</p></div><div class="cd g"><h3>CNKT Máy tính</h3><p>Tập trung phần cứng máy tính, lập trình, hệ thống nhúng và kỹ thuật thiết kế vi mạch.</p></div><div class="cd"><h3>IoT &amp; AI Ứng dụng</h3><p>Kết nối thiết bị thông minh, cảm biến, xử lý dữ liệu và ứng dụng trí tuệ nhân tạo.</p></div></div><p class="note"><strong>Sau đại học &amp; Tương lai:</strong> Đào tạo Thạc sĩ &amp; Tiến sĩ Kỹ thuật điện tử; cơ hội rộng mở trong ngành bán dẫn, vi mạch, tự động hóa và R&amp;D.</p>`],
 
     // Slide 13: Báo cáo tổng kết - Kết quả đạt được (k=12, dark th0)
-    ["", `<div class="kick">Slide 13 · Báo cáo tổng kết</div><h2>Kết Quả Đạt Được So Với Mục Tiêu Đề Ra</h2><div class="cards"><div class="cd"><p class="num" data-n="1">01</p><h3>Website Cẩm Nang Số</h3><p>Giao diện tương tác mượt, tích hợp tìm kiếm, slide và ảnh thực tế Tầng 7–8.</p></div><div class="cd g"><p class="num">10–15’</p><h3>Video Giới Thiệu</h3><p>Quay trực tiếp tại IUH, lồng tiếng thật của thành viên, có phụ đề rõ ràng.</p></div><div class="cd"><p class="num" data-n="19">19</p><h3>Ngày Triển Khai</h3><p>Hoàn thành ngày 1–19 Tháng 12; họp chốt đề tài (10/11 tán thành) tại Thư viện tầng 3.</p></div><div class="cd"><p class="num" data-n="95">95</p><h3>% Hoàn Thành Kế Hoạch</h3><p>Các thành viên hoàn thành từ 90% đến 99% nhiệm vụ; đầy đủ lịch sử, CTĐT, phòng lab &amp; cơ hội SV.</p></div></div>`],
+    ["", `<div class="kick">Slide 15 · Báo cáo tổng kết</div><h2>Kết Quả Đạt Được So Với Mục Tiêu Đề Ra</h2><div class="cards"><div class="cd"><p class="num" data-n="1">01</p><h3>Website Cẩm Nang Số</h3><p>Giao diện tương tác mượt, tích hợp tìm kiếm, slide và ảnh thực tế Tầng 7–8.</p></div><div class="cd g"><p class="num">10–15’</p><h3>Video Giới Thiệu</h3><p>Quay trực tiếp tại IUH, lồng tiếng thật của thành viên, có phụ đề rõ ràng.</p></div><div class="cd"><p class="num" data-n="19">19</p><h3>Ngày Triển Khai</h3><p>Hoàn thành ngày 1–19 Tháng 12; họp chốt đề tài (10/11 tán thành) tại Thư viện tầng 3.</p></div><div class="cd"><p class="num" data-n="95">95</p><h3>% Hoàn Thành Kế Hoạch</h3><p>Các thành viên hoàn thành từ 90% đến 99% nhiệm vụ; đầy đủ lịch sử, CTĐT, phòng lab &amp; cơ hội SV.</p></div></div>`],
 
     // Slide 14: Khảo sát trước khi thực hiện (k=13, light th1)
-    ["lt", `<div class="kick">Slide 14 · Khảo sát trước khi thực hiện</div><h2>Hình Ảnh Thực Tế Đi Khảo Sát Tại Tòa X (Tầng 7–8)</h2><div class="sl-photo-grid4"><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0594%20(3).JPG" alt="Khảo sát hành lang Tầng 7 trước PTN Robot"><div class="sl-pcap">Khảo sát Tầng 7 – Trước PTN Robot &amp; Thị giác máy tính</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0589.JPG" alt="Quay tư liệu hành lang Tầng 8 Tòa X"><div class="sl-pcap">Ghi hình tư liệu dọc hành lang phòng lab Tầng 8 – Tòa X</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0590.JPG" alt="Khảo sát trước PTN Kỹ thuật đo X8.12"><div class="sl-pcap">Chụp ảnh khảo sát trước Phòng thực hành Kỹ thuật đo (X8.12)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0591.JPG" alt="Khảo sát trước PTN Điện tử X8.13"><div class="sl-pcap">Khảo sát mặt bằng Phòng thực hành Điện tử (X8.13)</div></div></div>`],
+    ["lt", `<div class="kick">Slide 16 · Khảo sát trước khi thực hiện</div><h2>Hình Ảnh Thực Tế Đi Khảo Sát Tại Tòa X (Tầng 7–8)</h2><div class="sl-photo-grid4"><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0594%20(3).JPG" alt="Khảo sát hành lang Tầng 7 trước PTN Robot"><div class="sl-pcap">Khảo sát Tầng 7 – Trước PTN Robot &amp; Thị giác máy tính</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0589.JPG" alt="Quay tư liệu hành lang Tầng 8 Tòa X"><div class="sl-pcap">Ghi hình tư liệu dọc hành lang phòng lab Tầng 8 – Tòa X</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0590.JPG" alt="Khảo sát trước PTN Kỹ thuật đo X8.12"><div class="sl-pcap">Chụp ảnh khảo sát trước Phòng thực hành Kỹ thuật đo (X8.12)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0591.JPG" alt="Khảo sát trước PTN Điện tử X8.13"><div class="sl-pcap">Khảo sát mặt bằng Phòng thực hành Điện tử (X8.13)</div></div></div>`],
 
     // Slide 15: Tổ chức thực hiện tại phòng Lab (k=14, dark th2)
-    ["", `<div class="kick">Slide 15 · Tổ chức thực hiện</div><h2>Hình Ảnh Quá Trình Thực Hiện Dự Án Tại Phòng Lab</h2><div class="sl-photo-grid4"><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0619.JPG" alt="Tiếp cận phòng lab Đo kiểm Phân tích Tầng 7"><div class="sl-pcap">Tiếp cận thực tế phòng lab Đo kiểm – Phân tích (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0600%20(3).JPG" alt="Chụp tư liệu khu máy tính và thiết bị đo Tầng 7"><div class="sl-pcap">Thu thập tư liệu khu máy tính &amp; phòng thiết bị đo (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0601%20(2).JPG" alt="Ghi nhận không gian thực hành Tầng 7"><div class="sl-pcap">Ghi nhận góc nhìn tổng thể không gian thực hành Tòa X</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0587.JPG" alt="Thành viên vệ sinh và chuẩn bị phòng lab Tầng 8"><div class="sl-pcap">Thành viên nhóm dọn dẹp, giữ gìn vệ sinh phòng lab (Tầng 8)</div></div></div>`],
+    ["", `<div class="kick">Slide 17 · Tổ chức thực hiện</div><h2>Hình Ảnh Quá Trình Thực Hiện Dự Án Tại Phòng Lab</h2><div class="sl-photo-grid4"><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0619.JPG" alt="Tiếp cận phòng lab Đo kiểm Phân tích Tầng 7"><div class="sl-pcap">Tiếp cận thực tế phòng lab Đo kiểm – Phân tích (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0600%20(3).JPG" alt="Chụp tư liệu khu máy tính và thiết bị đo Tầng 7"><div class="sl-pcap">Thu thập tư liệu khu máy tính &amp; phòng thiết bị đo (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0601%20(2).JPG" alt="Ghi nhận không gian thực hành Tầng 7"><div class="sl-pcap">Ghi nhận góc nhìn tổng thể không gian thực hành Tòa X</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0587.JPG" alt="Thành viên vệ sinh và chuẩn bị phòng lab Tầng 8"><div class="sl-pcap">Thành viên nhóm dọn dẹp, giữ gìn vệ sinh phòng lab (Tầng 8)</div></div></div>`],
 
     // Slide 16: Kết quả & Ý nghĩa chủ đề (k=15, light th3)
-    ["lt", `<div class="kick">Slide 16 · Kết quả &amp; Ý nghĩa</div><h2>Ý Nghĩa Chủ Đề Dự Án Nhóm Sau Khi Hoàn Thành</h2><div class="sl-split"><div class="sl-list"><div class="sl-li"><strong>Với tân sinh viên IUH:</strong> Có cẩm nang số trực quan để tra cứu tổng quan Khoa CNĐT, CTĐT, hệ thống lab Tòa X tầng 7–8 và cơ hội nghề nghiệp.</div><div class="sl-li"><strong>Với thành viên nhóm:</strong> Rèn luyện thực tế kỹ năng giao tiếp, phân công, phản biện xây dựng và phối hợp xử lý rủi ro trong quá trình học tập.</div><div class="sl-li"><strong>Giá trị bền vững:</strong> Sản phẩm web mã nguồn mở trên GitHub dễ dàng cập nhật, kế thừa cho các khóa sinh viên tiếp theo.</div></div><div class="sl-photo-grid4" style="gap:16px;"><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0631.JPG" alt="Thiết bị đo kiểm B1500A Tầng 7" style="height:220px;"><div class="sl-pcap" style="font-size:19px;padding:10px 14px;">Hệ thống B1500A &amp; 16861A (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0588.JPG" alt="Tủ rack mạng Tầng 8" style="height:220px;"><div class="sl-pcap" style="font-size:19px;padding:10px 14px;">Phòng mạng &amp; tủ rack (Tầng 8)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0639%20(1).JPG" alt="Khu gia công mạch Tầng 7" style="height:220px;"><div class="sl-pcap" style="font-size:19px;padding:10px 14px;">Khu gia công mạch PCB (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0579.JPG" alt="Phòng thiết bị đo Tầng 8" style="height:220px;"><div class="sl-pcap" style="font-size:19px;padding:10px 14px;">Cụm bàn thí nghiệm (Tầng 8)</div></div></div></div>`],
+    ["lt", `<div class="kick">Slide 18 · Kết quả &amp; Ý nghĩa</div><h2>Ý Nghĩa Chủ Đề Dự Án Nhóm Sau Khi Hoàn Thành</h2><div class="sl-split"><div class="sl-list"><div class="sl-li"><strong>Với tân sinh viên IUH:</strong> Có cẩm nang số trực quan để tra cứu tổng quan Khoa CNĐT, CTĐT, hệ thống lab Tòa X tầng 7–8 và cơ hội nghề nghiệp.</div><div class="sl-li"><strong>Với thành viên nhóm:</strong> Rèn luyện thực tế kỹ năng giao tiếp, phân công, phản biện xây dựng và phối hợp xử lý rủi ro trong quá trình học tập.</div><div class="sl-li"><strong>Giá trị bền vững:</strong> Sản phẩm web mã nguồn mở trên GitHub dễ dàng cập nhật, kế thừa cho các khóa sinh viên tiếp theo.</div></div><div class="sl-photo-grid4" style="gap:16px;"><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0631.JPG" alt="Thiết bị đo kiểm B1500A Tầng 7" style="height:220px;"><div class="sl-pcap" style="font-size:19px;padding:10px 14px;">Hệ thống B1500A &amp; 16861A (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0588.JPG" alt="Tủ rack mạng Tầng 8" style="height:220px;"><div class="sl-pcap" style="font-size:19px;padding:10px 14px;">Phòng mạng &amp; tủ rack (Tầng 8)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0639%20(1).JPG" alt="Khu gia công mạch Tầng 7" style="height:220px;"><div class="sl-pcap" style="font-size:19px;padding:10px 14px;">Khu gia công mạch PCB (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0579.JPG" alt="Phòng thiết bị đo Tầng 8" style="height:220px;"><div class="sl-pcap" style="font-size:19px;padding:10px 14px;">Cụm bàn thí nghiệm (Tầng 8)</div></div></div></div>`],
 
     // Slide 17: Thuận lợi, khó khăn & Bài học kinh nghiệm (k=16, dark th4)
-    ["", `<div class="kick">Slide 17 · Đánh giá quá trình</div><h2>Thuận Lợi, Khó Khăn &amp; Bài Học Kinh Nghiệm</h2><div class="cards"><div class="cd"><h3>Thuận lợi</h3><p>• 11 thành viên đoàn kết, hòa đồng, biết lắng nghe và hỗ trợ lẫn nhau.<br>• Nhiều bạn đã có kinh nghiệm làm bài tập lớn, thuyết trình, thiết kế nên nắm việc nhanh.<br>• Dự án làm trên máy tính nên hầu như không tốn chi phí.<br>• Nội dung đúng chuyên ngành nên dễ tìm tài liệu, nhiều thông tin thực tế.</p></div><div class="cd g"><h3>Khó khăn</h3><p>• Lúc đầu chưa hiểu rõ yêu cầu, làm lạc đề nên phải sửa bố cục, nội dung nhiều lần.<br>• Tìm kiếm, chọn lọc thông tin và trình bày đẹp mắt tốn nhiều thời gian.<br>• Dự án vào cuối học kỳ, ai cũng bận ôn thi và chạy deadline nên khó sắp xếp lịch họp.</p></div><div class="cd"><h3>Bài học kinh nghiệm</h3><p>• Đọc kỹ yêu cầu, thống nhất mục tiêu chung ngay từ đầu.<br>• Lập kế hoạch, chia việc rõ ràng và đặt mốc deadline cụ thể.<br>• Phát huy điểm mạnh từng thành viên, hỗ trợ nhau kịp thời.<br>• Chủ động chắt lọc thông tin để cẩm nang ngắn gọn, dễ hiểu.</p></div></div>`],
+    ["", `<div class="kick">Slide 19 · Đánh giá quá trình</div><h2>Thuận Lợi, Khó Khăn &amp; Bài Học Kinh Nghiệm</h2><div class="cards"><div class="cd"><h3>Thuận lợi</h3><p>• 11 thành viên đoàn kết, hòa đồng, biết lắng nghe và hỗ trợ lẫn nhau.<br>• Nhiều bạn đã có kinh nghiệm làm bài tập lớn, thuyết trình, thiết kế nên nắm việc nhanh.<br>• Dự án làm trên máy tính nên hầu như không tốn chi phí.<br>• Nội dung đúng chuyên ngành nên dễ tìm tài liệu, nhiều thông tin thực tế.</p></div><div class="cd g"><h3>Khó khăn</h3><p>• Lúc đầu chưa hiểu rõ yêu cầu, làm lạc đề nên phải sửa bố cục, nội dung nhiều lần.<br>• Tìm kiếm, chọn lọc thông tin và trình bày đẹp mắt tốn nhiều thời gian.<br>• Dự án vào cuối học kỳ, ai cũng bận ôn thi và chạy deadline nên khó sắp xếp lịch họp.</p></div><div class="cd"><h3>Bài học kinh nghiệm</h3><p>• Đọc kỹ yêu cầu, thống nhất mục tiêu chung ngay từ đầu.<br>• Lập kế hoạch, chia việc rõ ràng và đặt mốc deadline cụ thể.<br>• Phát huy điểm mạnh từng thành viên, hỗ trợ nhau kịp thời.<br>• Chủ động chắt lọc thông tin để cẩm nang ngắn gọn, dễ hiểu.</p></div></div>`],
 
     // Slide 18: Hình ảnh quá trình làm việc nhóm (k=17, light th5)
-    ["lt", `<div class="kick">Slide 18 · Nhật ký quá trình làm việc</div><h2>Hình Ảnh Quá Trình Làm Việc Nhóm Thực Tế</h2><div class="sl-photo-grid6"><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0631.JPG" alt="Khảo sát thiết bị đo kiểm Tầng 7"><div class="sl-pcap">Khảo sát lab Đo kiểm – Phân tích (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0639%20(1).JPG" alt="Ghi hình phòng gia công mạch"><div class="sl-pcap">Ghi hình khu gia công mạch &amp; nguồn (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0629%20(1).JPG" alt="Khảo sát phòng máy lập trình"><div class="sl-pcap">Khảo sát phòng máy tính Proteus/Arduino</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0588.JPG" alt="Khảo sát phòng mạng Tầng 8"><div class="sl-pcap">Ghi hình phòng mạng &amp; tủ rack (Tầng 8)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0579.JPG" alt="Tổng hợp thiết bị Tầng 8"><div class="sl-pcap">Kiểm chứng cụm thiết bị điện tử (Tầng 8)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0577.JPG" alt="Hoàn thiện và tổng kết"><div class="sl-pcap">Hoàn thiện web, video &amp; tập dợt báo cáo</div></div></div>`],
+    ["lt", `<div class="kick">Slide 20 · Nhật ký quá trình làm việc</div><h2>Hình Ảnh Quá Trình Làm Việc Nhóm Thực Tế</h2><div class="sl-photo-grid6"><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0631.JPG" alt="Khảo sát thiết bị đo kiểm Tầng 7"><div class="sl-pcap">Khảo sát lab Đo kiểm – Phân tích (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0639%20(1).JPG" alt="Ghi hình phòng gia công mạch"><div class="sl-pcap">Ghi hình khu gia công mạch &amp; nguồn (Tầng 7)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%207/IMG_0629%20(1).JPG" alt="Khảo sát phòng máy lập trình"><div class="sl-pcap">Khảo sát phòng máy tính Proteus/Arduino</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0588.JPG" alt="Khảo sát phòng mạng Tầng 8"><div class="sl-pcap">Ghi hình phòng mạng &amp; tủ rack (Tầng 8)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0579.JPG" alt="Tổng hợp thiết bị Tầng 8"><div class="sl-pcap">Kiểm chứng cụm thiết bị điện tử (Tầng 8)</div></div><div class="sl-pcard"><img data-repo-img="images/tang%208/IMG_0577.JPG" alt="Hoàn thiện và tổng kết"><div class="sl-pcap">Hoàn thiện web, video &amp; tập dợt báo cáo</div></div></div>`],
 
     // Slide 19: Tổng hợp Cảm nghĩ cá nhân (k=18, dark th0)
-    ["", `<div class="kick">Slide 19 · Cảm nghĩ cá nhân (Phần 4.1)</div><h2>Trưởng Thành Qua Kỹ Năng Làm Việc Nhóm</h2><div class="cards"><div class="cd"><h3>Điều phối &amp; Giám sát</h3><p><strong>Trương Quốc Đạt:</strong> Vượt qua sự ít nói để dẫn dắt và kết nối.<br><strong>Phạm Văn Hiển &amp; Đào Khánh Hòa:</strong> Rèn tính cẩn thận, công bằng và biết cách động viên.</p></div><div class="cd g"><h3>Phát kiến &amp; Phản biện</h3><p><strong>Nguyễn Văn Phát &amp; Nguyễn Trọng Thái:</strong> Hiểu phản biện giúp ý tưởng thực tế hơn.<br><strong>Hồ Công Tuấn Anh:</strong> Vượt ngại ngùng để phân tích sâu, góp ý xây dựng.</p></div><div class="cd"><h3>Ngoại giao &amp; Thực hiện</h3><p><strong>Nguyễn Hoàng Huy:</strong> Tự tin giao tiếp, quản lý thời gian.<br><strong>Nguyễn Thiện Tín:</strong> Làm nhóm là biết lắng nghe, giữ liên lạc và khớp nối các phần việc.<br><strong>Từ Trung Hiếu:</strong> Tự tin thuyết trình, làm biên bản, quay chụp.<br><strong>Hồ Gia Bảo &amp; Lê Anh Hậu:</strong> Đoàn kết, trách nhiệm và chủ động vận dụng kỹ năng.</p></div></div><p class="note">Xem chi tiết bài cảm nghĩ của từng thành viên tại mục <strong>Thành viên nhóm</strong> trên trang web.</p>`],
+    ["", `<div class="kick">Slide 21 · Video</div><h2>Cảm Nghĩ Cá Nhân</h2><div class="sl-yt-wrap"><iframe src="https://www.youtube.com/embed/oKEYSE1x06o?start=497&amp;rel=0&amp;modestbranding=1" title="Cảm Nghĩ Cá Nhân" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="sl-yt-note">Phát từ phút <strong>8:17</strong> · Nếu không hiển thị trình phát, <a href="https://www.youtube.com/watch?v=oKEYSE1x06o&amp;t=497s" target="_blank" rel="noopener noreferrer">mở trực tiếp trên YouTube</a>.</p>`],
 
     // Slide 20: Xin cảm ơn! (k=19, dark th6 + confetti)
-    ["", `<div class="sl-split"><div class="sl-list"><div class="kick">Slide 20 · Kết thúc báo cáo</div><h1>Xin Cảm Ơn!</h1><div class="bar"></div><p class="sub">Nhóm <strong>Cá Chép Hóa Rồng</strong> chân thành cảm ơn Thầy <strong>Nguyễn Ngọc Tuấn</strong> và <strong>Khoa Công nghệ Điện tử – IUH</strong> đã lắng nghe.</p><div class="sl-badge-row"><span class="sl-badge">Lớp DHDTMT22B · 4203001293</span><span class="sl-badge">GitHub: thientin39/webknlvn</span></div></div><div class="sl-pcard"><img src="https://www.slidekit.com/wp-content/uploads/2023/11/Thank-You-Slide.jpg" referrerpolicy="no-referrer" alt="Xin cảm ơn đã lắng nghe" style="height:520px;" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/thientin39/webknlvn/main/images/tang%207/IMG_0594%20(3).JPG';"><div class="sl-pcap">Cảm ơn Thầy và các bạn đã chú ý lắng nghe!</div></div></div>`]
+    ["", `<div class="sl-split"><div class="sl-list"><div class="kick">Slide 22 · Kết thúc báo cáo</div><h1>Xin Cảm Ơn!</h1><div class="bar"></div><p class="sub">Nhóm <strong>Cá Chép Hóa Rồng</strong> chân thành cảm ơn Thầy <strong>Nguyễn Ngọc Tuấn</strong> và <strong>Khoa Công nghệ Điện tử – IUH</strong> đã lắng nghe.</p><div class="sl-badge-row"><span class="sl-badge">Lớp DHDTMT22B · 4203001293</span><span class="sl-badge">GitHub: thientin39/webknlvn</span></div></div><div class="sl-pcard"><img src="https://www.slidekit.com/wp-content/uploads/2023/11/Thank-You-Slide.jpg" referrerpolicy="no-referrer" alt="Xin cảm ơn đã lắng nghe" style="height:520px;" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/thientin39/webknlvn/main/images/tang%207/IMG_0594%20(3).JPG';"><div class="sl-pcap">Cảm ơn Thầy và các bạn đã chú ý lắng nghe!</div></div></div>`]
   ];
   var root = $("dk"), stage = $("dkStage"), cv = $("dkCanvas"), dotsEl = $("dkDots"), cnt = $("dkCnt"), prog = $("dkProg");
   var autoBtn = $("dkAuto"), fullBtn = $("dkFull"), els = [], dotEls = [], i = 0, timer = 0;
