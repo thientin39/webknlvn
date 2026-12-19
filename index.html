@@ -2894,6 +2894,19 @@ function setupVideo(boxId, url, openId, title) {
     box.appendChild(ifr);
   });
   box.appendChild(f);
+  /* Khi chuyển sang phần khác (phần video bị ẩn), dừng video và trả về ảnh bìa để quay lại không tự phát lại */
+  var resetVideo = function () {
+    if (box.querySelector("iframe") && box.offsetParent === null) {
+      box.textContent = "";
+      box.appendChild(f);
+    }
+  };
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(resetVideo);
+    for (var el = box; el && el !== document.documentElement; el = el.parentElement) {
+      mo.observe(el, { attributes: true, attributeFilter: ["class", "style", "hidden"] });
+    }
+  }
 }
 setupVideo("player", CONFIG.VIDEO_URL, "ytOpen", "Video cuối kỳ nhóm Cá chép hóa rồng");
 
